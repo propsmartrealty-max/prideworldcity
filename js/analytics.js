@@ -326,4 +326,11 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     })
     .catch(() => {});
+
+  // Progressive Web App (PWA) Service Worker Registration (Google Web Standards)
+  if ("serviceWorker" in navigator && window.location.protocol === "https:") {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("/sw.js").catch(() => {});
+    });
+  }
 });

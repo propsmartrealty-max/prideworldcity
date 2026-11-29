@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Pride World City Pune | Homes from ₹85 Lacs* [2026]</title>
   
   <!-- SEO & Social Meta -->
@@ -594,9 +594,9 @@
   <noscript>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Cinzel:wght@600;700;800;900&display=swap">
   </noscript>
-  <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+  <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" as="style" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" onload="this.onload=null;this.rel='stylesheet'">
   <noscript>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer">
   </noscript>
 
   <!-- Bespoke Stylesheets -->
@@ -932,8 +932,33 @@
     }
   ]
 }</script>
+  <!-- Chrome Speculation Rules API for Instant Navigations (Google Web Standards) -->
+  <script type="speculationrules">
+  {
+    "prerender": [
+      {
+        "source": "list",
+        "urls": [
+          "/valencia",
+          "/miami",
+          "/wellington",
+          "/montreal",
+          "/boston",
+          "/pride-world-city-master-plan-floor-plans",
+          "/pride-world-city-vip-site-visit",
+          "/faq",
+          "/articles"
+        ],
+        "eagerness": "moderate"
+      }
+    ]
+  }
+  </script>
 </head>
 <body>
+  <!-- WCAG 2.2 Accessible Skip Navigation -->
+  <button type="button" class="skip-to-content" onclick="const h=document.getElementById('hero');if(h){h.scrollIntoView({behavior:'smooth'});h.focus();}" aria-label="Skip to main content">Skip to main content</button>
+
   <!-- Top Scroll Progress Indicator -->
   <div id="scrollProgressBar"></div>
 
@@ -2037,7 +2062,7 @@
 
               <!-- Anti-Spam Security Honeypot -->
               <div style="display:none !important;" aria-hidden="true">
-                <input type="text" name="_gotcha_sec" id="bookHoneypot" tabindex="-1" autocomplete="off">
+                <input type="text" name="_gotcha_sec" id="bookHoneypot" tabindex="-1" autocomplete="off" aria-label="Do not fill this field">
               </div>
 
               <div class="form-group">
@@ -2243,7 +2268,7 @@
     </div>
 
     <div class="concierge-footer">
-      <input type="text" id="conciergeInput" class="form-control" placeholder="Ask about clusters, prices, amenities..." style="padding: 0.5rem 0.8rem; font-size: 0.82rem;">
+      <input type="text" id="conciergeInput" class="form-control" placeholder="Ask about clusters, prices, amenities..." aria-label="Ask AI Concierge about clusters, prices, amenities" style="padding: 0.5rem 0.8rem; font-size: 0.82rem;">
       <button class="btn btn-gold" id="conciergeSendBtn" aria-label="Send VIP Concierge Message" style="padding: 0.5rem 0.9rem; border-radius: var(--radius-sm); font-size: 0.82rem;">
         <i class="fa-solid fa-paper-plane"></i>
       </button>
@@ -2478,24 +2503,24 @@
 
             <form id="vipTourForm" onsubmit="window.handleVipFormSubmit(event)">
               <div class="form-group" style="margin-bottom: 1rem;">
-                <label style="font-size: 0.82rem; color: #cbd5e1; margin-bottom: 0.35rem; display: block;">Guest Full Name *</label>
-                <input type="text" id="vipGuestName" class="form-control" placeholder="e.g. Dr. Rajesh Sharma" required style="background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.15); color: #fff;">
+                <label for="vipGuestName" style="font-size: 0.82rem; color: #cbd5e1; margin-bottom: 0.35rem; display: block;">Guest Full Name *</label>
+                <input type="text" id="vipGuestName" class="form-control" placeholder="e.g. Dr. Rajesh Sharma" aria-label="Guest Full Name" required style="background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.15); color: #fff;">
               </div>
 
               <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem;">
                 <div class="form-group">
-                  <label style="font-size: 0.82rem; color: #cbd5e1; margin-bottom: 0.35rem; display: block;">Phone Number (+91) *</label>
-                  <input type="tel" id="vipGuestPhone" class="form-control" placeholder="+91 98765 43210" required style="background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.15); color: #fff;">
+                  <label for="vipGuestPhone" style="font-size: 0.82rem; color: #cbd5e1; margin-bottom: 0.35rem; display: block;">Phone Number (+91) *</label>
+                  <input type="tel" id="vipGuestPhone" class="form-control" placeholder="+91 98765 43210" aria-label="Phone Number" required style="background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.15); color: #fff;">
                 </div>
                 <div class="form-group">
-                  <label style="font-size: 0.82rem; color: #cbd5e1; margin-bottom: 0.35rem; display: block;">Email Address *</label>
-                  <input type="email" id="vipGuestEmail" class="form-control" placeholder="rajesh@example.com" required style="background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.15); color: #fff;">
+                  <label for="vipGuestEmail" style="font-size: 0.82rem; color: #cbd5e1; margin-bottom: 0.35rem; display: block;">Email Address *</label>
+                  <input type="email" id="vipGuestEmail" class="form-control" placeholder="rajesh@example.com" aria-label="Email Address" required style="background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.15); color: #fff;">
                 </div>
               </div>
 
               <div style="margin-bottom: 1rem;">
-                <label style="font-size: 0.82rem; color: #cbd5e1; margin-bottom: 0.35rem; display: block;">Preferred Date of Visit *</label>
-                <input type="date" id="vipGuestDate" class="form-control" required style="background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.15); color: #fff;">
+                <label for="vipGuestDate" style="font-size: 0.82rem; color: #cbd5e1; margin-bottom: 0.35rem; display: block;">Preferred Date of Visit *</label>
+                <input type="date" id="vipGuestDate" class="form-control" aria-label="Preferred Date of Visit" required style="background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.15); color: #fff;">
               </div>
 
               <label style="font-size: 0.82rem; color: #cbd5e1; margin-bottom: 0.5rem; display: block;">Select Best Architectural Lighting Window:</label>
