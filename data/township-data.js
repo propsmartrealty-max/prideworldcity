@@ -49,8 +49,8 @@ const TOWNSHIP_DATA = {
       description: "A new chapter at Pride World City. Sited across 5.9 acres with 5 towers, Valencia offers East-West facing sun-side residences planned for morning sunrise, evening twilight, and 20+ curated amenities.",
       image: "assets/images/Twilight-Valencia-Apartment-Launch-Banner.webp.bv.webp",
       entranceImage: "assets/images/19-entrance-evening-838x386.jpg",
-      masterLayoutImage: "assets/images/11-original.png",
-      masterLayout: "assets/images/11-original.png",
+      masterLayoutImage: "assets/images/11-original.webp",
+      masterLayout: "assets/images/11-original.webp",
       logo: "assets/images/Pride-World-City-Valencia-Logo.webp",
       accentColor: "#f43f5e",
       features: [
@@ -1059,7 +1059,7 @@ const TOWNSHIP_DATA = {
       title: "Valencia Master Layout & Connectivity Plan",
       category: "masterplan",
       categoryLabel: "Township Masterplan",
-      image: "assets/images/11-original.png",
+      image: "assets/images/11-original.webp",
       desc: "Master layout diagram of Valencia's 5.9-acre enclave within Pride World City (illustrative planning view)."
     },
     {
@@ -1111,7 +1111,7 @@ const TOWNSHIP_DATA = {
     logo: "assets/images/Pride-World-City-Valencia-Logo.webp",
     banner: "assets/images/Twilight-Valencia-Apartment-Launch-Banner.webp.bv.webp",
     entrance: "assets/images/19-entrance-evening-838x386.jpg",
-    masterLayout: "assets/images/11-original.png",
+    masterLayout: "assets/images/11-original.webp",
     overview: "At Valencia, the sun becomes part of everyday life. The East-West open apartments welcome sunlight from morning to evening, creating brighter living spaces and a lifestyle that stays connected to the outdoors. It is a home designed for an All Day Sun, All-Side Sunny Side across 5.9 acres.",
     reraNo: "P52100052309",
     pillars: [

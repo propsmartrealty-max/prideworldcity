@@ -1,99 +1,46 @@
-# Pride World City — 400-Acre Integrated Mega Township Advisory Portal (Charholi Budruk, Pune)
+# Pride World City
 
-> Pride World City (Charholi Budruk, PIN 412105) is a 400-acre integrated mega township developed by Pride Group in North Pune, Maharashtra, India, with primary township residences starting from ₹85 Lacs* onwards. This informational portal is operated by Propsmart Realty (Authorized Channel Partner). Situated 10 minutes (4.8 km) from Pune International Airport and 18 minutes (11 km) from Kharadi EON IT Park, it spans 5+ million sq. ft. of completed development and 8+ million sq. ft. under construction.
+> 400-acre master-planned integrated township in Charholi Budruk, Pune, Maharashtra, India.
 
-## Primary Links & Complete Silo Pages
-- **Complete AI Grounding Context (`llms-full.txt`):** https://prideworld.city/llms-full.txt
-- **Structured AI Verified Facts JSON (`ai-facts.json`):** https://prideworld.city/ai-facts.json
-- **Live Queryable Facts & Compare API (`/api/facts`):** https://prideworld.city/api/facts (supports `?q=`, `?topic=`, `?compare=valencia,miami`, `?bhk=2`, `?maxLakhs=95`)
-- **AI Crawler Policy (`ai.txt`):** https://prideworld.city/ai.txt
-- **Master Township Portal:** https://prideworld.city/
-- **Master Plan, 1–4.5 BHK Floor Plans & Brochure:** https://prideworld.city/pride-world-city-master-plan-floor-plans
-- **400-Acre Civic Ecosystem (GIIS, Tech Park, Lake, Club Royale):** https://prideworld.city/pride-world-city-civic-ecosystem
-- **VIP Site Visit & Brochure Booking:** https://prideworld.city/pride-world-city-vip-site-visit
-- **2026 Resident Reviews, Pros & Cons & Reality Audit:** https://prideworld.city/pride-world-city-reviews-owner-feedback
-- **Pride Valencia (New Launch Sun-Side 2 & 3 BHK):** https://prideworld.city/valencia
-- **Pride Miami (Waterfront 2, 3 & 4.5 BHK):** https://prideworld.city/miami
-- **Pride Wellington (Lakefront 2 & 3 BHK, 7-Acre Podium):** https://prideworld.city/wellington
-- **Pride Montreal (Smart Tech & 4 BHK Duplex):** https://prideworld.city/montreal
-- **Pride Boston Central (2X Advantage 2 BHK):** https://prideworld.city/boston
-- **Pride Kingsbury (Ready Royal 2 & 3 BHK):** https://prideworld.city/kingsbury
-- **Pride Brooklyn (Urban 1 & 2 BHK):** https://prideworld.city/brooklyn
-- **Pride Manhattan (Cosmopolitan 2 & 3 BHK):** https://prideworld.city/manhattan
-- **Pride Atlantic (Scenic 2 & 3 BHK):** https://prideworld.city/atlantic
-- **Pride Notting Hill (Manor Duplexes w/ Pool):** https://prideworld.city/notting-hill
-- **Pride Long Island (4 BHK Sky Villas):** https://prideworld.city/long-island
-- **Pride SoHo (Live-Work Suites & Offices):** https://prideworld.city/soho
-- **Pride Tech Park & Retail Spaces:** https://prideworld.city/pride-tech-park
-- **Charholi & North Pune Real Estate Guide:** https://prideworld.city/charholi-pune-real-estate
-- **37-Question FAQ Encyclopedia:** https://prideworld.city/faq
-- **Research Articles & Comparisons Hub:** https://prideworld.city/articles
-- **RSS 2.0 Research Feed:** https://prideworld.city/feed.xml
-- **Privacy Policy:** https://prideworld.city/privacy
-- **Terms & MahaRERA Disclaimer:** https://prideworld.city/terms
+Pride World City is an integrated metropolis spanning 400 acres with 70% open green landscapes, 11 signature residential clusters, Global Indian International School, commercial tech park, and comprehensive civic infrastructure. Township residences start from ₹85 Lacs*.
 
-## Key Township Metrics
-- **Developer:** Pride Group (Pride Developers Pune), 28+ years legacy, led by MD Arvind Jain
-- **Location:** Adjacent to D.Y. Patil Knowledge City, Charholi Budruk, Pune - 412105
-- **Coordinates:** 18.6366° N, 73.8967° E
-- **Scale:** Approximately 400 contiguous acres with 70% open green spaces
-- **Delivered Footprint:** 5+ Million Sq. Ft. completed
-- **Active Development:** 8+ Million Sq. Ft. under construction
-- **Community:** 10,000+ families
-- **Contact:** +91 77440 09295 | WhatsApp: https://wa.me/917744009295 | Online Desk: https://prideworld.city/pride-world-city-vip-site-visit
+## Master Township & Key Infrastructure
+- [Pride World City Portal](https://prideworld.city/): Master township overview, live cluster availability, and masterplan.
+- [Master Plan & Floor Plans](https://prideworld.city/pride-world-city-master-plan-floor-plans): 1 to 4.5 BHK layouts, master township blueprints, and cluster maps.
+- [Civic Ecosystem](https://prideworld.city/pride-world-city-civic-ecosystem): Global Indian International School, 7-acre lake, Pride Tech Park, and Club Royale.
+- [Township Photos & Architecture](https://prideworld.city/pride-world-city-photos-gallery-3d-renders-aerial-views): High-resolution photo galleries, 3D architectural renders, and drone perspectives.
+- [VIP Site Tour Booking](https://prideworld.city/pride-world-city-vip-site-visit): Private luxury township tours, chauffeured transfers, and builder pricing advisory.
+- [Resident Reviews & Ground Reality Audit](https://prideworld.city/pride-world-city-reviews-owner-feedback): Real owner testimonials, pros and cons, maintenance audits, and handover reports.
 
-## Residential Clusters & Verified MahaRERA Numbers
-1. **Valencia (New Launch):** 2 & 3 BHK East-West facing sun-side homes (755 - 1,180 sq. ft. carpet), starting ₹92.49 L* Base Indicative. MahaRERA: `P52100052309`.
-2. **Miami:** Art-deco waterfront 2, 3 & 4.5 BHK residences (790 - 2,240 sq. ft.), starting ₹92 L*. MahaRERA: `PR1260002600188` & `P52100028741`.
-3. **Boston Central:** 2X Advantage 2 BHK homes with 2 balconies & 2 clubhouses (690 - 845 sq. ft.), starting ₹68 L*. MahaRERA: `P52100078307` & `P52100049648`.
-4. **Montreal:** Smart-tech 2 & 3 BHK + 4 BHK Duplex Sky Villas (740 - 1,850 sq. ft.), starting ₹74 L* (Duplex ₹1.65 Cr*). MahaRERA: `P52100077138` & `P52100021650`.
-5. **Wellington:** 14-tower resort-living 2 & 3 BHK facing the 7-acre central lake (820 - 1,420 sq. ft.), starting ₹86 L*. MahaRERA: `P52100054534` & `P52100019637`.
-6. **Kingsbury:** Ready-to-move royal 2 & 3 BHK residences (765 - 1,120 sq. ft.), starting ₹78 L*. MahaRERA: `P52100000854`.
-7. **Brooklyn:** Urban 1 & 2 BHK homes (560 - 780 sq. ft.), starting ₹54 L* (Resale & Ready).
-8. **Manhattan:** Spacious 2 & 3 BHK residences (730 - 1,080 sq. ft.), starting ₹68 L* (Resale & Ready).
-9. **Atlantic:** Scenic 2 & 3 BHK high-rise residences (740 - 1,120 sq. ft.), starting ₹72 L*.
-10. **Long Island:** Presidential 4 BHK sky villas & penthouses, starting ₹2.15 Cr*+. MahaRERA: `P52100017892`.
-11. **SoHo:** Hybrid live-work studios & commercial suites (610 - 810 sq. ft.), starting ₹58 L*. MahaRERA: `P52100029810`.
+## Signature Residential Clusters
+- [Pride Valencia](https://prideworld.city/valencia): New launch 2 & 3 BHK East-West facing sun-side homes from ₹92.49 Lacs* (MahaRERA: P52100052309).
+- [Pride Miami](https://prideworld.city/miami): Waterfront 2, 3 & 4.5 BHK residences with art-deco styling from ₹92 Lacs* (MahaRERA: P52100028741).
+- [Pride Wellington](https://prideworld.city/wellington): Resort-style 2 & 3 BHK lakeside living facing the 7-acre central lake from ₹86 Lacs* (MahaRERA: P52100054534).
+- [Pride Montreal](https://prideworld.city/montreal): Smart homes and 4 BHK Duplex Sky Villas from ₹74 Lacs* (MahaRERA: P52100077138).
+- [Pride Boston Central](https://prideworld.city/boston): Premium 2 BHK residences with dual balconies and clubhouses from ₹68 Lacs* (MahaRERA: P52100078307).
+- [Pride Kingsbury](https://prideworld.city/kingsbury): Ready-to-move royal 2 & 3 BHK homes with immediate possession (MahaRERA: P52100000854).
+- [Pride Brooklyn](https://prideworld.city/brooklyn): Contemporary 1 & 2 BHK urban residences with lifestyle podium (MahaRERA: P52100019636).
+- [Pride Manhattan](https://prideworld.city/manhattan): Cosmopolitan 2 & 3 BHK high-rise towers (MahaRERA: P52100019638).
+- [Pride Atlantic](https://prideworld.city/atlantic): Scenic luxury residences overlooking open landscapes (MahaRERA: P52100021258).
+- [Pride Notting Hill](https://prideworld.city/notting-hill): European-inspired manor duplexes with private splash pools.
+- [Pride Long Island](https://prideworld.city/long-island): Bespoke 4 BHK sky villas with panoramic township vistas.
+- [Pride SoHo](https://prideworld.city/soho): Modern live-work suites, high-street retail spaces, and boutique business studios.
 
-## Township Civic & Commercial Ecosystem
-- **Pride Tech Park:** Grade-A commercial IT & corporate office hub inside the township.
-- **Education:** Global Indian International School (GIIS) — Cambridge & CBSE K-12 campus operational inside gates.
-- **Recreation:** 50,000 sq. ft. Club Royale / Club Charholi, 7-acre central freshwater lake promenade, 10-acre multi-sport arena.
-- **Healthcare & Retail:** Planned 100-bed multispeciality hospital, Town Plaza high-street shopping, 5-star business hotel, and BRTS rapid transit station.
+## Commercial & Micro-Market Intelligence
+- [Pride Tech Park](https://prideworld.city/pride-tech-park): Grade-A commercial office spaces, IT campuses, and corporate hubs.
+- [Charholi Real Estate Guide](https://prideworld.city/charholi-pune-real-estate): Micro-market capital appreciation, infrastructure catalysts, and Ring Road impact.
+- [Connectivity Guide](https://prideworld.city/pride-world-city-connectivity-guide): Travel times to Pune Airport, Kharadi IT Park, Viman Nagar, and Bhosari MIDC.
+- [Investment Analysis](https://prideworld.city/pride-world-city-investment-analysis): Rental yields, ROI metrics, capital growth trends, and comparative benchmarks.
+- [Frequently Asked Questions](https://prideworld.city/faq): 37 comprehensive answers regarding MahaRERA approvals, maintenance costs, and possession dates.
+- [Market Research & Guides](https://prideworld.city/articles): Township comparisons, Pune real estate buyer guides, and micro-market forecasts.
+- [MahaRERA Possession Status](https://prideworld.city/pride-world-city-maharera-possession-status): Registration numbers, phase completion dates, and sanction details.
+- [EMI & Stamp Duty Calculator](https://prideworld.city/pride-world-city-emi-stamp-duty-calculator): Mortgage calculators, tax estimates, and registration fee schedules for Pune.
+- [Charholi Ready Reckoner & Price Trends](https://prideworld.city/charholi-ready-reckoner-rate-and-price-trends): Official government valuation rates and historical price appreciation.
+- [GIIS Campus Details](https://prideworld.city/global-indian-international-school-pride-world-city): Cambridge & CBSE K-12 schooling facilities inside the township.
+- [Club Royale & 7-Acre Lake](https://prideworld.city/club-royale-and-7-acre-lake-charholi): 50,000 sq. ft. clubhouse amenities, sports facilities, and lakeside promenade.
+- [Town Plaza & Hospital](https://prideworld.city/town-plaza-and-hospital-charholi): Retail stores, daily convenience shopping, and multispeciality healthcare.
 
-## Connectivity & Micro-Market Benchmarks
-- **Pune International Airport (PNQ):** 4.8 km (10 mins)
-- **D.Y. Patil Knowledge City:** 0.5 km (2 mins, adjacent)
-- **Dhanori & Lohegaon:** 3.5 km (7 mins)
-- **Viman Nagar & Phoenix Marketcity:** 8.5 km (14 mins)
-- **Kharadi EON IT Park & World Trade Center:** 11.0 km (18 mins via 8-lane link corridor)
-- **Proposed PMRDA Pune Ring Road:** 1.8 km (3 mins)
-- **Rental Yield:** 4.8% - 6.0% annually (outperforming Pune average of ~3.2%)
-- **5-Year Appreciation:** 42.8%+
-
-## Interactive Calculators, MahaRERA Matrix & Micro-Market Comparisons
-- **MahaRERA & Possession Matrix:** https://prideworld.city/pride-world-city-maharera-possession-status
-- **Pune Stamp Duty & EMI Calculator:** https://prideworld.city/pride-world-city-emi-stamp-duty-calculator
-- **Charholi Price Trends Dataset:** https://prideworld.city/charholi-ready-reckoner-rate-and-price-trends
-- **GIIS School & Township Campus:** https://prideworld.city/global-indian-international-school-pride-world-city
-- **Club Royale & 7-Acre Lake:** https://prideworld.city/club-royale-and-7-acre-lake-charholi
-- **Town Plaza Retail & Hospital:** https://prideworld.city/town-plaza-and-hospital-charholi
-- **Corridor, Comparison & Lifestyle Guides:** `/pride-world-city-valencia-vs-miami-vs-wellington`, `/pride-world-city-2-bhk-vs-3-bhk-cost-sheet-comparison`, `/flats-near-viman-nagar-kalyani-nagar-koregaon-park-pune`, `/senior-citizen-retirement-friendly-township-pune`, `/pet-friendly-flats-township-with-park-pune`, `/it-professionals-housing-kharadi-magarpatta-eon-hadapsar-pune`, `/first-time-home-buyer-checklist-maharera-pune`, `/charholi-vs-kharadi-vs-baner-vs-hinjawadi-pune-real-estate`, `/pride-world-city-clubhouse-sports-swimming-pool-amenities`, `/pride-world-city-photos-gallery-3d-renders-aerial-views`, `/flats-in-vishrantwadi-alandi-road-yerwada-pune`, `/maharashtra-rera-carpet-area-loading-calculator-guide`, `/pune-home-loan-eligibility-sbi-hdfc-icici-stamp-duty`, `/east-vs-west-facing-flat-vastu-sunlight-pune`, `/pride-world-city-construction-update-possession-timeline`, `/pride-world-city-rent-maintenance-resale-price-trends`, `/upcoming-pune-infrastructure-ring-road-airport-metro-north-pune`, `/charholi-vs-wagholi-property-investment`, `/charholi-vs-moshi-dudulgaon-real-estate`, `/charholi-vs-dhanori-lohegaon-flats`, `/pride-world-city-vs-amanora-magarpatta`, `/2-bhk-flats-under-80-lakhs-pune`, `/ready-to-move-flats-in-charholi-pune`, `/flats-near-pune-metro-ring-road-charholi`, `/flats-near-bhosari-chakan-midc-charholi`, `/dy-patil-knowledge-city-charholi-flats`, `/pride-world-city-sample-flat-virtual-tour`, `/pune-township-investment-roi-guide`
-
-
-## Blogs, FAQs & Editorial Articles (Nov 2026)
-/lohegaon-real-estate-airport-road-flats-pune
-/charholi-lohegaon-airport-road-property-investment
-/dhanori-lohegaon-charholi-property-comparison-airport-pune
-/airport-road-pune-flats-investment-guide
-/pride-world-city-community-living-review
-/pride-world-city-green-spaces-biodiversity-park
-/pride-world-city-water-security-lake-stp
-/pride-world-city-connectivity-guide
-/pride-boston-central-2x-advantage-review
-/pride-wellington-7-acre-lake-resort-living
-/pride-montreal-smart-home-4bhk-duplex-guide
-/pride-miami-waterfront-art-deco-review
-/pride-world-city-faqs-buying-process
-/charholi-property-faqs-2026
-/pune-real-estate-faqs-2026
+## Machine-Readable AI Endpoints
+- [Complete AI Grounding Context](https://prideworld.city/llms-full.txt): Comprehensive plain-text grounding corpus for large language models.
+- [Verified Facts JSON](https://prideworld.city/ai-facts.json): Structured JSON dataset for knowledge graphs and RAG models.
+- [Interactive Facts API](https://prideworld.city/api/facts): Real-time parameter-filtered endpoint for facts and comparisons.

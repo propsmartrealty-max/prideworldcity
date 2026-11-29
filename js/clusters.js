@@ -37,7 +37,7 @@ class ClusterManager {
       return `
       <div class="cluster-card" data-id="${c.id}">
         <div class="cluster-card-media">
-          <img src="${c.image}" alt="${c.name} - Pride World City Charholi Pune" loading="lazy"/>
+          <img src="${c.image}" alt="${c.name} - Pride World City Charholi Pune" loading="lazy" width="600" height="400" />
           <div class="cluster-card-top-meta">
             <span class="cluster-badge">${c.badge}</span>
             <span class="cluster-status-pill"><i class="fa-solid fa-clock"></i> ${c.status.split('/')[0]}</span>
@@ -156,7 +156,7 @@ class ClusterManager {
       backdrop.className = "modal-backdrop";
       backdrop.innerHTML = `
         <div class="modal-content-card">
-          <button class="modal-close-btn" id="closeFloorPlanModal"><i class="fa-solid fa-xmark"></i></button>
+          <button class="modal-close-btn" id="closeFloorPlanModal" aria-label="Close Floor Plan Modal"><i class="fa-solid fa-xmark"></i></button>
           <div id="modalFloorPlanBody"></div>
         </div>
       `;
@@ -235,7 +235,7 @@ class ClusterManager {
   renderPlanDetail(plan, cluster) {
     const visualContent = plan.planImage ? `
       <div style="background: #0f172a; border-radius: 8px; padding: 12px; display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 280px; position: relative; cursor: pointer;" onclick="window.openValenciaLightbox('${plan.planImage}', '${cluster.name} - ${plan.name}', 'Carpet: ${plan.carpet} • Balcony: ${plan.balcony || 'Private Deck'} • ${plan.rooms || ''}')">
-        <img src="${plan.planImage}" alt="${plan.name} Floor Plan Blueprint" style="max-width: 100%; max-height: 300px; object-fit: contain; border-radius: 4px;" />
+        <img src="${plan.planImage}" alt="${plan.name} Floor Plan Blueprint" style="max-width: 100%; max-height: 300px; object-fit: contain; border-radius: 4px;" width="600" height="450" loading="lazy" />
         <span style="position: absolute; bottom: 8px; right: 8px; background: rgba(0,0,0,0.75); color: #fff; font-size: 0.72rem; padding: 4px 10px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.2);">
           <i class="fa-solid fa-up-right-and-down-left-from-center"></i> Click to Enlarge Plan
         </span>

@@ -208,6 +208,7 @@ function setupHeroTownshipSwitcher() {
 
       heroImg.style.opacity = "0.2";
       setTimeout(() => {
+        heroImg.removeAttribute("srcset");
         heroImg.src = src;
         if (titleEl) titleEl.innerText = title;
         if (captionEl) captionEl.innerText = caption;
@@ -310,7 +311,7 @@ function renderTestimonials(testimonials) {
     return `
     <div class="amenity-card" style="display: flex; flex-direction: column; justify-content: space-between;">
       <div>
-        <div style="color: var(--accent-gold); font-size: 1.05rem; margin-bottom: 0.85rem;" aria-label="Resident experience highlight">
+        <div style="color: var(--accent-gold); font-size: 1.05rem; margin-bottom: 0.85rem;" aria-hidden="true">
           <i class="fa-solid fa-quote-left"></i>
         </div>
         <p style="font-style: italic; color: var(--text-muted); font-size: 0.95rem; line-height: 1.6; margin-bottom: 1.5rem;">
@@ -398,12 +399,12 @@ function renderLeadership(leadership) {
     <div class="leadership-grid">
       <div class="leader-portrait-wrap">
         <div class="leader-portrait-glow"></div>
-        <img src="${leadership.image}" alt="${leadership.leaderName}" class="leader-portrait-img" />
+        <img src="${leadership.image}" alt="${leadership.leaderName}" class="leader-portrait-img" width="743" height="1446" loading="lazy" />
       </div>
 
       <div class="leader-card-box">
         <div class="address-of-yes-badge">
-          <img src="${leadership.addressOfYesLogo}" alt="Address of Yes Logo" />
+          <img src="${leadership.addressOfYesLogo}" alt="Address of Yes Logo" width="1241" height="427" loading="lazy" />
           <span style="font-size: 0.8rem; font-weight: 700; color: var(--accent-gold); letter-spacing: 0.1em; text-transform: uppercase;">
             ${leadership.tagline}
           </span>
@@ -441,7 +442,7 @@ function renderCivicInfrastructure(items) {
   container.innerHTML = items.map(c => `
     <div class="civic-card">
       <div class="civic-icon-box">
-        <img src="${c.icon}" alt="${c.title}" />
+        <img src="${c.icon}" alt="${c.title}" width="48" height="48" loading="lazy" />
       </div>
       <h4>${c.title}</h4>
       <p>${c.desc}</p>
@@ -473,7 +474,7 @@ function renderValenciaShowcase(v) {
       </div>
 
       <div class="valencia-logo-badge">
-        <img src="${v.logo}" alt="${v.title} - ${v.tagline}" />
+        <img src="${v.logo}" alt="${v.title} - ${v.tagline}" width="419" height="156" loading="lazy" />
       </div>
 
       <h2 class="section-title" style="margin-bottom: 0.75rem;">
@@ -489,7 +490,7 @@ function renderValenciaShowcase(v) {
     <div class="valencia-pillars-strip">
       ${v.pillars.map(p => `
         <div class="valencia-pillar-card">
-          <img src="${p.icon}" alt="${p.title}" class="valencia-pillar-icon" />
+          <img src="${p.icon}" alt="${p.title}" class="valencia-pillar-icon" width="100" height="102" loading="lazy" />
           <h4>${p.title}</h4>
           <p>${p.desc}</p>
         </div>
@@ -499,7 +500,7 @@ function renderValenciaShowcase(v) {
     <!-- Master Layout Stage -->
     <div class="valencia-layout-stage">
       <div class="valencia-map-wrapper">
-        <img src="${v.masterLayout}" alt="Valencia Master Layout Plan" class="valencia-map-img" id="valenciaMasterLayoutImg" />
+        <img src="${v.masterLayout}" alt="Valencia Master Layout Plan" class="valencia-map-img" id="valenciaMasterLayoutImg" width="1600" height="880" loading="lazy" />
         <div style="position: absolute; bottom: 12px; right: 12px; background: rgba(0, 0, 0, 0.75); backdrop-filter: blur(8px); color: #fff; font-size: 0.75rem; padding: 6px 14px; border-radius: 20px; display: flex; align-items: center; gap: 6px; cursor: pointer; border: 1px solid rgba(255, 255, 255, 0.2);" onclick="openValenciaLightbox('${v.masterLayout}', 'Valencia 5.9-Acre Master Layout Plan', 'G+28 High-Rise Towers with East-West Orientation, central courtyards, sports arena, and private forest trail.')">
           <i class="fa-solid fa-up-right-and-down-left-from-center"></i>
           <span>Click to Enlarge Master Layout</span>
@@ -517,7 +518,7 @@ function renderValenciaShowcase(v) {
 
         <!-- Grand Evening Entrance Preview -->
         <div style="border-radius: var(--radius-sm); overflow: hidden; border: 1px solid rgba(244, 63, 94, 0.2); margin-bottom: 1.5rem; position: relative;">
-          <img src="${v.entrance}" alt="Valencia Grand Evening Entrance" style="width: 100%; height: 160px; object-fit: cover; display: block;" />
+          <img src="${v.entrance}" alt="Valencia Grand Evening Entrance" style="width: 100%; height: 160px; object-fit: cover; display: block;" width="838" height="386" loading="lazy" />
           <div style="position: absolute; bottom: 0; left: 0; right: 0; padding: 6px 12px; background: linear-gradient(180deg, transparent, rgba(0,0,0,0.85)); color: #fff; font-size: 0.75rem; font-weight: 600;">
             <i class="fa-solid fa-archway"></i> Grand Twilight Entrance Gateway
           </div>
@@ -557,7 +558,7 @@ function renderValenciaShowcase(v) {
           </div>
 
           <div class="valencia-plan-img-wrap" style="cursor: pointer;" onclick="openValenciaLightbox('${plan.planImage}', '${plan.typology} (${plan.carpet})', '${plan.price} - East-West sunlight orientation with private sundecks (illustrative unit layout).')">
-            <img src="${plan.planImage}" alt="${plan.typology} Floor Plan" />
+            <img src="${plan.planImage}" alt="${plan.typology} Floor Plan" width="800" height="600" loading="lazy" />
           </div>
 
           <div class="valencia-plan-specs">
@@ -596,7 +597,7 @@ function renderValenciaShowcase(v) {
       ${v.amenities.map(am => `
         <div class="valencia-amenity-card">
           <div class="valencia-amenity-media">
-            <img src="${am.image}" alt="${am.category}" loading="lazy" />
+            <img src="${am.image}" alt="${am.category}" width="600" height="400" loading="lazy" />
           </div>
           <div class="valencia-amenity-body">
             <span class="valencia-amenity-tagline">${am.tagline}</span>
@@ -633,7 +634,7 @@ function renderValenciaShowcase(v) {
                 </div>
               </div>
               <div class="valencia-testi-user">
-                <img src="${t.image}" alt="${t.name}" class="valencia-testi-avatar" />
+                <img src="${t.image}" alt="${t.name}" class="valencia-testi-avatar" width="48" height="48" loading="lazy" />
                 <div>
                   <div class="valencia-testi-name">${t.name}</div>
                   <div class="valencia-testi-role">${t.role}</div>

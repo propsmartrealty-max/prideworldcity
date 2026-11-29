@@ -578,13 +578,23 @@
   <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preload" as="image" href="assets/images/pride-world-city-Bird-eye-view.jpeg.bv.webp" type="image/webp" fetchpriority="high">
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Cinzel:wght@600;700;800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="preload" as="image" href="assets/images/pride-world-city-Bird-eye-view-mobile.webp" type="image/webp" media="(max-width: 768px)" fetchpriority="high">
+  <link rel="preload" as="image" href="assets/images/pride-world-city-Bird-eye-view.jpeg.bv.webp" type="image/webp" media="(min-width: 769px)" fetchpriority="high">
+  <link rel="preload" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Cinzel:wght@600;700;800;900&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Cinzel:wght@600;700;800;900&display=swap">
+  </noscript>
+  <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  </noscript>
 
   <!-- Bespoke Stylesheets -->
-  <link rel="stylesheet" href="css/style.css?v=20261127i">
-  <link rel="stylesheet" href="css/masterplan.css?v=20261127i">
+  <link rel="stylesheet" href="css/style.css?v=20261129b">
+  <link rel="preload" href="css/masterplan.css?v=20261129b" as="style" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript>
+    <link rel="stylesheet" href="css/masterplan.css?v=20261129b">
+  </noscript>
   <link rel="dns-prefetch" href="https://maps.googleapis.com">
   <link rel="dns-prefetch" href="https://maps.gstatic.com">
   <link rel="dns-prefetch" href="https://www.google-analytics.com">
@@ -891,9 +901,9 @@
       <div class="nav-actions">
         <!-- Lighting Simulator Switch (Default: Day Bright) -->
         <div class="lighting-switch" title="Architectural Lighting Simulator">
-          <button class="mode-btn active" data-mode="day" title="Bright Daylight Scene"><i class="fa-solid fa-sun"></i></button>
-          <button class="mode-btn" data-mode="sunset" title="Golden Hour Sunset Scene"><i class="fa-solid fa-sun-plant-wilt"></i></button>
-          <button class="mode-btn" data-mode="night" title="Starlit Night Scene"><i class="fa-solid fa-moon"></i></button>
+          <button class="mode-btn active" data-mode="day" title="Bright Daylight Scene" aria-label="Bright Daylight Scene"><i class="fa-solid fa-sun"></i></button>
+          <button class="mode-btn" data-mode="sunset" title="Golden Hour Sunset Scene" aria-label="Golden Hour Sunset Scene"><i class="fa-solid fa-sun-plant-wilt"></i></button>
+          <button class="mode-btn" data-mode="night" title="Starlit Night Scene" aria-label="Starlit Night Scene"><i class="fa-solid fa-moon"></i></button>
         </div>
 
         <a href="/pride-world-city-vip-site-visit" class="btn btn-gold btn-nav-vip">
@@ -949,7 +959,7 @@
         <div class="hero-stage-col">
           <div class="hero-card-preview">
             <div class="preview-media-wrap">
-              <img id="heroMasterImg" src="assets/images/pride-world-city-Bird-eye-view.jpeg.bv.webp" alt="Pride World City 400-Acre Master Township" class="hero-master-img" fetchpriority="high" width="1080" height="1350" />
+              <img id="heroMasterImg" src="assets/images/pride-world-city-Bird-eye-view.jpeg.bv.webp" srcset="assets/images/pride-world-city-Bird-eye-view-mobile.webp 560w, assets/images/pride-world-city-Bird-eye-view.jpeg.bv.webp 1080w" sizes="(max-width: 768px) 100vw, 540px" alt="Pride World City 400-Acre Master Township" class="hero-master-img" fetchpriority="high" width="1080" height="1350" />
               <div class="hero-floating-badge-top">
                 <span class="live-indicator-dot"></span>
                 <span id="heroStageBadge">400+ ACRES MEGA TOWNSHIP</span>
@@ -963,7 +973,7 @@
             <div class="preview-body">
               <div class="hero-stage-head-row">
                 <div class="hero-master-caption" id="heroStageCaption">Master Township Aerial Horizon</div>
-                <h3 class="hero-stage-title" id="heroStageTitle">Self-Sustaining Global Metropolis in Charholi</h3>
+                <h2 class="hero-stage-title" id="heroStageTitle">Self-Sustaining Global Metropolis in Charholi</h2>
               </div>
               <p class="hero-stage-desc" id="heroStageDesc">
                 70% open green belts, 11 residential &amp; commercial clusters, 7-acre natural lake, and complete civic infrastructure.
@@ -1031,9 +1041,9 @@
         <!-- Interactive Masterplan Canvas -->
         <div class="masterplan-canvas-wrap">
           <div class="masterplan-controls-bar">
-            <button class="map-control-btn" id="zoomInMapBtn" title="Zoom In"><i class="fa-solid fa-plus"></i></button>
-            <button class="map-control-btn" id="zoomOutMapBtn" title="Zoom Out"><i class="fa-solid fa-minus"></i></button>
-            <button class="map-control-btn" id="resetZoomMapBtn" title="Reset View"><i class="fa-solid fa-arrows-rotate"></i></button>
+            <button class="map-control-btn" id="zoomInMapBtn" title="Zoom In" aria-label="Zoom In"><i class="fa-solid fa-plus"></i></button>
+            <button class="map-control-btn" id="zoomOutMapBtn" title="Zoom Out" aria-label="Zoom Out"><i class="fa-solid fa-minus"></i></button>
+            <button class="map-control-btn" id="resetZoomMapBtn" title="Reset View" aria-label="Reset View"><i class="fa-solid fa-arrows-rotate"></i></button>
           </div>
           <div id="masterplanCanvasArea" style="width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;">
             <!-- Masterplan SVG injected via masterplan.js -->
@@ -1912,10 +1922,10 @@
         </div>
         <div class="rera-qr-strip">
           <div class="rera-qr-box" title="Scan to verify MahaRERA registration">
-            <img src="assets/images/rera-qr.webp" alt="MahaRERA QR Code" width="110" height="107" />
+            <img src="assets/images/rera-qr.webp" alt="MahaRERA QR Code" width="110" height="107" loading="lazy" />
           </div>
           <div class="rera-qr-box" title="Boston Phase QR Certificate">
-            <img src="assets/images/BOSTON-A-B-C-P52100049648.webp" alt="Boston Cluster QR Certificate" width="1920" height="1920" />
+            <img src="assets/images/BOSTON-A-B-C-P52100049648.webp" alt="Boston Cluster QR Certificate" width="1920" height="1920" loading="lazy" />
           </div>
         </div>
       </div>
@@ -2151,7 +2161,7 @@
           <span style="font-size: 0.7rem; color: #10b981;"><i class="fa-solid fa-circle" style="font-size: 6px;"></i> Active AI Advisor</span>
         </div>
       </div>
-      <button class="map-control-btn" id="closeConcierge" style="width: 28px; height: 28px; font-size: 0.75rem;"><i class="fa-solid fa-xmark"></i></button>
+      <button class="map-control-btn" id="closeConcierge" title="Close Concierge" aria-label="Close Concierge" style="width: 28px; height: 28px; font-size: 0.75rem;"><i class="fa-solid fa-xmark"></i></button>
     </div>
 
     <div class="concierge-chat-body" id="conciergeChatBody">
@@ -2171,7 +2181,7 @@
 
     <div class="concierge-footer">
       <input type="text" id="conciergeInput" class="form-control" placeholder="Ask about clusters, prices, amenities..." style="padding: 0.5rem 0.8rem; font-size: 0.82rem;">
-      <button class="btn btn-gold" id="conciergeSendBtn" style="padding: 0.5rem 0.9rem; border-radius: var(--radius-sm); font-size: 0.82rem;">
+      <button class="btn btn-gold" id="conciergeSendBtn" aria-label="Send VIP Concierge Message" style="padding: 0.5rem 0.9rem; border-radius: var(--radius-sm); font-size: 0.82rem;">
         <i class="fa-solid fa-paper-plane"></i>
       </button>
     </div>
@@ -2190,7 +2200,7 @@
   <!-- ==================== CREATIVE VIP EXPERIENCE & ENQUIRY MODAL ==================== -->
   <div class="vip-experience-modal" id="vipExperienceModal">
     <div class="vip-experience-card">
-      <button class="vip-modal-close-btn" id="closeVipModalBtn" title="Close"><i class="fa-solid fa-xmark"></i></button>
+      <button class="vip-modal-close-btn" id="closeVipModalBtn" title="Close VIP Booking Modal" aria-label="Close VIP Booking Modal"><i class="fa-solid fa-xmark"></i></button>
 
       <!-- Modal Head -->
       <div class="vip-modal-header">
@@ -2232,7 +2242,7 @@
               <!-- Valencia -->
               <div class="vip-enclave-card selected" data-enclave-id="valencia" data-enclave-name="Valencia" data-badge="Sun-Side Living (₹92.49 L*)">
                 <div class="vip-enclave-radio"></div>
-                <img src="assets/images/19-entrance-evening-838x386.jpg" alt="Valencia" class="vip-enclave-thumb" width="838" height="386">
+                <img src="assets/images/19-entrance-evening-838x386.jpg" alt="Valencia" class="vip-enclave-thumb" width="838" height="386" loading="lazy">
                 <div class="vip-enclave-info">
                   <h4>Valencia</h4>
                   <span>Sun-Side Living • East-West Towers</span>
@@ -2242,7 +2252,7 @@
               <!-- Miami -->
               <div class="vip-enclave-card" data-enclave-id="miami" data-enclave-name="Miami" data-badge="Waterfront Art Deco (₹92 L*)">
                 <div class="vip-enclave-radio"></div>
-                <img src="assets/images/miami-desktop-banner.webp" alt="Miami" class="vip-enclave-thumb" width="971" height="405">
+                <img src="assets/images/miami-desktop-banner.webp" alt="Miami" class="vip-enclave-thumb" width="971" height="405" loading="lazy">
                 <div class="vip-enclave-info">
                   <h4>Miami</h4>
                   <span>2, 3 & 4.5 BHK Waterfront Residences</span>
@@ -2252,7 +2262,7 @@
               <!-- Wellington -->
               <div class="vip-enclave-card" data-enclave-id="wellington" data-enclave-name="Wellington" data-badge="Lakefront Resort (₹86 L*)">
                 <div class="vip-enclave-radio"></div>
-                <img src="assets/images/wellington-overview.jpg" alt="Wellington" class="vip-enclave-thumb" width="1000" height="954">
+                <img src="assets/images/wellington-overview.jpg" alt="Wellington" class="vip-enclave-thumb" width="1000" height="954" loading="lazy">
                 <div class="vip-enclave-info">
                   <h4>Wellington</h4>
                   <span>14 Towers Facing 7-Acre Lake</span>
@@ -2262,7 +2272,7 @@
               <!-- Montreal -->
               <div class="vip-enclave-card" data-enclave-id="montreal" data-enclave-name="Montreal" data-badge="Smart Duplex Living (₹74 L*)">
                 <div class="vip-enclave-radio"></div>
-                <img src="assets/images/montreal-hero-banner.webp" alt="Montreal" class="vip-enclave-thumb" width="1901" height="756">
+                <img src="assets/images/montreal-hero-banner.webp" alt="Montreal" class="vip-enclave-thumb" width="1901" height="756" loading="lazy">
                 <div class="vip-enclave-info">
                   <h4>Montreal</h4>
                   <span>Duplex Living & Smart Tech</span>
@@ -2272,7 +2282,7 @@
               <!-- Boston Central -->
               <div class="vip-enclave-card" data-enclave-id="boston" data-enclave-name="Boston Central" data-badge="2X Advantage (₹68 L*)">
                 <div class="vip-enclave-radio"></div>
-                <img src="assets/images/boston-desktop-homepage-banner.webp" alt="Boston Central" class="vip-enclave-thumb" width="971" height="405">
+                <img src="assets/images/boston-desktop-homepage-banner.webp" alt="Boston Central" class="vip-enclave-thumb" width="971" height="405" loading="lazy">
                 <div class="vip-enclave-info">
                   <h4>Boston Central</h4>
                   <span>Two Balconies & Two Clubhouses</span>
@@ -2282,7 +2292,7 @@
               <!-- SoHo -->
               <div class="vip-enclave-card" data-enclave-id="soho" data-enclave-name="SoHo" data-badge="Live-Work Suites (₹58 L*)">
                 <div class="vip-enclave-radio"></div>
-                <img src="assets/images/Pride_Boston_Cam_01Final.webp" alt="SoHo" class="vip-enclave-thumb" width="1920" height="867">
+                <img src="assets/images/Pride_Boston_Cam_01Final.webp" alt="SoHo" class="vip-enclave-thumb" width="1920" height="867" loading="lazy">
                 <div class="vip-enclave-info">
                   <h4>SoHo</h4>
                   <span>Hybrid Work-Living Innovation</span>
@@ -2614,10 +2624,10 @@
   <!-- Fullscreen Media Gallery Lightbox Modal -->
   <div class="lightbox-modal" id="galleryLightboxModal">
     <div class="lightbox-content-wrap">
-      <button class="lightbox-close-btn" id="closeLightboxBtn"><i class="fa-solid fa-xmark"></i></button>
-      <button class="lightbox-nav-btn lightbox-prev-btn" id="lightboxPrevBtn"><i class="fa-solid fa-chevron-left"></i></button>
-      <button class="lightbox-nav-btn lightbox-next-btn" id="lightboxNextBtn"><i class="fa-solid fa-chevron-right"></i></button>
-      <img src="" alt="Pride World City architectural showcase preview" class="lightbox-image" id="lightboxImage" />
+      <button class="lightbox-close-btn" id="closeLightboxBtn" aria-label="Close Lightbox"><i class="fa-solid fa-xmark"></i></button>
+      <button class="lightbox-nav-btn lightbox-prev-btn" id="lightboxPrevBtn" aria-label="Previous Slide"><i class="fa-solid fa-chevron-left"></i></button>
+      <button class="lightbox-nav-btn lightbox-next-btn" id="lightboxNextBtn" aria-label="Next Slide"><i class="fa-solid fa-chevron-right"></i></button>
+      <img src="" alt="Pride World City architectural showcase preview" class="lightbox-image" id="lightboxImage" width="1200" height="800" />
       <div class="lightbox-caption-box">
         <span class="gallery-cat-pill" id="lightboxCategory"></span>
         <h3 id="lightboxTitle"></h3>

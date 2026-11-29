@@ -35,7 +35,7 @@ class TownshipGallery {
 
     this.grid.innerHTML = this.filteredItems.map((item, idx) => `
       <div class="gallery-item-card" data-gallery-index="${idx}">
-        <img src="${item.image}" alt="${item.title}" loading="lazy"/>
+        <img src="${item.image}" alt="${item.title}" width="800" height="500" loading="lazy" />
         <div class="gallery-expand-icon">
           <i class="fa-solid fa-up-right-and-down-left-from-center"></i>
         </div>
