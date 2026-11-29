@@ -306,7 +306,7 @@ function renderTestimonials(testimonials) {
     const initials = (t.name || "PW").replace(/[^A-Za-z\s]/g, "").trim().split(/\s+/).slice(0, 2).map(w => w[0].toUpperCase()).join("") || "PW";
     const hasLocalAvatar = t.avatar && !t.avatar.startsWith("https://");
     const avatarHtml = hasLocalAvatar
-      ? `<img src="${t.avatar}" alt="${t.name}" width="48" height="48" loading="lazy" style="width: 48px; height: 48px; border-radius: 50%; object-fit: cover; border: 2px solid var(--border-gold);" />`
+      ? `<img src="${t.avatar}" alt="${t.name} — Verified Resident of Pride World City Pune" width="48" height="48" loading="lazy" style="width: 48px; height: 48px; border-radius: 50%; object-fit: cover; border: 2px solid var(--border-gold);" />`
       : `<div class="testimonial-initials" aria-hidden="true">${initials}</div>`;
     return `
     <div class="amenity-card" style="display: flex; flex-direction: column; justify-content: space-between;">
@@ -399,12 +399,12 @@ function renderLeadership(leadership) {
     <div class="leadership-grid">
       <div class="leader-portrait-wrap">
         <div class="leader-portrait-glow"></div>
-        <img src="${leadership.image}" alt="${leadership.leaderName}" class="leader-portrait-img" width="743" height="1446" loading="lazy" />
+        <img src="${leadership.image}" alt="${leadership.leaderName} — ${leadership.designation}, Pride World City Pune" class="leader-portrait-img" width="743" height="1446" loading="lazy" />
       </div>
 
       <div class="leader-card-box">
         <div class="address-of-yes-badge">
-          <img src="${leadership.addressOfYesLogo}" alt="Address of Yes Logo" width="1241" height="427" loading="lazy" />
+          <img src="${leadership.addressOfYesLogo}" alt="The Address of Yes Philosophy Official Brand Emblem — Pride World City" width="1241" height="427" loading="lazy" />
           <span style="font-size: 0.8rem; font-weight: 700; color: var(--accent-gold); letter-spacing: 0.1em; text-transform: uppercase;">
             ${leadership.tagline}
           </span>
@@ -442,7 +442,7 @@ function renderCivicInfrastructure(items) {
   container.innerHTML = items.map(c => `
     <div class="civic-card">
       <div class="civic-icon-box">
-        <img src="${c.icon}" alt="${c.title}" width="48" height="48" loading="lazy" />
+        <img src="${c.icon}" alt="${c.title} — Integrated Civic Infrastructure at Pride World City Pune" width="48" height="48" loading="lazy" />
       </div>
       <h4>${c.title}</h4>
       <p>${c.desc}</p>
@@ -474,7 +474,7 @@ function renderValenciaShowcase(v) {
       </div>
 
       <div class="valencia-logo-badge">
-        <img src="${v.logo}" alt="${v.title} - ${v.tagline}" width="419" height="156" loading="lazy" />
+        <img src="${v.logo}" alt="${v.title} — ${v.tagline} (MahaRERA: ${v.reraNo})" width="419" height="156" loading="lazy" />
       </div>
 
       <h2 class="section-title" style="margin-bottom: 0.75rem;">
@@ -490,7 +490,7 @@ function renderValenciaShowcase(v) {
     <div class="valencia-pillars-strip">
       ${v.pillars.map(p => `
         <div class="valencia-pillar-card">
-          <img src="${p.icon}" alt="${p.title}" class="valencia-pillar-icon" width="100" height="102" loading="lazy" />
+          <img src="${p.icon}" alt="${p.title} — Pride Valencia Architectural Lifestyle Feature" class="valencia-pillar-icon" width="100" height="102" loading="lazy" />
           <h4>${p.title}</h4>
           <p>${p.desc}</p>
         </div>
@@ -500,7 +500,7 @@ function renderValenciaShowcase(v) {
     <!-- Master Layout Stage -->
     <div class="valencia-layout-stage">
       <div class="valencia-map-wrapper">
-        <img src="${v.masterLayout}" alt="Valencia Master Layout Plan" class="valencia-map-img" id="valenciaMasterLayoutImg" width="1600" height="880" loading="lazy" />
+        <img src="${v.masterLayout}" alt="Pride Valencia 5.9-Acre Master Layout Plan & East-West High-Rise Towers Blueprint (MahaRERA: P52100052309)" class="valencia-map-img" id="valenciaMasterLayoutImg" width="1600" height="880" loading="lazy" />
         <div style="position: absolute; bottom: 12px; right: 12px; background: rgba(0, 0, 0, 0.75); backdrop-filter: blur(8px); color: #fff; font-size: 0.75rem; padding: 6px 14px; border-radius: 20px; display: flex; align-items: center; gap: 6px; cursor: pointer; border: 1px solid rgba(255, 255, 255, 0.2);" onclick="openValenciaLightbox('${v.masterLayout}', 'Valencia 5.9-Acre Master Layout Plan', 'G+28 High-Rise Towers with East-West Orientation, central courtyards, sports arena, and private forest trail.')">
           <i class="fa-solid fa-up-right-and-down-left-from-center"></i>
           <span>Click to Enlarge Master Layout</span>
@@ -518,7 +518,7 @@ function renderValenciaShowcase(v) {
 
         <!-- Grand Evening Entrance Preview -->
         <div style="border-radius: var(--radius-sm); overflow: hidden; border: 1px solid rgba(244, 63, 94, 0.2); margin-bottom: 1.5rem; position: relative;">
-          <img src="${v.entrance}" alt="Valencia Grand Evening Entrance" style="width: 100%; height: 160px; object-fit: cover; display: block;" width="838" height="386" loading="lazy" />
+          <img src="${v.entrance}" alt="Pride Valencia Grand Evening Entrance Gateway with Illuminated Architectural Features in Charholi Pune" style="width: 100%; height: 160px; object-fit: cover; display: block;" width="838" height="386" loading="lazy" />
           <div style="position: absolute; bottom: 0; left: 0; right: 0; padding: 6px 12px; background: linear-gradient(180deg, transparent, rgba(0,0,0,0.85)); color: #fff; font-size: 0.75rem; font-weight: 600;">
             <i class="fa-solid fa-archway"></i> Grand Twilight Entrance Gateway
           </div>
@@ -558,7 +558,7 @@ function renderValenciaShowcase(v) {
           </div>
 
           <div class="valencia-plan-img-wrap" style="cursor: pointer;" onclick="openValenciaLightbox('${plan.planImage}', '${plan.typology} (${plan.carpet})', '${plan.price} - East-West sunlight orientation with private sundecks (illustrative unit layout).')">
-            <img src="${plan.planImage}" alt="${plan.typology} Floor Plan" width="800" height="600" loading="lazy" />
+            <img src="${plan.planImage}" alt="Pride Valencia ${plan.typology} Floor Plan Layout Blueprint (${plan.carpet})" width="800" height="600" loading="lazy" />
           </div>
 
           <div class="valencia-plan-specs">
@@ -597,7 +597,7 @@ function renderValenciaShowcase(v) {
       ${v.amenities.map(am => `
         <div class="valencia-amenity-card">
           <div class="valencia-amenity-media">
-            <img src="${am.image}" alt="${am.category}" width="600" height="400" loading="lazy" />
+            <img src="${am.image}" alt="${am.category} Lifestyle & Wellness Amenity at Pride Valencia Charholi Pune" width="600" height="400" loading="lazy" />
           </div>
           <div class="valencia-amenity-body">
             <span class="valencia-amenity-tagline">${am.tagline}</span>
@@ -634,7 +634,7 @@ function renderValenciaShowcase(v) {
                 </div>
               </div>
               <div class="valencia-testi-user">
-                <img src="${t.image}" alt="${t.name}" class="valencia-testi-avatar" width="48" height="48" loading="lazy" />
+                <img src="${t.image}" alt="${t.name} — Pride Valencia Homeowner Review & Testimonial" class="valencia-testi-avatar" width="48" height="48" loading="lazy" />
                 <div>
                   <div class="valencia-testi-name">${t.name}</div>
                   <div class="valencia-testi-role">${t.role}</div>
