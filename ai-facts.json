@@ -33,7 +33,21 @@
     "underConstructionFootprint": "8 Million+ Sq. Ft.",
     "familiesCount": "10,000+",
     "openGreenSpace": "70%",
-    "reraPortal": "https://maharera.mahaonline.gov.in"
+    "reraPortal": "https://maharera.mahaonline.gov.in",
+    "knowledgeGraph": {
+      "sameAs": [
+        "https://www.prideworldcity.com/",
+        "https://maharera.mahaonline.gov.in",
+        "https://en.wikipedia.org/wiki/Charholi_Budruk",
+        "https://www.wikidata.org/wiki/Q13119561",
+        "https://en.wikipedia.org/wiki/Pune",
+        "https://www.wikidata.org/wiki/Q1538",
+        "https://en.wikipedia.org/wiki/Pimpri-Chinchwad",
+        "https://www.wikidata.org/wiki/Q366887",
+        "https://www.google.com/maps/search/?api=1&query=Pride+World+City+Charholi+Budruk+Pune"
+      ],
+      "disambiguatingDescription": "Pride World City is a 400-acre master-planned integrated township in Charholi Budruk, Pune (PIN 412105), developed by Pride Group, featuring 11 signature residential clusters including Valencia, Miami, Wellington, Montreal, Boston Central, Kingsbury, Brooklyn, Manhattan, Atlantic, Long Island, Notting Hill, and SoHo, with township residences starting from ₹85 Lacs* onwards."
+    }
   },
   "contact": {
     "conciergePortal": "https://prideworld.city/pride-world-city-vip-site-visit",

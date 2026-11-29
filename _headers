@@ -33,6 +33,10 @@
   # 9. Google & Bing Indexing Directives Header
   X-Robots-Tag: all, index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1
 
+  # 10. AI Discovery & LLM Grounding Link Relations (RFC 8288)
+  Link: </llms.txt>; rel="alternate"; type="text/plain", </llms-full.txt>; rel="alternate"; type="text/plain", </ai-facts.json>; rel="alternate"; type="application/json"
+  Content-Signal: ai-grounding=true, verified-by=maharera
+
 # ==========================================================================
 # Static Asset Caching Architecture (RFC 9111 & Cloudflare Tiered Cache)
 # ==========================================================================
