@@ -260,7 +260,7 @@ function renderConnectivity(list) {
         <small>${item.time.split(" ")[1]}</small>
       </div>
       <div class="transit-info">
-        <h4>${item.destination}</h4>
+        <h3>${item.destination}</h3>
         <p><i class="fa-solid fa-road text-gold"></i> ${item.distance} • ${item.type}</p>
       </div>
     </div>
@@ -277,7 +277,7 @@ function renderAmenities(amenities) {
   container.innerHTML = amenities.map(am => `
     <div class="amenity-card">
       <div class="amenity-cat">${am.category}</div>
-      <h4>${am.title}</h4>
+      <h3>${am.title}</h3>
       <p>${am.desc}</p>
     </div>
   `).join("");
@@ -310,7 +310,7 @@ function renderTestimonials(testimonials) {
       <div style="display: flex; align-items: center; gap: 0.85rem; border-top: 1px solid var(--border-subtle); padding-top: 1rem;">
         ${avatarHtml}
         <div>
-          <h4 style="font-size: 1rem; margin-bottom: 0.15rem;">${t.name}</h4>
+          <h3 style="font-size: 1rem; margin-bottom: 0.15rem;">${t.name}</h3>
           <div style="font-size: 0.78rem; color: var(--accent-gold); font-weight: 500;">${t.cluster}</div>
           <div style="font-size: 0.72rem; color: var(--text-dim);">${t.role}</div>
         </div>
@@ -432,7 +432,7 @@ function renderCivicInfrastructure(items) {
       <div class="civic-icon-box">
         <img src="${c.icon}" alt="${c.title} — Integrated Civic Infrastructure at Pride World City Pune" width="48" height="48" loading="lazy" />
       </div>
-      <h4>${c.title}</h4>
+      <h3>${c.title}</h3>
       <p>${c.desc}</p>
       <div class="civic-status-tag">
         <i class="fa-solid fa-circle-check text-gold"></i>
@@ -479,7 +479,7 @@ function renderValenciaShowcase(v) {
       ${v.pillars.map(p => `
         <div class="valencia-pillar-card">
           <img src="${p.icon}" alt="${p.title} — Pride Valencia Architectural Lifestyle Feature" class="valencia-pillar-icon" width="100" height="102" loading="lazy" />
-          <h4>${p.title}</h4>
+          <h3>${p.title}</h3>
           <p>${p.desc}</p>
         </div>
       `).join("")}

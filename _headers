@@ -58,9 +58,9 @@
   X-Content-Type-Options: nosniff
   Access-Control-Allow-Origin: *
 
-# Short Browser Cache with Revalidation for Township Datasets
+# Cache with Revalidation for Versioned Township Datasets
 /data/*
-  Cache-Control: public, max-age=300, stale-while-revalidate=3600
+  Cache-Control: public, max-age=31536000, immutable
   X-Content-Type-Options: nosniff
   Access-Control-Allow-Origin: *
 
