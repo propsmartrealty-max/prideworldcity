@@ -331,6 +331,21 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
+  // Inject floating WhatsApp Enquiry FAB programmatically across all pages
+  if (!document.getElementById("whatsappEnquiryFab")) {
+    const pageTitle = document.title.split("|")[0].trim();
+    const waFab = document.createElement("a");
+    waFab.id = "whatsappEnquiryFab";
+    waFab.className = "concierge-trigger-btn whatsapp-fab-btn";
+    waFab.href = `https://wa.me/${WHATSAPP_DIGITS}?text=${encodeURIComponent(`Hello Propsmart Realty, I would like details, floor plans & 2026 cost sheet for ${pageTitle} at Pride World City, Charholi Pune.`)}`;
+    waFab.target = "_blank";
+    waFab.rel = "noopener noreferrer";
+    waFab.title = "WhatsApp Enquiry (+91 77440 09295)";
+    waFab.setAttribute("aria-label", "WhatsApp Enquiry +91 77440 09295");
+    waFab.innerHTML = `<i class="fa-brands fa-whatsapp"></i> WhatsApp Enquiry`;
+    document.body.appendChild(waFab);
+  }
+
   // Smooth Scroll-Triggered Stagger Reveal & Metric Number Polish (60fps, Zero CLS)
   const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (!reduceMotion && "IntersectionObserver" in window) {
