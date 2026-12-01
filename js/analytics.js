@@ -362,13 +362,13 @@ document.addEventListener("DOMContentLoaded", () => {
       });
     }, { threshold: 0.08, rootMargin: "0px 0px -30px 0px" });
 
-    revealTargets.forEach((el, idx) => {
-      const rect = el.getBoundingClientRect();
-      if (rect.top > vh * 0.92) {
+    requestAnimationFrame(() => {
+      const belowFold = Array.from(revealTargets).filter((el) => el.getBoundingClientRect().top > vh * 0.92);
+      belowFold.forEach((el, idx) => {
         el.style.transitionDelay = `${Math.min((idx % 4) * 70, 210)}ms`;
         el.classList.add("pwc-reveal-init");
         io.observe(el);
-      }
+      });
     });
   }
 
