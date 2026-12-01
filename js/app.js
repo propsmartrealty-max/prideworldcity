@@ -123,7 +123,7 @@ document.addEventListener("DOMContentLoaded", () => {
       const confirmEmailStatus = document.getElementById("vipBookingEmailStatus");
       if (confirmRefEl) confirmRefEl.textContent = refId;
       if (confirmEmailStatus) {
-        confirmEmailStatus.textContent = `Enquiry registered (${refId}) with Pride World City Advisory Desk. Our team will reach out shortly.`;
+        confirmEmailStatus.textContent = `Enquiry registered (${refId}) with Pride World City Desk. Our team will reach out shortly.`;
       }
       if (confirmBox) confirmBox.style.display = "block";
 

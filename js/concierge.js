@@ -163,7 +163,7 @@ class PrideConcierge {
     // 5. RERA / Approvals
     if (q.includes("rera") || q.includes("approval") || q.includes("legal") || q.includes("possession")) {
       this.addMessage(`
-        All clusters listed on this advisory portal carry active MahaRERA registrations with public project records:
+        All clusters listed on this township portal carry active MahaRERA registrations with public project records:
         <br/><br/>
         • <strong>Miami:</strong> <code>PR1260002600188</code> & <code>P52100028741</code><br/>
         • <strong>Boston Central:</strong> <code>P52100078307</code> & <code>P52100049648</code><br/>
@@ -314,7 +314,7 @@ class PrideConcierge {
         <br/>
         • Guided buggy tour across all 400 acres &amp; Club Royale
         <br/>
-        • Advisory Desk: <strong>+91 77440 09295</strong> &bull; <strong>Propsmart Realty (Authorized Partner)</strong>
+        • Information Desk: <strong>+91 77440 09295</strong> &bull; <strong>Propsmart Realty (Authorized Partner)</strong>
         <br/><br/>
         <div class="chat-quick-replies">
           <button class="quick-reply-pill" onclick="window.scrollToSection('vip-booking')">Fill 30-Sec Booking Form</button>

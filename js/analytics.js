@@ -309,7 +309,7 @@ document.addEventListener("DOMContentLoaded", () => {
   // Inject responsive mobile sticky CTA bar across all portal & spoke pages
   if (!document.getElementById("mobileStickyCtaBar")) {
     const pageTitle = document.title.split("|")[0].trim();
-    const waHref = `https://wa.me/${WHATSAPP_DIGITS}?text=${encodeURIComponent(`Hello Pride World City Advisory, please share Cost Sheet & floor plans for ${pageTitle} at Pride World City, Charholi Pune.`)}`;
+    const waHref = `https://wa.me/${WHATSAPP_DIGITS}?text=${encodeURIComponent(`Hello Pride World City, please share Cost Sheet & floor plans for ${pageTitle} at Pride World City, Charholi Pune.`)}`;
     const bar = document.createElement("nav");
     bar.id = "mobileStickyCtaBar";
     bar.className = "mobile-sticky-cta-bar";
@@ -337,7 +337,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const waFab = document.createElement("a");
     waFab.id = "whatsappEnquiryFab";
     waFab.className = "concierge-trigger-btn whatsapp-fab-btn";
-    waFab.href = `https://wa.me/${WHATSAPP_DIGITS}?text=${encodeURIComponent(`Hello Pride World City Advisory, I would like details, floor plans & 2026 cost sheet for ${pageTitle} at Pride World City, Charholi Pune.`)}`;
+    waFab.href = `https://wa.me/${WHATSAPP_DIGITS}?text=${encodeURIComponent(`Hello Pride World City, I would like details, floor plans & 2026 cost sheet for ${pageTitle} at Pride World City, Charholi Pune.`)}`;
     waFab.target = "_blank";
     waFab.rel = "noopener noreferrer";
     waFab.title = "WhatsApp Enquiry (+91 77440 09295)";
@@ -402,7 +402,7 @@ document.addEventListener("DOMContentLoaded", () => {
     banner.setAttribute("aria-label", "Privacy and Cookie Preferences");
     banner.innerHTML = `
       <p style="margin: 0; font-size: 0.8rem; line-height: 1.5; color: var(--text-muted);">
-        <strong style="color: var(--text-main);">Privacy &amp; Cookies:</strong> We use essential storage and optional analytics to improve this Pride World City advisory portal. Read our <a href="/privacy" style="color: var(--accent-gold); text-decoration: underline;">Privacy Policy</a> &amp; <a href="/terms" style="color: var(--accent-gold); text-decoration: underline;">Terms</a>.
+        <strong style="color: var(--text-main);">Privacy &amp; Cookies:</strong> We use essential storage and optional analytics to improve this Pride World City township portal. Read our <a href="/privacy" style="color: var(--accent-gold); text-decoration: underline;">Privacy Policy</a> &amp; <a href="/terms" style="color: var(--accent-gold); text-decoration: underline;">Terms</a>.
       </p>
       <div class="pwc-consent-actions">
         <button type="button" id="pwcConsentAccept" class="btn btn-gold" style="padding: 0.45rem 0.9rem; font-size: 0.78rem;">Accept All</button>

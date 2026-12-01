@@ -42,7 +42,7 @@
   "@graph": [
     {
       "@type": "RealEstateAgent",
-      "name": "Propsmart Realty — Pride World City VIP Tour & Advisory Desk",
+      "name": "Propsmart Realty — Pride World City VIP Tour & Information Desk",
       "url": "https://prideworld.city/pride-world-city-vip-site-visit",
       "image": "https://prideworld.city/assets/images/W-enquiry-frm.jpg",
       "description": "Authorized partner VIP Site Visit, 400-acre electric golf buggy tour, and 2026 E-brochure / cost sheet desk for Pride World City, Charholi Budruk, Pune 412105.",
@@ -195,7 +195,7 @@
               <div style="display: flex; align-items: flex-start; gap: 0.6rem; margin-top: 0.6rem;">
                 <input type="checkbox" id="vpWaConsent" required style="accent-color: #22c55e; width: 16px; height: 16px; margin-top: 2px; flex-shrink: 0;">
                 <label for="vpWaConsent" style="font-size: 0.78rem; color: var(--text-muted); margin: 0; line-height: 1.45; cursor: pointer;">
-                  I accept the <a href="/privacy" style="color: var(--accent-gold); text-decoration: underline;">Privacy Policy</a> &amp; <a href="/terms" style="color: var(--accent-gold); text-decoration: underline;">Terms</a> and authorize Pride World City Advisory to contact me via Call or Email regarding Pride World City.
+                  I accept the <a href="/privacy" style="color: var(--accent-gold); text-decoration: underline;">Privacy Policy</a> &amp; <a href="/terms" style="color: var(--accent-gold); text-decoration: underline;">Terms</a> and authorize Pride World City to contact me via Call or Email regarding Pride World City.
                 </label>
               </div>
               <button type="submit" id="vpSubmitBtn" class="btn btn-gold" style="width: 100%; margin-top: 0.9rem; padding: 0.85rem;">
@@ -303,7 +303,7 @@
           : { referenceId: "PWC-VIP", emailDispatched: false };
 
         document.getElementById("vpConfirmRef").textContent = res.referenceId;
-        document.getElementById("vpConfirmStatus").textContent = `Reference logged (${res.referenceId}) with Pride World City Advisory Desk. Our team will reach out shortly.`;
+        document.getElementById("vpConfirmStatus").textContent = `Reference logged (${res.referenceId}) with Pride World City Desk. Our team will reach out shortly.`;
         document.getElementById("vpConfirmBox").style.display = "block";
         btn.disabled = false;
         btn.innerHTML = `<i class="fa-solid fa-calendar-check"></i> Confirm VIP Reservation`;

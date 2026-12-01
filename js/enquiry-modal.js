@@ -174,7 +174,7 @@
       "Electric Golf Buggy Tour": "fa-golf-ball-tee",
       "Club Royale Lounge Hospitality": "fa-mug-hot",
       "Instant Cost Sheet & Dossier": "fa-file-invoice-dollar",
-      "Home Loan Advisory & Rate Lock": "fa-calculator"
+      "Home Loan Support & Rate Lock": "fa-calculator"
     };
 
     container.innerHTML = Array.from(activePrivs).map(item => {
@@ -313,7 +313,7 @@
     if (passIdEl) passIdEl.innerText = passCode;
     if (passBarcodeToken) passBarcodeToken.innerText = `TOKEN: ${passCode}-CONFIDENTIAL`;
     if (successEmailNote) {
-      successEmailNote.innerHTML = `<i class="fa-solid fa-shield-halved"></i> Verified &amp; Recorded with Pride World City Advisory Desk (${passCode})`;
+      successEmailNote.innerHTML = `<i class="fa-solid fa-shield-halved"></i> Verified &amp; Recorded with Pride World City Desk (${passCode})`;
     }
 
     // Hide stage panels and show success

@@ -333,7 +333,7 @@ export async function onRequestPost(context) {
         emailStatus: (emailResult && emailResult.status) || 0,
         whatsappNumber: notifyWhatsapp,
         whatsappUrl,
-        message: "Enquiry logged & routed to Pride World City Advisory Desk.",
+        message: "Enquiry logged & routed to Pride World City Desk.",
         isNRI: leadRecord.geo.isNRI
       }),
       { status: 200, headers: JSON_HEADERS }
