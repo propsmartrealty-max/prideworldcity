@@ -309,7 +309,7 @@ document.addEventListener("DOMContentLoaded", () => {
   // Inject responsive mobile sticky CTA bar across all portal & spoke pages
   if (!document.getElementById("mobileStickyCtaBar")) {
     const pageTitle = document.title.split("|")[0].trim();
-    const waHref = `https://wa.me/${WHATSAPP_DIGITS}?text=${encodeURIComponent(`Hello Propsmart Realty, please share Cost Sheet & floor plans for ${pageTitle} at Pride World City, Charholi Pune.`)}`;
+    const waHref = `https://wa.me/${WHATSAPP_DIGITS}?text=${encodeURIComponent(`Hello Pride World City Advisory, please share Cost Sheet & floor plans for ${pageTitle} at Pride World City, Charholi Pune.`)}`;
     const bar = document.createElement("nav");
     bar.id = "mobileStickyCtaBar";
     bar.className = "mobile-sticky-cta-bar";
@@ -337,7 +337,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const waFab = document.createElement("a");
     waFab.id = "whatsappEnquiryFab";
     waFab.className = "concierge-trigger-btn whatsapp-fab-btn";
-    waFab.href = `https://wa.me/${WHATSAPP_DIGITS}?text=${encodeURIComponent(`Hello Propsmart Realty, I would like details, floor plans & 2026 cost sheet for ${pageTitle} at Pride World City, Charholi Pune.`)}`;
+    waFab.href = `https://wa.me/${WHATSAPP_DIGITS}?text=${encodeURIComponent(`Hello Pride World City Advisory, I would like details, floor plans & 2026 cost sheet for ${pageTitle} at Pride World City, Charholi Pune.`)}`;
     waFab.target = "_blank";
     waFab.rel = "noopener noreferrer";
     waFab.title = "WhatsApp Enquiry (+91 77440 09295)";

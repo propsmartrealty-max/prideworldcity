@@ -306,7 +306,7 @@
     if (passIdEl) passIdEl.innerText = passCode;
     if (passBarcodeToken) passBarcodeToken.innerText = `TOKEN: ${passCode}-CONFIDENTIAL`;
     if (successEmailNote) {
-      successEmailNote.innerHTML = `<i class="fa-solid fa-shield-halved"></i> Verified &amp; Recorded with Propsmart Realty Advisory Desk (${passCode})`;
+      successEmailNote.innerHTML = `<i class="fa-solid fa-shield-halved"></i> Verified &amp; Recorded with Pride World City Advisory Desk (${passCode})`;
     }
 
     // Hide stage panels and show success

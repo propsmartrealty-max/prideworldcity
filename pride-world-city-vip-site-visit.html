@@ -103,7 +103,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Cinzel:wght@600;700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <link rel="preload" as="image" href="assets/images/W-enquiry-frm.jpg" fetchpriority="high">
-  <link rel="stylesheet" href="css/style.css?v=20261201c">
+  <link rel="stylesheet" href="css/style.css?v=20261201d">
   <link rel="dns-prefetch" href="https://maps.googleapis.com">
   <link rel="dns-prefetch" href="https://maps.gstatic.com">
   <link rel="dns-prefetch" href="https://www.google-analytics.com">
@@ -195,7 +195,7 @@
               <div style="display: flex; align-items: flex-start; gap: 0.6rem; margin-top: 0.6rem;">
                 <input type="checkbox" id="vpWaConsent" required style="accent-color: #22c55e; width: 16px; height: 16px; margin-top: 2px; flex-shrink: 0;">
                 <label for="vpWaConsent" style="font-size: 0.78rem; color: var(--text-muted); margin: 0; line-height: 1.45; cursor: pointer;">
-                  I accept the <a href="/privacy" style="color: var(--accent-gold); text-decoration: underline;">Privacy Policy</a> &amp; <a href="/terms" style="color: var(--accent-gold); text-decoration: underline;">Terms</a> and authorize Propsmart Realty to contact me via Call or Email regarding Pride World City.
+                  I accept the <a href="/privacy" style="color: var(--accent-gold); text-decoration: underline;">Privacy Policy</a> &amp; <a href="/terms" style="color: var(--accent-gold); text-decoration: underline;">Terms</a> and authorize Pride World City Advisory to contact me via Call or Email regarding Pride World City.
                 </label>
               </div>
               <button type="submit" id="vpSubmitBtn" class="btn btn-gold" style="width: 100%; margin-top: 0.9rem; padding: 0.85rem;">
@@ -253,7 +253,7 @@
     <div class="container">
       <div class="footer-bottom-bar">
         <div>
-          <div>Authorized Channel Partner Portal operated by <strong>Propsmart Realty</strong> | Project Developer: Pride Group (Pride Purple Group), Charholi Budruk, Pune - 412105. Direct Line: <a href="tel:+917744009295" style="color: var(--accent-gold);">+91 77440 09295</a></div>
+          <div>Project Developer: Pride Group (Pride Purple Group), Charholi Budruk, Pune - 412105. Direct Line: <a href="tel:+917744009295" style="color: var(--accent-gold);">+91 77440 09295</a></div>
           <div style="margin-top: 0.35rem; font-size: 0.8rem;">
             <a href="/" style="color: var(--accent-gold); margin-right: 0.85rem;">Main Portal</a>
             <a href="/privacy" style="color: var(--text-dim); text-decoration: underline; margin-right: 0.85rem;">Privacy Policy</a>
@@ -268,7 +268,7 @@
     </div>
   </footer>
 
-  <script src="js/analytics.js?v=20261201c" defer></script>
+  <script src="js/analytics.js?v=20261201d" defer></script>
   <script>
     document.addEventListener("DOMContentLoaded", () => {
       const form = document.getElementById("vipPageForm");
@@ -303,7 +303,7 @@
           : { referenceId: "PWC-VIP", emailDispatched: false };
 
         document.getElementById("vpConfirmRef").textContent = res.referenceId;
-        document.getElementById("vpConfirmStatus").textContent = `Reference logged (${res.referenceId}) with Propsmart Realty Advisory Desk. Our team will reach out shortly.`;
+        document.getElementById("vpConfirmStatus").textContent = `Reference logged (${res.referenceId}) with Pride World City Advisory Desk. Our team will reach out shortly.`;
         document.getElementById("vpConfirmBox").style.display = "block";
         btn.disabled = false;
         btn.innerHTML = `<i class="fa-solid fa-calendar-check"></i> Confirm VIP Reservation`;

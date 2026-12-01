@@ -121,11 +121,11 @@ document.addEventListener("DOMContentLoaded", () => {
       const confirmEmailStatus = document.getElementById("vipBookingEmailStatus");
       if (confirmRefEl) confirmRefEl.textContent = refId;
       if (confirmEmailStatus) {
-        confirmEmailStatus.textContent = `Enquiry registered (${refId}) with Propsmart Realty Advisory Desk. Our team will reach out shortly.`;
+        confirmEmailStatus.textContent = `Enquiry registered (${refId}) with Pride World City Advisory Desk. Our team will reach out shortly.`;
       }
       if (confirmBox) confirmBox.style.display = "block";
 
-      showToast(`Enquiry Sent (Ref: ${refId}) to Propsmart Realty Advisory Desk! Welcome, ${name}!`);
+      showToast(`Enquiry Sent (Ref: ${refId})! Welcome, ${name}!`);
       if (submitBtn) {
         submitBtn.disabled = false;
         submitBtn.innerHTML = `<i class="fa-solid fa-calendar-check"></i> Confirm VIP Reservation`;
