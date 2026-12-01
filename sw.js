@@ -1,8 +1,8 @@
 /* Pride World City PWA Service Worker — Edge-First Cache Strategy */
-const CACHE_NAME = "pwc-shell-v20261201g";
+const CACHE_NAME = "pwc-shell-v20261201h";
 const SHELL_ASSETS = [
   "/",
-  "/css/style.css?v=20261201g",
+  "/css/style.css?v=20261201h",
   "/data/township-data.js",
   "/assets/images/pride-world-city-logo.svg",
   "/assets/images/favicon-48.png",

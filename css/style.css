@@ -434,8 +434,8 @@ body.mode-night .nav-link.active {
 }
 
 .btn-gold {
-  background: linear-gradient(135deg, #dfc285 0%, #c5a059 50%, #99752f 100%);
-  color: #0c0f17;
+  background: linear-gradient(135deg, #ebd19c 0%, #d4af37 55%, #b8923a 100%);
+  color: #090c14;
   box-shadow: 0 4px 20px rgba(197, 160, 89, 0.3);
 }
 
