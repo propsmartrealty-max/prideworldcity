@@ -3,50 +3,52 @@
  */
 
 document.addEventListener("DOMContentLoaded", () => {
-  // 1. Initialize Subsystems
+  // 1. Initialize Above-the-Fold Subsystems Immediately & Defer Heavy Below-the-Fold Sections
   if (typeof TOWNSHIP_DATA !== 'undefined') {
-    // Render Township Metrics & Highlights
     renderHeroHighlights(TOWNSHIP_DATA.keyHighlights);
-    renderLeadership(TOWNSHIP_DATA.leadership);
-    renderCivicInfrastructure(TOWNSHIP_DATA.civicInfrastructure);
-    renderConnectivity(TOWNSHIP_DATA.connectivity);
-    renderAmenities(TOWNSHIP_DATA.amenitiesList);
-    renderTestimonials(TOWNSHIP_DATA.testimonials);
     renderFaqs(TOWNSHIP_DATA.faqs);
 
-    // Boot Dedicated Valencia Showcase & Master Floor Plans
-    if (TOWNSHIP_DATA.valenciaDetail) {
-      renderValenciaShowcase(TOWNSHIP_DATA.valenciaDetail);
-    }
+    let belowFoldHydrated = false;
+    const hydrateBelowFold = () => {
+      if (belowFoldHydrated) return;
+      belowFoldHydrated = true;
+      window.removeEventListener("scroll", hydrateBelowFold, { passive: true });
+      window.removeEventListener("pointerdown", hydrateBelowFold, { passive: true });
+      window.removeEventListener("keydown", hydrateBelowFold, { passive: true });
 
-    // Boot Interactive Masterplan
-    if (window.MasterplanViewer && document.getElementById("masterplanCanvasArea")) {
-      new MasterplanViewer("masterplanCanvasArea", TOWNSHIP_DATA);
-    }
+      renderLeadership(TOWNSHIP_DATA.leadership);
+      renderCivicInfrastructure(TOWNSHIP_DATA.civicInfrastructure);
+      renderConnectivity(TOWNSHIP_DATA.connectivity);
+      renderAmenities(TOWNSHIP_DATA.amenitiesList);
+      renderTestimonials(TOWNSHIP_DATA.testimonials);
 
-    // Boot Cluster Catalog & Floor Plans
-    if (window.ClusterManager && document.getElementById("clustersGrid")) {
-      new ClusterManager("clustersGrid", TOWNSHIP_DATA);
-    }
+      if (TOWNSHIP_DATA.valenciaDetail) {
+        renderValenciaShowcase(TOWNSHIP_DATA.valenciaDetail);
+      }
+      if (window.MasterplanViewer && document.getElementById("masterplanCanvasArea")) {
+        new MasterplanViewer("masterplanCanvasArea", TOWNSHIP_DATA);
+      }
+      if (window.ClusterManager && document.getElementById("clustersGrid")) {
+        new ClusterManager("clustersGrid", TOWNSHIP_DATA);
+      }
+      if (window.TownshipGallery && document.getElementById("galleryGrid")) {
+        new TownshipGallery("galleryGrid", TOWNSHIP_DATA);
+      }
+      if (window.TourExperience && document.getElementById("tourCanvasArea")) {
+        new TourExperience("tourCanvasArea");
+      }
+      if (window.EmiCalculator) {
+        new EmiCalculator();
+      }
+    };
 
-    // Boot Mega Media Gallery & Lightbox
-    if (window.TownshipGallery && document.getElementById("galleryGrid")) {
-      new TownshipGallery("galleryGrid", TOWNSHIP_DATA);
-    }
-
-    // Boot 360 Virtual Tour & Day/Night Mode
-    if (window.TourExperience && document.getElementById("tourCanvasArea")) {
-      new TourExperience("tourCanvasArea");
-    }
-
-    // Boot EMI Intelligence Calculator
-    if (window.EmiCalculator) {
-      new EmiCalculator();
-    }
-
-    // Boot AI Concierge
-    if (window.PrideConcierge) {
-      new PrideConcierge(TOWNSHIP_DATA);
+    if (window.location.hash) {
+      hydrateBelowFold();
+    } else {
+      window.addEventListener("scroll", hydrateBelowFold, { passive: true, once: true });
+      window.addEventListener("pointerdown", hydrateBelowFold, { passive: true, once: true });
+      window.addEventListener("keydown", hydrateBelowFold, { passive: true, once: true });
+      setTimeout(hydrateBelowFold, 4500);
     }
   }
 
