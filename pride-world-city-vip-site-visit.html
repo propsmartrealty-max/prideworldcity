@@ -103,7 +103,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Cinzel:wght@600;700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <link rel="preload" as="image" href="assets/images/W-enquiry-frm.jpg" fetchpriority="high">
-  <link rel="stylesheet" href="css/style.css?v=20261201b">
+  <link rel="stylesheet" href="css/style.css?v=20261201c">
   <link rel="dns-prefetch" href="https://maps.googleapis.com">
   <link rel="dns-prefetch" href="https://maps.gstatic.com">
   <link rel="dns-prefetch" href="https://www.google-analytics.com">
@@ -195,7 +195,7 @@
               <div style="display: flex; align-items: flex-start; gap: 0.6rem; margin-top: 0.6rem;">
                 <input type="checkbox" id="vpWaConsent" required style="accent-color: #22c55e; width: 16px; height: 16px; margin-top: 2px; flex-shrink: 0;">
                 <label for="vpWaConsent" style="font-size: 0.78rem; color: var(--text-muted); margin: 0; line-height: 1.45; cursor: pointer;">
-                  I accept the <a href="/privacy" style="color: var(--accent-gold); text-decoration: underline;">Privacy Policy</a> &amp; <a href="/terms" style="color: var(--accent-gold); text-decoration: underline;">Terms</a> and authorize Propsmart Realty to contact me via Call, WhatsApp (+91 77440 09295) or Email regarding Pride World City.
+                  I accept the <a href="/privacy" style="color: var(--accent-gold); text-decoration: underline;">Privacy Policy</a> &amp; <a href="/terms" style="color: var(--accent-gold); text-decoration: underline;">Terms</a> and authorize Propsmart Realty to contact me via Call or Email regarding Pride World City.
                 </label>
               </div>
               <button type="submit" id="vpSubmitBtn" class="btn btn-gold" style="width: 100%; margin-top: 0.9rem; padding: 0.85rem;">
@@ -206,13 +206,7 @@
                 <div style="font-size: 0.84rem; font-weight: 700; color: #10b981; margin-bottom: 0.35rem;">
                   <i class="fa-solid fa-circle-check"></i> Enquiry Logged (<span id="vpConfirmRef">PWC</span>)
                 </div>
-                <p id="vpConfirmStatus" style="font-size: 0.78rem; color: var(--text-muted); margin: 0 0 0.65rem 0;"></p>
-                <div style="display: flex; flex-direction: column; gap: 0.5rem;">
-                  <a id="vpWaBtn" href="https://wa.me/917744009295" target="_blank" rel="noopener noreferrer" class="btn" style="width: 100%; justify-content: center; background: #16a34a; color: #fff; font-size: 0.82rem; padding: 0.6rem;">
-                    <i class="fa-brands fa-whatsapp"></i> Open WhatsApp (+91 77440 09295)
-                  </a>
-                  
-                </div>
+                <p id="vpConfirmStatus" style="font-size: 0.78rem; color: var(--text-muted); margin: 0;"></p>
               </div>
             </form>
           </div>
@@ -274,7 +268,7 @@
     </div>
   </footer>
 
-  <script src="js/analytics.js?v=20261201b" defer></script>
+  <script src="js/analytics.js?v=20261201c" defer></script>
   <script>
     document.addEventListener("DOMContentLoaded", () => {
       const form = document.getElementById("vipPageForm");
@@ -304,29 +298,13 @@
           date: document.getElementById("vpDate").value,
           source: "vip_site_visit_page"
         };
-        const waWin = consentEl && consentEl.checked && window.PrideAnalytics && typeof window.PrideAnalytics.prepareWhatsappWindow === "function"
-          ? window.PrideAnalytics.prepareWhatsappWindow()
-          : null;
         const res = window.PrideAnalytics
           ? await window.PrideAnalytics.submitLead(payload)
-          : { referenceId: "PWC-VIP", whatsappUrl: "https://wa.me/917744009295", mailtoUrl: "/pride-world-city-vip-site-visit", emailDispatched: false };
+          : { referenceId: "PWC-VIP", emailDispatched: false };
 
         document.getElementById("vpConfirmRef").textContent = res.referenceId;
-        document.getElementById("vpWaBtn").setAttribute("href", res.whatsappUrl);
-        const mailBtn = document.getElementById("vpMailBtn");
-        if (mailBtn) {
-          if (!res.emailDispatched && res.mailtoUrl) {
-            mailBtn.setAttribute("href", res.mailtoUrl);
-            mailBtn.style.display = "inline-flex";
-          } else {
-            mailBtn.style.display = "none";
-          }
-        }
-        document.getElementById("vpConfirmStatus").textContent = `Reference logged (${res.referenceId}) with Propsmart Realty Advisory Desk. Tap below to confirm on WhatsApp (+91 77440 09295):`;
+        document.getElementById("vpConfirmStatus").textContent = `Reference logged (${res.referenceId}) with Propsmart Realty Advisory Desk. Our team will reach out shortly.`;
         document.getElementById("vpConfirmBox").style.display = "block";
-        if (consentEl && consentEl.checked && window.PrideAnalytics) {
-          window.PrideAnalytics.dispatchWhatsapp(res.whatsappUrl, waWin);
-        }
         btn.disabled = false;
         btn.innerHTML = `<i class="fa-solid fa-calendar-check"></i> Confirm VIP Reservation`;
         form.reset();

@@ -173,19 +173,16 @@
       "Luxury Sedan Pickup": "fa-car-side",
       "Electric Golf Buggy Tour": "fa-golf-ball-tee",
       "Club Royale Lounge Hospitality": "fa-mug-hot",
-      "Instant WhatsApp Cost Sheet & Dossier": "fa-whatsapp",
+      "Instant Cost Sheet & Dossier": "fa-file-invoice-dollar",
       "Home Loan Advisory & Rate Lock": "fa-calculator"
     };
 
     container.innerHTML = Array.from(activePrivs).map(item => {
       const privName = item.getAttribute("data-privilege");
       const icon = icons[privName] || "fa-check";
-      const isWhatsapp = icon === "fa-whatsapp";
-      const iconClass = isWhatsapp ? "fa-brands" : "fa-solid";
-      const color = isWhatsapp ? "#22c55e" : "var(--accent-gold-light)";
       return `
-        <span style="font-size: 0.72rem; background: rgba(197,160,89,0.15); color: ${color}; padding: 3px 8px; border-radius: 4px; border: 1px solid rgba(197,160,89,0.3);">
-          <i class="${iconClass} ${icon}"></i> ${privName.split(" ")[0]}
+        <span style="font-size: 0.72rem; background: rgba(197,160,89,0.15); color: var(--accent-gold-light); padding: 3px 8px; border-radius: 4px; border: 1px solid rgba(197,160,89,0.3);">
+          <i class="fa-solid ${icon}"></i> ${privName.split(" ")[0]}
         </span>
       `;
     }).join("");
@@ -289,10 +286,6 @@
       source: "vip_experience_modal"
     };
 
-    const waWin = whatsapp && window.PrideAnalytics && typeof window.PrideAnalytics.prepareWhatsappWindow === "function"
-      ? window.PrideAnalytics.prepareWhatsappWindow()
-      : null;
-
     let res = null;
     let passCode = `PWC-VIP-${Math.floor(1000 + Math.random() * 9000)}`;
     if (window.PrideAnalytics && typeof window.PrideAnalytics.submitLead === "function") {
@@ -302,31 +295,16 @@
       }
     }
 
-    const waUrl = (res && res.whatsappUrl) || (window.PrideAnalytics
-      ? window.PrideAnalytics.buildWhatsappUrl(leadPayload, passCode)
-      : `https://wa.me/917744009295?text=${encodeURIComponent(`New VIP Enquiry (${passCode}) - ${name}, ${phone}, ${selectedEnclave}`)}`);
-
     // Update Confirmation Screen
     const successPanel = document.getElementById("vipSuccessPanel");
     const successTitle = document.getElementById("vipSuccessTitle");
     const passIdEl = document.getElementById("vipSuccessPassId");
     const passBarcodeToken = document.getElementById("passBarcodeToken");
-    const successWaBtn = document.getElementById("vipSuccessWaBtn");
-    const successMailBtn = document.getElementById("vipSuccessMailBtn");
     const successEmailNote = document.getElementById("vipSuccessEmailNote");
 
     if (successTitle) successTitle.innerText = `Welcome, ${name}!`;
     if (passIdEl) passIdEl.innerText = passCode;
     if (passBarcodeToken) passBarcodeToken.innerText = `TOKEN: ${passCode}-CONFIDENTIAL`;
-    if (successWaBtn) successWaBtn.setAttribute("href", waUrl);
-    if (successMailBtn) {
-      if (res && !res.emailDispatched && res.mailtoUrl) {
-        successMailBtn.setAttribute("href", res.mailtoUrl);
-        successMailBtn.style.display = "inline-flex";
-      } else {
-        successMailBtn.style.display = "none";
-      }
-    }
     if (successEmailNote) {
       successEmailNote.innerHTML = `<i class="fa-solid fa-shield-halved"></i> Verified &amp; Recorded with Propsmart Realty Advisory Desk (${passCode})`;
     }
@@ -338,13 +316,9 @@
     }
     if (successPanel) successPanel.style.display = "block";
 
-    if (whatsapp && window.PrideAnalytics && typeof window.PrideAnalytics.dispatchWhatsapp === "function") {
-      window.PrideAnalytics.dispatchWhatsapp(waUrl, waWin);
-    }
-
     // Show celebratory toast
     if (window.showToast) {
-      window.showToast(`VIP Enquiry logged (${passCode})! Instant Priority Support on WhatsApp +91 77440 09295`);
+      window.showToast(`VIP Enquiry logged (${passCode})! Our relationship advisor will connect with you shortly.`);
     }
 
     // Synchronize page booking form if present
