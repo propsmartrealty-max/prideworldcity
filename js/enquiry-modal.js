@@ -192,6 +192,13 @@
     const modal = document.getElementById("vipExperienceModal");
     if (!modal) return;
 
+    modal.querySelectorAll("img[data-src]").forEach(img => {
+      if (!img.getAttribute("src")) {
+        img.setAttribute("src", img.getAttribute("data-src"));
+        img.removeAttribute("data-src");
+      }
+    });
+
     // Reset to step 1
     vipModalNextStep(1);
 
