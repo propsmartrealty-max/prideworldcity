@@ -2,6 +2,10 @@
 # Note: Cloudflare Pages natively serves /<page>.html cleanly at /<page> without 200 rewrites.
 # Defining /foo /foo.html 200 causes 308 self-redirects on Pages; only define alias redirects here.
 
+# Canonical Domain Consolidation (www -> apex)
+http://www.prideworld.city/* https://prideworld.city/:splat 301
+https://www.prideworld.city/* https://prideworld.city/:splat 301
+
 /faqs /faq 301
 /guides /articles 301
 /disclaimer /terms 301
