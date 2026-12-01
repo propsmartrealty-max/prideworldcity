@@ -52,10 +52,28 @@ if (storedConsent === "granted" || storedConsent === "denied") {
 
 const WHATSAPP_DIGITS = "917744009295";
 const PHONE_DISPLAY = "+91 77440 09295";
+const FALLBACK_NOTIFY_EMAIL = "propsmartrealty@gmail.com";
 
 const PrideAnalytics = {
   WHATSAPP_DIGITS,
   PHONE_DISPLAY,
+
+  /**
+   * Synchronously open a blank tab inside the user-gesture handler BEFORE async fetch
+   * so browsers (Safari/Chrome) do not block the WhatsApp redirect after /api/lead resolves.
+   */
+  prepareWhatsappWindow() {
+    try {
+      const win = window.open("", "_blank");
+      if (win && win.document) {
+        win.document.title = "Connecting to Pride World City WhatsApp...";
+        win.document.body.innerHTML = "<p style='font-family:sans-serif;padding:24px;color:#111;'>Connecting to Pride World City WhatsApp (+91 77440 09295)...</p>";
+      }
+      return win || null;
+    } catch (_) {
+      return null;
+    }
+  },
 
   /**
    * Build pre-filled WhatsApp enquiry URL targeting +91 77440 09295
@@ -79,14 +97,79 @@ const PrideAnalytics = {
   },
 
   /**
-   * Open WhatsApp enquiry cleanly in a new tab/window
+   * Build mailto fallback URL targeting propsmartrealty@gmail.com
    */
-  dispatchWhatsapp(whatsappUrl) {
+  buildMailtoUrl(leadData = {}, referenceId = "") {
+    const subject = `New Pride World City Enquiry (${referenceId}) - ${leadData.cluster || "Valencia"}`;
+    const body = [
+      `Reference ID: ${referenceId}`,
+      `Name: ${leadData.name || ""}`,
+      `Phone: ${leadData.phone || ""}`,
+      `Email: ${leadData.email || "Not provided"}`,
+      `Cluster: ${leadData.cluster || "Valencia"}`,
+      leadData.typology ? `Configuration: ${leadData.typology}` : null,
+      leadData.budget ? `Budget: ${leadData.budget}` : null,
+      leadData.date ? `Preferred Visit Date: ${leadData.date}` : null,
+      leadData.timeSlot ? `Time Slot: ${leadData.timeSlot}` : null,
+      `Source: ${leadData.source || "web_portal"}`
+    ].filter(Boolean).join("\n");
+    return `mailto:${FALLBACK_NOTIFY_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  },
+
+  /**
+   * Open WhatsApp enquiry cleanly using pre-opened window or fallback navigation
+   */
+  dispatchWhatsapp(whatsappUrl, preOpenedWin = null) {
     if (!whatsappUrl) return false;
     try {
       this.track("contact_whatsapp", { link_url: whatsappUrl, channel: "enquiry_auto_dispatch" });
+      if (preOpenedWin && !preOpenedWin.closed) {
+        try { preOpenedWin.opener = null; } catch (_) {}
+        preOpenedWin.location.href = whatsappUrl;
+        return true;
+      }
       const win = window.open(whatsappUrl, "_blank", "noopener,noreferrer");
-      return Boolean(win);
+      if (win) return true;
+      window.location.assign(whatsappUrl);
+      return true;
+    } catch (_) {
+      return false;
+    }
+  },
+
+  /**
+   * Browser-side FormSubmit fallback when server-side Worker relay is blocked or unconfigured
+   */
+  async dispatchClientEmailFallback(leadData, referenceId, whatsappUrl) {
+    try {
+      const params = new URLSearchParams({
+        _subject: `New Pride World City Enquiry (${referenceId}) - ${leadData.cluster || "Valencia"}`,
+        _template: "table",
+        _captcha: "false",
+        Reference_ID: referenceId,
+        Full_Name: leadData.name || "",
+        Phone: leadData.phone || "",
+        Email: leadData.email || "Not provided",
+        Cluster: leadData.cluster || "Valencia",
+        Configuration: leadData.typology || "Not specified",
+        Budget: leadData.budget || "Not specified",
+        Preferred_Date: leadData.date || "Not specified",
+        Time_Slot: leadData.timeSlot || "Not specified",
+        Source: leadData.source || "web_portal",
+        WhatsApp_Followup: whatsappUrl
+      });
+      if (leadData.email) params.set("_replyto", leadData.email);
+      const res = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(FALLBACK_NOTIFY_EMAIL)}`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/x-www-form-urlencoded",
+          "Accept": "application/json"
+        },
+        body: params.toString(),
+        keepalive: true
+      });
+      const json = await res.json().catch(() => ({}));
+      return Boolean(res.ok && (json.success === "true" || json.success === true));
     } catch (_) {
       return false;
     }
@@ -143,13 +226,19 @@ const PrideAnalytics = {
 
     const referenceId = (apiResult && apiResult.referenceId) || `PWC-${Math.floor(1000 + Math.random() * 9000)}`;
     const whatsappUrl = (apiResult && apiResult.whatsappUrl) || this.buildWhatsappUrl(leadData, referenceId);
+    let emailDispatched = Boolean(apiResult && apiResult.emailDispatched);
+
+    if (!emailDispatched) {
+      emailDispatched = await this.dispatchClientEmailFallback(leadData, referenceId, whatsappUrl);
+    }
 
     return {
       ok: true,
       referenceId,
       whatsappNumber: WHATSAPP_DIGITS,
       whatsappUrl,
-      emailDispatched: Boolean(apiResult && apiResult.emailDispatched),
+      mailtoUrl: this.buildMailtoUrl(leadData, referenceId),
+      emailDispatched,
       fallback: !apiResult
     };
   }

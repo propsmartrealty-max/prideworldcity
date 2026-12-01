@@ -103,7 +103,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Cinzel:wght@600;700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <link rel="preload" as="image" href="assets/images/W-enquiry-frm.jpg" fetchpriority="high">
-  <link rel="stylesheet" href="css/style.css?v=20261127i">
+  <link rel="stylesheet" href="css/style.css?v=20261130a">
   <link rel="dns-prefetch" href="https://maps.googleapis.com">
   <link rel="dns-prefetch" href="https://maps.gstatic.com">
   <link rel="dns-prefetch" href="https://www.google-analytics.com">
@@ -274,7 +274,7 @@
     </div>
   </footer>
 
-  <script src="js/analytics.js?v=20261127i" defer></script>
+  <script src="js/analytics.js?v=20261130a" defer></script>
   <script>
     document.addEventListener("DOMContentLoaded", () => {
       const form = document.getElementById("vipPageForm");
@@ -304,6 +304,9 @@
           date: document.getElementById("vpDate").value,
           source: "vip_site_visit_page"
         };
+        const waWin = consentEl && consentEl.checked && window.PrideAnalytics && typeof window.PrideAnalytics.prepareWhatsappWindow === "function"
+          ? window.PrideAnalytics.prepareWhatsappWindow()
+          : null;
         const res = window.PrideAnalytics
           ? await window.PrideAnalytics.submitLead(payload)
           : { referenceId: "PWC-VIP", whatsappUrl: "https://wa.me/917744009295", mailtoUrl: "/pride-world-city-vip-site-visit", emailDispatched: false };
@@ -311,11 +314,18 @@
         document.getElementById("vpConfirmRef").textContent = res.referenceId;
         document.getElementById("vpWaBtn").setAttribute("href", res.whatsappUrl);
         const mailBtn = document.getElementById("vpMailBtn");
-        if (mailBtn) mailBtn.style.display = "none";
+        if (mailBtn) {
+          if (!res.emailDispatched && res.mailtoUrl) {
+            mailBtn.setAttribute("href", res.mailtoUrl);
+            mailBtn.style.display = "inline-flex";
+          } else {
+            mailBtn.style.display = "none";
+          }
+        }
         document.getElementById("vpConfirmStatus").textContent = `Reference logged (${res.referenceId}) with Propsmart Realty Advisory Desk. Tap below to confirm on WhatsApp (+91 77440 09295):`;
         document.getElementById("vpConfirmBox").style.display = "block";
         if (consentEl && consentEl.checked && window.PrideAnalytics) {
-          window.PrideAnalytics.dispatchWhatsapp(res.whatsappUrl);
+          window.PrideAnalytics.dispatchWhatsapp(res.whatsappUrl, waWin);
         }
         btn.disabled = false;
         btn.innerHTML = `<i class="fa-solid fa-calendar-check"></i> Confirm VIP Reservation`;

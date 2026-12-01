@@ -289,6 +289,10 @@
       source: "vip_experience_modal"
     };
 
+    const waWin = whatsapp && window.PrideAnalytics && typeof window.PrideAnalytics.prepareWhatsappWindow === "function"
+      ? window.PrideAnalytics.prepareWhatsappWindow()
+      : null;
+
     let res = null;
     let passCode = `PWC-VIP-${Math.floor(1000 + Math.random() * 9000)}`;
     if (window.PrideAnalytics && typeof window.PrideAnalytics.submitLead === "function") {
@@ -315,7 +319,14 @@
     if (passIdEl) passIdEl.innerText = passCode;
     if (passBarcodeToken) passBarcodeToken.innerText = `TOKEN: ${passCode}-CONFIDENTIAL`;
     if (successWaBtn) successWaBtn.setAttribute("href", waUrl);
-    if (successMailBtn) successMailBtn.style.display = "none";
+    if (successMailBtn) {
+      if (res && !res.emailDispatched && res.mailtoUrl) {
+        successMailBtn.setAttribute("href", res.mailtoUrl);
+        successMailBtn.style.display = "inline-flex";
+      } else {
+        successMailBtn.style.display = "none";
+      }
+    }
     if (successEmailNote) {
       successEmailNote.innerHTML = `<i class="fa-solid fa-shield-halved"></i> Verified &amp; Recorded with Propsmart Realty Advisory Desk (${passCode})`;
     }
@@ -328,7 +339,7 @@
     if (successPanel) successPanel.style.display = "block";
 
     if (whatsapp && window.PrideAnalytics && typeof window.PrideAnalytics.dispatchWhatsapp === "function") {
-      window.PrideAnalytics.dispatchWhatsapp(waUrl);
+      window.PrideAnalytics.dispatchWhatsapp(waUrl, waWin);
     }
 
     // Show celebratory toast

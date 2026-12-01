@@ -110,6 +110,9 @@ document.addEventListener("DOMContentLoaded", () => {
       }
 
       const payload = { name, phone, email, cluster, date, source: "vip_booking_section", _gotcha_sec: "" };
+      const waWin = sendWhatsapp && window.PrideAnalytics && typeof window.PrideAnalytics.prepareWhatsappWindow === "function"
+        ? window.PrideAnalytics.prepareWhatsappWindow()
+        : null;
       let res = null;
       if (window.PrideAnalytics && typeof window.PrideAnalytics.submitLead === "function") {
         res = await window.PrideAnalytics.submitLead(payload);
@@ -127,14 +130,21 @@ document.addEventListener("DOMContentLoaded", () => {
       const confirmEmailStatus = document.getElementById("vipBookingEmailStatus");
       if (confirmRefEl) confirmRefEl.textContent = refId;
       if (confirmWaBtn) confirmWaBtn.setAttribute("href", waUrl);
-      if (confirmMailBtn) confirmMailBtn.style.display = "none";
+      if (confirmMailBtn) {
+        if (res && !res.emailDispatched && res.mailtoUrl) {
+          confirmMailBtn.setAttribute("href", res.mailtoUrl);
+          confirmMailBtn.style.display = "inline-flex";
+        } else {
+          confirmMailBtn.style.display = "none";
+        }
+      }
       if (confirmEmailStatus) {
         confirmEmailStatus.textContent = `Enquiry registered (${refId}) with Propsmart Realty Advisory Desk. Tap below to confirm on WhatsApp (+91 77440 09295):`;
       }
       if (confirmBox) confirmBox.style.display = "block";
 
       if (sendWhatsapp && window.PrideAnalytics && typeof window.PrideAnalytics.dispatchWhatsapp === "function") {
-        window.PrideAnalytics.dispatchWhatsapp(waUrl);
+        window.PrideAnalytics.dispatchWhatsapp(waUrl, waWin);
       }
 
       showToast(`Enquiry Sent (Ref: ${refId}) to Propsmart Realty Advisory Desk & WhatsApp +91 77440 09295! Welcome, ${name}!`);

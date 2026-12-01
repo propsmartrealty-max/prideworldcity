@@ -102,9 +102,10 @@
   X-Robots-Tag: all, index, follow
 
 /ai-facts.json
-  Cache-Control: public, max-age=3600, stale-while-revalidate=1800
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
   Content-Type: application/json; charset=utf-8
   Access-Control-Allow-Origin: *
+  Vary: Accept-Encoding
   X-Robots-Tag: all, index, follow
 
 /openapi.json
@@ -121,6 +122,8 @@
   Cache-Control: public, max-age=300, stale-while-revalidate=3600
   Content-Type: application/json; charset=utf-8
   Access-Control-Allow-Origin: *
+  Access-Control-Allow-Methods: GET, OPTIONS
+  Access-Control-Allow-Headers: Content-Type, Accept
   X-Robots-Tag: all, index, follow
 
 /feed.xml
@@ -140,8 +143,12 @@
   Content-Type: application/javascript; charset=utf-8
   X-Robots-Tag: noindex, nofollow
 
-# Serverless Edge API Endpoints
-/api/*
+# Serverless Edge API Endpoints (Private / Non-Indexable)
+/api/lead
+  Cache-Control: private, no-store, max-age=0
+  X-Robots-Tag: noindex, nofollow
+
+/api/geo
   Cache-Control: private, no-store, max-age=0
   X-Robots-Tag: noindex, nofollow
 
@@ -149,7 +156,7 @@
 /google9xKf_BSnoDkWuk8Z7DlA5KdU0-tidOeoI4TO_zasd2s.html
   Content-Type: text/html; charset=UTF-8
   Cache-Control: public, max-age=86400
-  X-Robots-Tag: all, noindex
+  X-Robots-Tag: noindex
 
 # Google Shopping Feed — RSS/XML with correct content type
 /google-shopping-feed.xml
@@ -176,29 +183,3 @@
   Cache-Control: public, max-age=1800, stale-while-revalidate=3600
   X-Robots-Tag: noindex
   Access-Control-Allow-Origin: *
-
-# AI Facts JSON — open access for LLM grounding
-/ai-facts.json
-  Content-Type: application/json; charset=UTF-8
-  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
-  Access-Control-Allow-Origin: *
-  Vary: Accept-Encoding
-
-# LLMs.txt — LLM grounding files
-/llms.txt
-  Content-Type: text/plain; charset=UTF-8
-  Cache-Control: public, max-age=3600
-  Access-Control-Allow-Origin: *
-
-/llms-full.txt
-  Content-Type: text/plain; charset=UTF-8
-  Cache-Control: public, max-age=3600
-  Access-Control-Allow-Origin: *
-
-# API endpoint — CORS open for structured data consumers
-/api/facts
-  Access-Control-Allow-Origin: *
-  Access-Control-Allow-Methods: GET, OPTIONS
-  Access-Control-Allow-Headers: Content-Type, Accept
-  Cache-Control: public, max-age=300, stale-while-revalidate=3600
-  Content-Type: application/json; charset=UTF-8

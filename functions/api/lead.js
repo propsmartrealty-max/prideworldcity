@@ -330,6 +330,7 @@ export async function onRequestPost(context) {
         emailDispatched: Boolean(emailResult && emailResult.dispatched),
         emailProvider: (emailResult && emailResult.provider) || "none",
         emailNeedsActivation: Boolean(emailResult && emailResult.needsActivation),
+        emailStatus: (emailResult && emailResult.status) || 0,
         whatsappNumber: notifyWhatsapp,
         whatsappUrl,
         message: "Enquiry logged & routed to Propsmart Realty Advisory Desk + WhatsApp +91 77440 09295.",
