@@ -41,7 +41,6 @@ Allow: /google9xKf_BSnoDkWuk8Z7DlA5KdU0-tidOeoI4TO_zasd2s.html
 Disallow: /scratch/
 Disallow: /*.py$
 Disallow: /private/
-Crawl-delay: 1
 
 # ── 2. Google AI, Extended & Structured Data Crawlers ───────────────────────
 User-agent: Google-Extended
@@ -186,7 +185,6 @@ Crawl-delay: 2
 
 # ── Sitemap Declarations ─────────────────────────────────────────────────────
 Sitemap: https://prideworld.city/sitemap.xml
-Sitemap: https://prideworld.city/news-sitemap.xml
 Sitemap: https://prideworld.city/feed.xml
 
 # ── Google Site Verification (via DNS TXT record — preferred) ───────────────
