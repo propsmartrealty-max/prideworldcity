@@ -35,13 +35,13 @@ class TownshipGallery {
 
     this.grid.innerHTML = this.filteredItems.map((item, idx) => `
       <div class="gallery-item-card" data-gallery-index="${idx}">
-        <img src="${item.image}" alt="${item.title} — Architectural & Lifestyle Showcase at Pride World City Pune" width="800" height="500" loading="lazy" />
+        <img src="${item.image}" alt="${item.title} — Architectural & Lifestyle Showcase at Pride World City Pune" width="800" height="500" loading="lazy" decoding="async" />
         <div class="gallery-expand-icon">
           <i class="fa-solid fa-up-right-and-down-left-from-center"></i>
         </div>
         <div class="gallery-item-overlay">
           <span class="gallery-cat-pill">${item.categoryLabel}</span>
-          <h4 class="gallery-item-title">${item.title}</h4>
+          <h3 class="gallery-item-title">${item.title}</h3>
         </div>
       </div>
     `).join("");

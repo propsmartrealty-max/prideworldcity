@@ -47,14 +47,14 @@
   X-Content-Type-Options: nosniff
   Access-Control-Allow-Origin: *
 
-# Short Browser Cache with Background Revalidation for CSS & JS
+# Immutable 1-Year Cache for Versioned CSS & JS (?v= cache-busted)
 /css/*
-  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+  Cache-Control: public, max-age=31536000, immutable
   X-Content-Type-Options: nosniff
   Access-Control-Allow-Origin: *
 
 /js/*
-  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+  Cache-Control: public, max-age=31536000, immutable
   X-Content-Type-Options: nosniff
   Access-Control-Allow-Origin: *
 

@@ -221,7 +221,7 @@ class MasterplanViewer {
           <i class="fa-solid ${zone.icon}"></i>
         </div>
         <div class="zone-item-info">
-          <h4>${zone.name}</h4>
+          <h3>${zone.name}</h3>
           <p>${zone.desc}</p>
           <span class="zone-badge-pill">${zone.area}</span>
         </div>
