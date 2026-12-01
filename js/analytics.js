@@ -59,6 +59,17 @@ const PrideAnalytics = {
   PHONE_DISPLAY,
 
   /**
+   * Track GA4 / GTM / Google Ads event safely via gtag/dataLayer
+   */
+  track(eventName, params = {}) {
+    try {
+      if (typeof gtag === "function") {
+        gtag("event", eventName, params);
+      }
+    } catch (_) {}
+  },
+
+  /**
    * Synchronously open a blank tab inside the user-gesture handler BEFORE async fetch
    * so browsers (Safari/Chrome) do not block the WhatsApp redirect after /api/lead resolves.
    */
