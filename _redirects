@@ -50,9 +50,23 @@ https://www.prideworld.city/* https://prideworld.city/:splat 301
 /locations /pride-world-city-locations.kml 301
 /map /pride-world-city-connectivity-guide 301
 
-# Common spelling/abbreviation redirects
+# Common spelling/abbreviation & SEO architecture redirects
 /pwc /  301
 /pride /  301
 /charholi / 301
 /400acres / 301
 /township / 301
+/pride-world-city-charholi / 301
+/pride-world-city-price /pride-world-city-price-list-cost-sheet-guide 301
+/pride-world-city-floor-plan /pride-world-city-master-plan-floor-plans 301
+/pride-world-city-location /pride-world-city-connectivity-guide 301
+/pride-world-city-amenities /pride-world-city-clubhouse-sports-swimming-pool-amenities 301
+/pride-world-city-reviews /pride-world-city-reviews-owner-feedback 301
+/pride-world-city-valencia /valencia 301
+/pride-world-city-miami /miami 301
+/pride-world-city-wellington /wellington 301
+/pride-world-city-boston /boston 301
+/pride-world-city-kingsbury /kingsbury 301
+/pride-world-city-notting-hill /notting-hill 301
+/codename-smartan /boston 301
+/pride-world-city-codename-smartan /boston 301
