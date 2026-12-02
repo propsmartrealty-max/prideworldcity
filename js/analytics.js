@@ -406,7 +406,7 @@ document.addEventListener("DOMContentLoaded", () => {
       </p>
       <div class="pwc-consent-actions">
         <button type="button" id="pwcConsentAccept" class="btn btn-gold" style="padding: 0.45rem 0.9rem; font-size: 0.78rem;">Accept All</button>
-        <button type="button" id="pwcConsentReject" class="btn btn-outline" style="padding: 0.45rem 0.9rem; font-size: 0.78rem;">Essential Only</button>
+        <button type="button" id="pwcConsentReject" class="btn btn-outline" style="padding: 0.45rem 0.9rem; font-size: 0.78rem; color: #0f172a; border-color: #475569;">Essential Only</button>
       </div>
     `;
     document.body.appendChild(banner);

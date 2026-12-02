@@ -48,7 +48,18 @@ document.addEventListener("DOMContentLoaded", () => {
       window.addEventListener("scroll", hydrateBelowFold, { passive: true, once: true });
       window.addEventListener("pointerdown", hydrateBelowFold, { passive: true, once: true });
       window.addEventListener("keydown", hydrateBelowFold, { passive: true, once: true });
-      setTimeout(hydrateBelowFold, 4500);
+      if ("IntersectionObserver" in window) {
+        const valEl = document.getElementById("valencia");
+        if (valEl) {
+          const vObs = new IntersectionObserver((entries) => {
+            if (entries.some((e) => e.isIntersecting)) {
+              vObs.disconnect();
+              hydrateBelowFold();
+            }
+          }, { rootMargin: "600px 0px" });
+          vObs.observe(valEl);
+        }
+      }
     }
   }
 

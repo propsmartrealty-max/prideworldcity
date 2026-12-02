@@ -1113,7 +1113,7 @@ body.mode-night .map-control-btn {
 
 .filter-chip:hover, .filter-chip.active {
   background: var(--accent-gold);
-  color: #0a0f1d;
+  color: #ffffff;
   border-color: var(--accent-gold);
   font-weight: 600;
   box-shadow: 0 4px 15px rgba(197, 160, 89, 0.3);
@@ -1446,7 +1446,7 @@ body.mode-night .scene-btn {
 
 .scene-btn:hover, .scene-btn.active {
   background: var(--accent-gold);
-  color: #0c0f17;
+  color: #ffffff;
   font-weight: 600;
 }
 
