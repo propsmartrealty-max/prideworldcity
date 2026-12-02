@@ -56,7 +56,7 @@ document.addEventListener("DOMContentLoaded", () => {
               vObs.disconnect();
               hydrateBelowFold();
             }
-          }, { rootMargin: "600px 0px" });
+          }, { rootMargin: "50px 0px" });
           vObs.observe(valEl);
         }
       }
