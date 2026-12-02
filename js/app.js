@@ -498,7 +498,7 @@ function renderValenciaShowcase(v) {
       </div>
 
       <div class="valencia-layout-info">
-        <div style="font-size: 0.75rem; font-weight: 700; color: #f43f5e; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 0.5rem;">
+        <div style="font-size: 0.75rem; font-weight: 700; color: #be123c; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 0.5rem;">
           <i class="fa-solid fa-sun text-gold"></i> Sun-Side East-West Living
         </div>
         <h3>Architectural Masterpiece Across 5.9 Acres</h3>
@@ -527,7 +527,7 @@ function renderValenciaShowcase(v) {
 
     <!-- Floor Plans Section -->
     <div style="text-align: center; margin-bottom: 2rem;">
-      <span style="color: #f43f5e; font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em;">
+      <span style="color: #be123c; font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em;">
         Floor Plans & Configurations
       </span>
       <h3 style="font-size: 1.85rem; margin-top: 0.25rem;">Sun-Side 2 & 3 BHK Living Spaces</h3>
@@ -554,7 +554,7 @@ function renderValenciaShowcase(v) {
           <div class="valencia-plan-specs">
             ${plan.highlights.map(hl => `
               <div class="valencia-spec-row">
-                <span><i class="fa-solid fa-circle-check" style="color: #f43f5e; margin-right: 6px;"></i> ${hl}</span>
+                <span><i class="fa-solid fa-circle-check" style="color: #be123c; margin-right: 6px;"></i> ${hl}</span>
                 <strong>Included</strong>
               </div>
             `).join("")}
@@ -574,7 +574,7 @@ function renderValenciaShowcase(v) {
 
     <!-- 20+ Amenities Section -->
     <div style="text-align: center; margin-bottom: 2.25rem;">
-      <span style="color: #f43f5e; font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em;">
+      <span style="color: #be123c; font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em;">
         20+ Curated Enclave Amenities
       </span>
       <h3 style="font-size: 1.85rem; margin-top: 0.25rem;">Thematic Recreation & Wellness</h3>
@@ -602,7 +602,7 @@ function renderValenciaShowcase(v) {
     ${v.testimonials && v.testimonials.length ? `
       <div class="valencia-testimonials-wrap">
         <div style="text-align: center; margin-bottom: 2rem;">
-          <span style="color: #f43f5e; font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em;">
+          <span style="color: #be123c; font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em;">
             Homeowner Testimonials
           </span>
           <h3 style="font-size: 1.7rem; margin-top: 0.25rem;">Voices of Valencia Residents</h3>
