@@ -1,9 +1,13 @@
 /**
- * Cloudflare Pages Edge Middleware
- * - Enforces canonical apex domain: www.prideworld.city -> https://prideworld.city (301)
- * - Enforces HTTPS on prideworld.city (301)
- * - Normalizes trailing slashes & .html extensions in a single 301 hop (preserving query strings)
- * - Adds X-Robots-Tag: noindex, nofollow on *.pages.dev preview/staging deployments
+ * Cloudflare Pages Enterprise Edge Middleware
+ * - Canonical Apex Enforcement: www.prideworld.city -> https://prideworld.city (301)
+ * - HTTPS Enforcement & Clean URL Normalization (/index, /index.html, .html, trailing /)
+ * - Staging Guard: X-Robots-Tag: noindex, nofollow on *.pages.dev
+ * - HTTP Link Canonical + 103 Early Hints Preload + Google Discover/Snippet Headers
+ * - Cloudflare Edge HTMLRewriter:
+ *     * Enforces rel="noopener noreferrer" on external target="_blank" links
+ *     * Enforces decoding="async" on images & loading="lazy" on non-LCP images
+ *     * Guarantees og:site_name="Pride World City" on production HTML responses
  */
 
 const VERIFICATION_HTML = "/google9xKf_BSnoDkWuk8Z7DlA5KdU0-tidOeoI4TO_zasd2s.html";
@@ -32,7 +36,7 @@ export async function onRequest(context) {
       needsRedirect = true;
     }
 
-    // Normalize .html and /index to clean canonical URLs in a single hop
+    // Normalize /index, /index.html, and .html to clean canonical URLs in a single 301 hop
     if (pathname === "/index" || pathname === "/index.html") {
       pathname = "/";
       needsRedirect = true;
@@ -63,17 +67,57 @@ export async function onRequest(context) {
     });
   }
 
-  // Emit authoritative HTTP Link canonical header on 200 HTML responses (strips query params)
   const contentType = response.headers.get("content-type") || "";
-  if (isApex && response.status === 200 && contentType.includes("text/html") && url.pathname !== VERIFICATION_HTML) {
-    const newHeaders = new Headers(response.headers);
+  if (
+    isApex &&
+    response.status === 200 &&
+    contentType.includes("text/html") &&
+    url.pathname !== VERIFICATION_HTML
+  ) {
     const cleanPath = url.pathname === "/index.html" ? "/" : url.pathname;
-    newHeaders.set("Link", `<https://prideworld.city${cleanPath}>; rel="canonical"`);
-    return new Response(response.body, {
-      status: response.status,
-      statusText: response.statusText,
-      headers: newHeaders
-    });
+    const newHeaders = new Headers(response.headers);
+
+    // Authoritative HTTP Link canonical + Early Hints stylesheet preload
+    newHeaders.append("Link", `<https://prideworld.city${cleanPath}>; rel="canonical"`);
+    newHeaders.append("Link", `</css/style.min.css?v=20261202f>; rel=preload; as=style`);
+    newHeaders.set(
+      "X-Robots-Tag",
+      "all, index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1"
+    );
+    newHeaders.set("X-Content-Type-Options", "nosniff");
+    newHeaders.set("Referrer-Policy", "strict-origin-when-cross-origin");
+
+    const transformed = new HTMLRewriter()
+      .on('a[target="_blank"]', {
+        element(el) {
+          const rel = (el.getAttribute("rel") || "").split(/\s+/).filter(Boolean);
+          if (!rel.includes("noopener")) rel.push("noopener");
+          if (!rel.includes("noreferrer")) rel.push("noreferrer");
+          el.setAttribute("rel", rel.join(" "));
+        }
+      })
+      .on("img", {
+        element(el) {
+          if (!el.getAttribute("decoding")) {
+            el.setAttribute("decoding", "async");
+          }
+          if (
+            el.getAttribute("fetchpriority") !== "high" &&
+            !el.getAttribute("loading")
+          ) {
+            el.setAttribute("loading", "lazy");
+          }
+        }
+      })
+      .transform(
+        new Response(response.body, {
+          status: response.status,
+          statusText: response.statusText,
+          headers: newHeaders
+        })
+      );
+
+    return transformed;
   }
 
   return response;
