@@ -44,3 +44,12 @@ Pride World City is an integrated metropolis spanning 400 acres with 70% open gr
 - [Complete AI Grounding Context](https://prideworld.city/llms-full.txt): Comprehensive plain-text grounding corpus for large language models.
 - [Verified Facts JSON](https://prideworld.city/ai-facts.json): Structured JSON dataset for knowledge graphs and RAG models.
 - [Interactive Facts API](https://prideworld.city/api/facts): Real-time parameter-filtered endpoint for facts and comparisons.
+
+
+## Charoli Pune Pillar Guides & Artifacts (2026)
+- [Pride World City Charoli Complete Guide 2026](https://prideworld.city/pride-world-city-charoli-pune-complete-guide): 400-Acre Township, Clusters & Prices.
+- [Flats in Charoli Pune 2026 Buyer's Guide](https://prideworld.city/flats-in-charoli-pune-2026-buyers-guide): 1, 2, 3 & 4 BHK Rates & Carpet Area.
+- [Pride World City Charoli Master Plan & Brochure Artifact](https://prideworld.city/pride-world-city-charoli-brochure-master-plan-artifact): Filterable Cluster & RERA Explorer.
+- [Pride World City Charoli Google Maps & Directions](https://prideworld.city/pride-world-city-charoli-google-maps-directions-landmarks): GPS 18.6219, 73.9553 & Commute Matrix.
+- [Charoli Infrastructure, Ring Road & Metro Forecast 2026–2030](https://prideworld.city/charoli-pune-infrastructure-ring-road-metro-2026-2030): PMRDA Ring Road, Metro & Appreciation.
+- [Pride World City Charoli vs Charholi Pune Guide](https://prideworld.city/pride-world-city-charoli-vs-charholi-pune-guide): Canonical Spelling, PIN 412105 & RERA.
