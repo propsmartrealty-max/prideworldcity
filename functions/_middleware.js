@@ -32,9 +32,12 @@ export async function onRequest(context) {
       needsRedirect = true;
     }
 
-    // Normalize .html to clean canonical URLs in a single hop
-    if (pathname.endsWith(".html") && pathname !== VERIFICATION_HTML) {
-      pathname = pathname === "/index.html" ? "/" : pathname.slice(0, -5);
+    // Normalize .html and /index to clean canonical URLs in a single hop
+    if (pathname === "/index" || pathname === "/index.html") {
+      pathname = "/";
+      needsRedirect = true;
+    } else if (pathname.endsWith(".html") && pathname !== VERIFICATION_HTML) {
+      pathname = pathname.slice(0, -5);
       needsRedirect = true;
     }
 
@@ -53,6 +56,19 @@ export async function onRequest(context) {
   if (isPagesDev) {
     const newHeaders = new Headers(response.headers);
     newHeaders.set("X-Robots-Tag", "noindex, nofollow");
+    return new Response(response.body, {
+      status: response.status,
+      statusText: response.statusText,
+      headers: newHeaders
+    });
+  }
+
+  // Emit authoritative HTTP Link canonical header on 200 HTML responses (strips query params)
+  const contentType = response.headers.get("content-type") || "";
+  if (isApex && response.status === 200 && contentType.includes("text/html") && url.pathname !== VERIFICATION_HTML) {
+    const newHeaders = new Headers(response.headers);
+    const cleanPath = url.pathname === "/index.html" ? "/" : url.pathname;
+    newHeaders.set("Link", `<https://prideworld.city${cleanPath}>; rel="canonical"`);
     return new Response(response.body, {
       status: response.status,
       statusText: response.statusText,
