@@ -190,3 +190,4 @@ Sitemap: https://prideworld.city/feed.xml
 # ── Google Site Verification (via DNS TXT record — preferred) ───────────────
 # google-site-verification: Use Google Search Console → DNS verification → TXT record
 # No HTML meta verification tag needed with Cloudflare DNS verification
+Sitemap: https://prideworld.city/image-sitemap.xml
