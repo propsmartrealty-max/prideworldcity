@@ -112,5 +112,39 @@
       <g:custom_label_2>SmartHome</g:custom_label_2>
       <g:custom_label_3>Montreal</g:custom_label_3>
     </item>
+    <item>
+      <g:id>PWC-PUNE-2BHK-TOWNSHIP</g:id>
+      <g:title>2 BHK Flats in Pune 2026 — Pride World City Charoli | From ₹85 Lacs*</g:title>
+      <g:description>Best-value 2 BHK flat in Pune 2026 at 400-acre Pride World City, Charoli. 720–845 sq.ft RERA carpet, 70% green cover, GIIS school, 10–15 min to Pune Airport.</g:description>
+      <g:link>https://prideworld.city/2-bhk-3-bhk-flats-in-pune-price-list-2026</g:link>
+      <g:image_link>https://prideworld.city/assets/images/Cam_03Final.jpg</g:image_link>
+      <g:availability>in_stock</g:availability>
+      <g:price>8500000 INR</g:price>
+      <g:brand>Pride World City</g:brand>
+      <g:condition>new</g:condition>
+      <g:google_product_category>915</g:google_product_category>
+      <g:product_type>Real Estate &gt; Pune &gt; 2 BHK Flats in Pune</g:product_type>
+      <g:identifier_exists>no</g:identifier_exists>
+      <g:custom_label_0>2BHK-Pune</g:custom_label_0>
+      <g:custom_label_1>Charoli</g:custom_label_1>
+      <g:custom_label_2>PrideWorldCity</g:custom_label_2>
+    </item>
+    <item>
+      <g:id>PWC-PUNE-3BHK-TOWNSHIP</g:id>
+      <g:title>3 BHK Flats in Pune 2026 — Pride World City Charoli | From ₹1.12 Cr*</g:title>
+      <g:description>Spacious 3 BHK apartment in Pune 2026 at Pride World City, Charoli. 7-acre lakefront, Club Royale, MahaRERA registered, 20–25 min to Kharadi EON IT Park.</g:description>
+      <g:link>https://prideworld.city/3-bhk-flats-in-charoli-pune-2026</g:link>
+      <g:image_link>https://prideworld.city/assets/images/wellington-overview.jpg</g:image_link>
+      <g:availability>in_stock</g:availability>
+      <g:price>11200000 INR</g:price>
+      <g:brand>Pride World City</g:brand>
+      <g:condition>new</g:condition>
+      <g:google_product_category>915</g:google_product_category>
+      <g:product_type>Real Estate &gt; Pune &gt; 3 BHK Flats in Pune</g:product_type>
+      <g:identifier_exists>no</g:identifier_exists>
+      <g:custom_label_0>3BHK-Pune</g:custom_label_0>
+      <g:custom_label_1>Charoli</g:custom_label_1>
+      <g:custom_label_2>PrideWorldCity</g:custom_label_2>
+    </item>
   </channel>
 </rss>
