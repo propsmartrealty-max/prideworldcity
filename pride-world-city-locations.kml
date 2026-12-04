@@ -1,32 +1,97 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <kml xmlns="http://www.opengis.net/kml/2.2">
   <Document>
-    <name>Pride World City — Key Locations</name>
-    <description>Pride World City Charholi Budruk, Pune — Key landmarks, clusters and connectivity points</description>
+    <name>Pride World City Pune — 400-Acre Township &amp; Pune Corridor Geo-Network</name>
+    <description>Authoritative geospatial map for Pride World City, Charholi Budruk, Pune (PIN 412105): 12 clusters, civic landmarks, and connectivity across Dhanori, Lohegaon, PCMC, Viman Nagar, Kalyani Nagar, Koregaon Park, Kharadi, and West Pune.</description>
     <Placemark>
-      <name>Pride World City Main Gate</name>
-      <description>Main entrance to 400-acre Pride World City township, Charholi Budruk, Pune 412105. Authorized channel partner: Propsmart Realty +91 77440 09295</description>
+      <name>Pride World City Main Gate (Charholi Budruk)</name>
+      <description>400-acre integrated mega township main entrance, Charholi Budruk, Pune 412105. Residences from ₹85 Lacs*. Concierge: +91 77440 09295 | https://prideworld.city/</description>
       <Point><coordinates>73.9553,18.6219,0</coordinates></Point>
     </Placemark>
     <Placemark>
-      <name>Club Royale — 50,000 Sq.Ft Clubhouse</name>
-      <description>Club Royale amenity complex inside Pride World City: Olympic pool, gymnasium, squash courts, billiards, rooftop lounge.</description>
+      <name>Pride Valencia — New Launch Sun-Side Towers</name>
+      <description>5.9-acre East-West facing 2 &amp; 3 BHK residences from ₹92.49 Lacs*. MahaRERA: P52100052309 | https://prideworld.city/valencia</description>
+      <Point><coordinates>73.9562,18.6228,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Pride Miami — Waterfront Art-Deco Cluster</name>
+      <description>Lakefront 2, 3 &amp; 4.5 BHK residences from ₹92 Lacs*. MahaRERA: PR1260002600188 | https://prideworld.city/miami</description>
+      <Point><coordinates>73.9544,18.6211,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Pride Wellington — 7-Acre Lakefront Podium</name>
+      <description>14 resort-living towers facing 7-acre lake, 2 &amp; 3 BHK from ₹86 Lacs*. MahaRERA: P52100054534 | https://prideworld.city/wellington</description>
+      <Point><coordinates>73.9550,18.6216,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Pride Montreal — Smart Home &amp; 4 BHK Duplexes</name>
+      <description>IoT smart 2 &amp; 3 BHK + 4 BHK Duplex Sky Villas from ₹74 Lacs*. MahaRERA: P52100077138 | https://prideworld.city/montreal</description>
+      <Point><coordinates>73.9567,18.6231,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Pride Boston Central — 2X Advantage 2 BHK</name>
+      <description>Dual-balcony, dual-clubhouse 2 BHK homes from ₹68 Lacs*. MahaRERA: P52100078307 | https://prideworld.city/boston</description>
+      <Point><coordinates>73.9541,18.6229,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Club Royale — 50,000 Sq.Ft Township Clubhouse</name>
+      <description>Olympic pool, gymnasium, squash courts, rooftop lounge inside Pride World City Charholi.</description>
       <Point><coordinates>73.9558,18.6225,0</coordinates></Point>
     </Placemark>
     <Placemark>
-      <name>7-Acre Natural Lake — Pride World City</name>
-      <description>7-acre natural lake and promenade at Pride World City Charholi. Butterfly garden, bird habitat, rain harvesting reservoir.</description>
+      <name>7-Acre Natural Lake &amp; Biodiversity Park</name>
+      <description>7-acre central freshwater lake, butterfly park &amp; 3.5 km forest trail inside Pride World City.</description>
       <Point><coordinates>73.9548,18.6215,0</coordinates></Point>
     </Placemark>
     <Placemark>
+      <name>Global Indian International School (GIIS Charholi)</name>
+      <description>Operational Cambridge &amp; CBSE K-12 international school campus inside Pride World City gates.</description>
+      <Point><coordinates>73.9560,18.6212,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Pride Tech Park &amp; Town Plaza</name>
+      <description>Grade-A commercial IT offices &amp; high-street retail inside Pride World City | https://prideworld.city/pride-tech-park</description>
+      <Point><coordinates>73.9539,18.6222,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
       <name>Pune International Airport (Lohegaon)</name>
-      <description>Pune International Airport — 6 km / 10 minutes from Pride World City main gate via Lohegaon-Charholi Road.</description>
+      <description>10 mins (4.8–6 km) from Pride World City via Lohegaon-Charholi Airport Road | https://prideworld.city/flats-near-pune-airport-viman-nagar</description>
       <Point><coordinates>73.9197,18.5821,0</coordinates></Point>
     </Placemark>
     <Placemark>
-      <name>Kharadi EON IT Park</name>
-      <description>Kharadi EON IT Park — 11 km / 18 minutes from Pride World City. 150+ IT companies, 60,000+ employees.</description>
+      <name>Dhanori &amp; Lohegaon Growth Corridor</name>
+      <description>7 mins (3.5 km) from Pride World City Charholi | https://prideworld.city/flats-in-lohegaon-dhanori-pune</description>
+      <Point><coordinates>73.9025,18.5985,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Viman Nagar &amp; Phoenix Marketcity</name>
+      <description>14 mins (8.5 km) from Pride World City | https://prideworld.city/flats-near-viman-nagar-kalyani-nagar-koregaon-park-pune</description>
+      <Point><coordinates>73.9143,18.5679,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Kalyani Nagar &amp; Koregaon Park Corridor</name>
+      <description>18–22 mins from Pride World City Charholi via Airport Road &amp; Nagar Road | https://prideworld.city/flats-near-viman-nagar-kalyani-nagar-koregaon-park-pune</description>
+      <Point><coordinates>73.9033,18.5463,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Kharadi EON IT Park &amp; World Trade Center</name>
+      <description>18 mins (11 km) from Pride World City via 8-lane corridor | https://prideworld.city/flats-near-kharadi-eon-it-park</description>
       <Point><coordinates>73.9477,18.5531,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>PCMC — Bhosari &amp; Chakan MIDC Corridor</name>
+      <description>15 mins from Pride World City Charholi to PCMC Bhosari MIDC &amp; Moshi | https://prideworld.city/flats-near-bhosari-chakan-midc-charholi</description>
+      <Point><coordinates>73.8475,18.6345,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Proposed PMRDA Pune Ring Road Junction</name>
+      <description>3 mins (1.8 km) from Pride World City main gate | https://prideworld.city/flats-near-pune-metro-ring-road-charholi</description>
+      <Point><coordinates>73.9685,18.6310,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>West Pune Comparison Corridor (Baner &amp; Hinjawadi)</name>
+      <description>Compare West Pune Baner/Hinjawadi vs Charholi 400-acre township value | https://prideworld.city/charholi-vs-kharadi-vs-baner-vs-hinjawadi-pune-real-estate</description>
+      <Point><coordinates>73.7868,18.5590,0</coordinates></Point>
     </Placemark>
   </Document>
 </kml>
