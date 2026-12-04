@@ -195,12 +195,14 @@ const TOWNSHIP_DATA = {
       towers: "8 Smart Automation Towers",
       reraNo: "P52100077138, P52100021650, P52100053272",
       tagline: "Intelligent Living Powered by Modern Architecture",
-      description: "Crafted for millennial families and tech professionals, Montreal integrates touch-panel home automation, smart energy-saving glass, aerodynamic cross-ventilation, and dedicated kid-safe play sectors.",
+      description: "Crafted for millennial families and tech professionals, Montreal integrates touch-panel home automation, smart energy-saving glass, aerodynamic cross-ventilation, double-height 4 BHK Duplex Sky Villas, and dedicated kid-safe play sectors inside Pride World City Charholi.",
+      logo: "assets/images/montreallogo.webp",
       image: "assets/images/montreal-hero-banner.webp",
       masterLayout: "assets/images/Montreal-Master-Layout-0.webp.bv.webp",
-      accentColor: "#10b981",
+      accentColor: "#047857",
       features: [
         "Smart Home Automation (Lights, Fans, AC Controls)",
+        "Double-Height 4 BHK Duplex Sky Villas with Private Terrace",
         "Resort Infinity Lap Swimming Pool & Sun Loungers",
         "Toddlers Safe Soft-play Zone & Daycare",
         "Rooftop Solar Water Heating System",
@@ -227,11 +229,20 @@ const TOWNSHIP_DATA = {
           svgType: "3bhk"
         },
         {
+          name: "3 BHK Grande Corner Suite",
+          carpet: "1,180 sq. ft.",
+          balcony: "115 sq. ft.",
+          orientation: "Dual-Aspect Landscape Horizon",
+          rooms: "3 Suites, Walk-In Wardrobe Alcove, Living-Dining, Utility Terrace",
+          planImage: "assets/images/3BHK-montreal.jpg",
+          svgType: "3bhk"
+        },
+        {
           name: "4 BHK Duplex Sky Villa",
           carpet: "1,850 sq. ft.",
           balcony: "210 sq. ft.",
           orientation: "Double-Height Panoramic Horizon",
-          rooms: "4 Palatial Suites, Family Lounge, Private Sky Terrace",
+          rooms: "4 Palatial Suites, Double-Height Living, Family Lounge, Private Sky Terrace",
           planImage: "assets/images/Cam_22Final.jpg",
           svgType: "4bhk"
         }
