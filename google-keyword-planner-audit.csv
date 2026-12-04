@@ -1,0 +1,41 @@
+Keyword,Intent Tier,Match Type Recommendation,Target Canonical URL,Est. Buyer Intent
+pride world city,Brand Core,Exact / Phrase,https://prideworld.city/,Highest (Navigational + Transactional)
+pride world city pune,Brand Core,Exact / Phrase,https://prideworld.city/,Highest
+pride world city charholi,Brand Core,Exact / Phrase,https://prideworld.city/,Highest
+pride world city charoli,Brand Core,Phrase,https://prideworld.city/,Highest (Spelling Variant)
+pride world city price list,Brand Commercial,Exact / Phrase,https://prideworld.city/pride-world-city-price-list-cost-sheet-guide,Very High (Bottom-of-Funnel)
+pride world city brochure pdf,Brand Commercial,Phrase,https://prideworld.city/pride-world-city-master-plan-floor-plans,Very High
+pride world city floor plan,Brand Commercial,Phrase,https://prideworld.city/pride-world-city-master-plan-floor-plans,Very High
+pride world city master plan,Brand Commercial,Phrase,https://prideworld.city/pride-world-city-master-plan-floor-plans,High
+pride world city reviews,Brand Trust,Exact / Phrase,https://prideworld.city/pride-world-city-reviews-owner-feedback,High (Pre-Booking Validation)
+pride world city maharera,Brand Trust,Phrase,https://prideworld.city/pride-world-city-maharera-possession-status,High
+pride world city sample flat,Brand Action,Phrase,https://prideworld.city/pride-world-city-sample-flat-virtual-tour,Very High
+pride world city site visit,Brand Action,Phrase,https://prideworld.city/pride-world-city-vip-site-visit,Highest (Lead Conversion)
+pride valencia charholi,Cluster Exact,Exact / Phrase,https://prideworld.city/valencia,Highest (New Launch)
+pride valencia pune price,Cluster Commercial,Phrase,https://prideworld.city/valencia,Highest
+pride miami pride world city,Cluster Exact,Exact / Phrase,https://prideworld.city/miami,High
+pride wellington charholi,Cluster Exact,Exact / Phrase,https://prideworld.city/wellington,High
+pride montreal pride world city,Cluster Exact,Exact / Phrase,https://prideworld.city/montreal,High
+pride montreal 4 bhk duplex,Cluster Luxury,Phrase,https://prideworld.city/montreal,Very High (High-Ticket)
+pride boston central charholi,Cluster Exact,Exact / Phrase,https://prideworld.city/boston,High
+pride kingsbury ready possession,Cluster Ready,Phrase,https://prideworld.city/kingsbury,Very High (Zero-GST)
+pride brooklyn 1 bhk charholi,Cluster Entry,Phrase,https://prideworld.city/brooklyn,High
+pride manhattan charholi resale,Cluster Ready,Phrase,https://prideworld.city/manhattan,High
+pride soho pride world city,Cluster Commercial,Phrase,https://prideworld.city/soho,High
+pride tech park charholi,Commercial Hub,Phrase,https://prideworld.city/pride-tech-park,High
+2 bhk flats in charholi pune,Configuration,Exact / Phrase,https://prideworld.city/2-bhk-flats-in-charholi-pune,Very High
+2 bhk flats under 80 lakhs in pune,Budget Intent,Phrase,https://prideworld.city/2-bhk-flats-under-80-lakhs-pune,Very High
+3 bhk luxury flats in charholi pune,Configuration,Phrase,https://prideworld.city/3-bhk-flats-in-charholi-pune,Very High
+4 bhk duplex in pune,Luxury Intent,Phrase,https://prideworld.city/duplex-and-4-bhk-homes-pune,High (High-Ticket)
+1 bhk flats in charholi lohegaon,Entry Intent,Phrase,https://prideworld.city/1-bhk-flats-in-charholi-pune,High
+ready to move flats in charholi pune,Ready Possession,Phrase,https://prideworld.city/ready-to-move-flats-in-charholi-pune,Very High
+flats near pune airport,Corridor Geo,Phrase,https://prideworld.city/flats-near-pune-airport-viman-nagar,High
+flats near viman nagar pune,Corridor Geo,Phrase,https://prideworld.city/flats-near-viman-nagar-kalyani-nagar-koregaon-park-pune,High
+flats near kalyani nagar koregaon park,Corridor Geo,Phrase,https://prideworld.city/flats-near-viman-nagar-kalyani-nagar-koregaon-park-pune,High
+flats in dhanori lohegaon pune,Corridor Geo,Phrase,https://prideworld.city/flats-in-lohegaon-dhanori-pune,High
+flats near kharadi eon it park,Corridor IT,Phrase,https://prideworld.city/flats-near-kharadi-eon-it-park,Very High
+flats near bhosari chakan midc,Corridor PCMC,Phrase,https://prideworld.city/flats-near-bhosari-chakan-midc-charholi,High
+integrated township in pune,Category Hub,Phrase,https://prideworld.city/pride-world-city-vs-pune-townships,High
+charholi vs kharadi vs baner vs hinjawadi,Comparison,Phrase,https://prideworld.city/charholi-vs-kharadi-vs-baner-vs-hinjawadi-pune-real-estate,High
+charholi ready reckoner rate 2026,Research / Price,Phrase,https://prideworld.city/charholi-ready-reckoner-rate-and-price-trends,Medium-High
+nri property investment pune,NRI Intent,Phrase,https://prideworld.city/nri-real-estate-investment-pune,High (High-Ticket)

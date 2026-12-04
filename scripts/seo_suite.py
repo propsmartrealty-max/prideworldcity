@@ -78,7 +78,7 @@ def verify():
         for href in re.findall(r'href="(/[^"#?]*)"', s):
             if (
                 href.startswith(("/assets/", "/css/", "/js/", "/data/", "/api/", "/.well-known/"))
-                or href in ("/favicon.ico", "/feed.xml", "/opensearch.xml", "/site.webmanifest", "/sitemap.xml", "/llms.txt", "/llms-full.txt", "/ai-facts.json")
+                or href in ("/favicon.ico", "/feed.xml", "/opensearch.xml", "/site.webmanifest", "/sitemap.xml", "/llms.txt", "/llms-full.txt", "/ai-facts.json", "/pride-world-city-locations.kml")
             ):
                 continue
             target = href.lstrip("/")

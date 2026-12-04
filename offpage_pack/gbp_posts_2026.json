@@ -1,0 +1,89 @@
+{
+  "generatedAt": "2026-12-04T15:31:31Z",
+  "posts": [
+    {
+      "week": 1,
+      "cluster": "Valencia",
+      "cta_type": "LEARN_MORE",
+      "cta_url": "https://prideworld.city/valencia?utm_source=gbp&utm_medium=organic&utm_campaign=week_01_valencia",
+      "summary": "Explore Valencia at Pride World City, Charholi Budruk, Pune (New Launch • 5.9 Acres, 5 Towers). Configurations: 2 BHK, 3 BHK (755 - 1,180 sq. ft.), starting ₹ 92.49 L* All Inclusive. MahaRERA: P52100052309. Just 10 mins from Pune Airport & 18 mins from Kharadi IT Park. Book your VIP tour today!"
+    },
+    {
+      "week": 2,
+      "cluster": "Kingsbury",
+      "cta_type": "LEARN_MORE",
+      "cta_url": "https://prideworld.city/kingsbury?utm_source=gbp&utm_medium=organic&utm_campaign=week_02_kingsbury",
+      "summary": "Explore Kingsbury at Pride World City, Charholi Budruk, Pune (Ready to Move / Few Units Left). Configurations: 2 BHK, 3 BHK (765 - 1,120 sq. ft.), starting ₹ 78 Lacs*. MahaRERA: P52100000854. Just 10 mins from Pune Airport & 18 mins from Kharadi IT Park. Book your VIP tour today!"
+    },
+    {
+      "week": 3,
+      "cluster": "Wellington",
+      "cta_type": "LEARN_MORE",
+      "cta_url": "https://prideworld.city/wellington?utm_source=gbp&utm_medium=organic&utm_campaign=week_03_wellington",
+      "summary": "Explore Wellington at Pride World City, Charholi Budruk, Pune (14 Towers • Facing 7-Acre Central Lake). Configurations: 2 BHK, 3 BHK, 3 BHK XL (820 - 1,420 sq. ft.), starting ₹ 86 Lacs*. MahaRERA: P52100054534, P52100019637, P52100045781. Just 10 mins from Pune Airport & 18 mins from Kharadi IT Park. Book your VIP tour today!"
+    },
+    {
+      "week": 4,
+      "cluster": "Montreal",
+      "cta_type": "LEARN_MORE",
+      "cta_url": "https://prideworld.city/montreal?utm_source=gbp&utm_medium=organic&utm_campaign=week_04_montreal",
+      "summary": "Explore Montreal at Pride World City, Charholi Budruk, Pune (Super Spacious Duplex Living). Configurations: 2 BHK, 3 BHK, 4 BHK Duplex (740 - 1,850 sq. ft.), starting ₹ 74 Lacs*. MahaRERA: P52100077138, P52100021650, P52100053272. Just 10 mins from Pune Airport & 18 mins from Kharadi IT Park. Book your VIP tour today!"
+    },
+    {
+      "week": 5,
+      "cluster": "Miami",
+      "cta_type": "LEARN_MORE",
+      "cta_url": "https://prideworld.city/miami?utm_source=gbp&utm_medium=organic&utm_campaign=week_05_miami",
+      "summary": "Explore Miami at Pride World City, Charholi Budruk, Pune (Under Construction • 9 High-Rise Towers). Configurations: 2 BHK, 3 BHK, 4.5 BHK Sky Penthouse (790 - 2,240 sq. ft.), starting ₹ 92 Lacs*. MahaRERA: PR1260002600188 & P52100028741. Just 10 mins from Pune Airport & 18 mins from Kharadi IT Park. Book your VIP tour today!"
+    },
+    {
+      "week": 6,
+      "cluster": "Notting Hill",
+      "cta_type": "LEARN_MORE",
+      "cta_url": "https://prideworld.city/notting-hill?utm_source=gbp&utm_medium=organic&utm_campaign=week_06_nottinghill",
+      "summary": "Explore Notting Hill at Pride World City, Charholi Budruk, Pune (Signature Limited Edition). Configurations: 3 BHK, 4 BHK Duplex, Bespoke Villas (1,480 - 2,550 sq. ft.), starting ₹ 1.68 Cr*. MahaRERA: P52100015690. Just 10 mins from Pune Airport & 18 mins from Kharadi IT Park. Book your VIP tour today!"
+    },
+    {
+      "week": 7,
+      "cluster": "Long Island",
+      "cta_type": "LEARN_MORE",
+      "cta_url": "https://prideworld.city/long-island?utm_source=gbp&utm_medium=organic&utm_campaign=week_07_longisland",
+      "summary": "Explore Long Island at Pride World City, Charholi Budruk, Pune (Ready for Ultra-Elite Occupancy). Configurations: 3 BHK, 4 BHK Sky Villas (1,850 - 3,200 sq. ft.), starting ₹ 2.15 Cr*. MahaRERA: P52100017892. Just 10 mins from Pune Airport & 18 mins from Kharadi IT Park. Book your VIP tour today!"
+    },
+    {
+      "week": 8,
+      "cluster": "Boston Central",
+      "cta_type": "LEARN_MORE",
+      "cta_url": "https://prideworld.city/boston?utm_source=gbp&utm_medium=organic&utm_campaign=week_08_boston",
+      "summary": "Explore Boston Central at Pride World City, Charholi Budruk, Pune (Two Balconies & Two Clubhouses). Configurations: 2 BHK (690 - 845 sq. ft.), starting ₹ 68 Lacs*. MahaRERA: P52100078307 & P52100049648. Just 10 mins from Pune Airport & 18 mins from Kharadi IT Park. Book your VIP tour today!"
+    },
+    {
+      "week": 9,
+      "cluster": "SoHo",
+      "cta_type": "LEARN_MORE",
+      "cta_url": "https://prideworld.city/soho?utm_source=gbp&utm_medium=organic&utm_campaign=week_09_soho",
+      "summary": "Explore SoHo at Pride World City, Charholi Budruk, Pune (2 Towers • Hybrid Work-Living). Configurations: 2 BHK, 2.5 BHK (610 - 810 sq. ft.), starting ₹ 58 Lacs*. MahaRERA: P52100046548. Just 10 mins from Pune Airport & 18 mins from Kharadi IT Park. Book your VIP tour today!"
+    },
+    {
+      "week": 10,
+      "cluster": "Brooklyn",
+      "cta_type": "LEARN_MORE",
+      "cta_url": "https://prideworld.city/brooklyn?utm_source=gbp&utm_medium=organic&utm_campaign=week_10_brooklyn",
+      "summary": "Explore Brooklyn at Pride World City, Charholi Budruk, Pune (Delivered & Resale Available). Configurations: 1 BHK, 2 BHK (560 - 780 sq. ft.), starting ₹ 54 Lacs*. MahaRERA: P52100000854. Just 10 mins from Pune Airport & 18 mins from Kharadi IT Park. Book your VIP tour today!"
+    },
+    {
+      "week": 11,
+      "cluster": "Manhattan",
+      "cta_type": "LEARN_MORE",
+      "cta_url": "https://prideworld.city/manhattan?utm_source=gbp&utm_medium=organic&utm_campaign=week_11_manhattan",
+      "summary": "Explore Manhattan at Pride World City, Charholi Budruk, Pune (Delivered & Resale Available). Configurations: 2 BHK, 3 BHK (730 - 1,080 sq. ft.), starting ₹ 68 Lacs*. MahaRERA: P52100000854. Just 10 mins from Pune Airport & 18 mins from Kharadi IT Park. Book your VIP tour today!"
+    },
+    {
+      "week": 12,
+      "cluster": "Atlantic",
+      "cta_type": "LEARN_MORE",
+      "cta_url": "https://prideworld.city/atlantic?utm_source=gbp&utm_medium=organic&utm_campaign=week_12_atlantic",
+      "summary": "Explore Atlantic at Pride World City, Charholi Budruk, Pune (Under Construction / Modern Enclave). Configurations: 2 BHK, 3 BHK (740 - 1,120 sq. ft.), starting ₹ 72 Lacs*. MahaRERA: P52100021650. Just 10 mins from Pune Airport & 18 mins from Kharadi IT Park. Book your VIP tour today!"
+    }
+  ]
+}

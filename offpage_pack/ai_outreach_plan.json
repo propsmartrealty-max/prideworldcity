@@ -1,0 +1,25 @@
+{
+  "generatedAt": "2026-12-04T15:31:31Z",
+  "canonicalDomain": "https://prideworld.city",
+  "rssFeed": "https://prideworld.city/feed.xml",
+  "kmlGeoMap": "https://prideworld.city/pride-world-city-locations.kml",
+  "keywordPlannerSeedCsv": "google-keyword-planner-audit.csv",
+  "weeklyPlaybook": [
+    {
+      "weeks": "1-2",
+      "focus": "GBP Verification, NAP Sync across Top 10 Citations (Justdial, Sulekha, Bing, Apple), and GSC URL Inspection"
+    },
+    {
+      "weeks": "3-4",
+      "focus": "Publish 4 YouTube Vlogs + Embed VideoObject URLs on /articles and /pride-world-city-sample-flat-virtual-tour"
+    },
+    {
+      "weeks": "5-8",
+      "focus": "Syndicate 5 Canonical Deep-Dives on Medium, LinkedIn Pulse & Substack + 10 Quora/Reddit Value Answers"
+    },
+    {
+      "weeks": "9-12",
+      "focus": "Local Pune PR & NRI Finance Guest Mentions targeting /nri-real-estate-investment-pune and /valencia"
+    }
+  ]
+}
