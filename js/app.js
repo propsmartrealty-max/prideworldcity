@@ -502,7 +502,7 @@ function renderValenciaShowcase(v) {
     <div class="valencia-layout-stage">
       <div class="valencia-map-wrapper">
         <img src="${v.masterLayout}" alt="Pride Valencia 5.9-Acre Master Layout Plan & East-West High-Rise Towers Blueprint (MahaRERA: P52100052309)" class="valencia-map-img" id="valenciaMasterLayoutImg" width="1600" height="880" loading="lazy" />
-        <div style="position: absolute; bottom: 12px; right: 12px; background: rgba(0, 0, 0, 0.75); backdrop-filter: blur(8px); color: #fff; font-size: 0.75rem; padding: 6px 14px; border-radius: 20px; display: flex; align-items: center; gap: 6px; cursor: pointer; border: 1px solid rgba(255, 255, 255, 0.2);" onclick="openValenciaLightbox('${v.masterLayout}', 'Valencia 5.9-Acre Master Layout Plan', 'G+28 High-Rise Towers with East-West Orientation, central courtyards, sports arena, and private forest trail.')">
+        <div role="button" tabindex="0" aria-label="Enlarge Valencia Master Layout Plan" style="position: absolute; bottom: 12px; right: 12px; background: rgba(0, 0, 0, 0.75); backdrop-filter: blur(8px); color: #fff; font-size: 0.75rem; padding: 6px 14px; border-radius: 20px; display: flex; align-items: center; gap: 6px; cursor: pointer; border: 1px solid rgba(255, 255, 255, 0.2);" onclick="openValenciaLightbox('${v.masterLayout}', 'Valencia 5.9-Acre Master Layout Plan', 'G+28 High-Rise Towers with East-West Orientation, central courtyards, sports arena, and private forest trail.')">
           <i class="fa-solid fa-up-right-and-down-left-from-center"></i>
           <span>Click to Enlarge Master Layout</span>
         </div>
@@ -558,7 +558,7 @@ function renderValenciaShowcase(v) {
             <div class="valencia-plan-price">${plan.price}</div>
           </div>
 
-          <div class="valencia-plan-img-wrap" style="cursor: pointer;" onclick="openValenciaLightbox('${plan.planImage}', '${plan.typology} (${plan.carpet})', '${plan.price} - East-West sunlight orientation with private sundecks (illustrative unit layout).')">
+          <div class="valencia-plan-img-wrap" role="button" tabindex="0" aria-label="Enlarge ${plan.typology} Floor Plan" style="cursor: pointer;" onclick="openValenciaLightbox('${plan.planImage}', '${plan.typology} (${plan.carpet})', '${plan.price} - East-West sunlight orientation with private sundecks (illustrative unit layout).')">
             <img src="${plan.planImage}" alt="Pride Valencia ${plan.typology} Floor Plan Layout Blueprint (${plan.carpet})" width="800" height="600" loading="lazy" />
           </div>
 
