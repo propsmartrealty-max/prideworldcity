@@ -178,6 +178,15 @@ export async function onRequestPost(context) {
       });
     }
 
+    // 0. Strict Origin Guard against cross-site form spam
+    const origin = request.headers.get("origin") || "";
+    if (origin && !/^https:\/\/(www\.)?prideworld\.city$/i.test(origin) && !/^https:\/\/[a-z0-9-]+\.prideworldcity\.pages\.dev$/i.test(origin)) {
+      return new Response(JSON.stringify({ ok: false, error: "Forbidden Origin" }), {
+        status: 403,
+        headers: JSON_HEADERS
+      });
+    }
+
     const body = await request.json();
 
     // 1. Honeypot Anti-Bot Check
