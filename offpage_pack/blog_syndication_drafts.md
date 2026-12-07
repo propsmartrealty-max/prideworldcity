@@ -1,6 +1,6 @@
 # Pride World City — White-Hat Blog & Q&A Syndication Pack (2026)
 
-> Generated: 2026-12-07T07:15:19Z | Canonical Source: https://prideworld.city/
+> Generated: 2026-12-07T15:24:03Z | Canonical Source: https://prideworld.city/
 > Syndication Rule: Always set `rel="canonical"` (on Medium/Hashnode/Substack) or include a clear source attribution link back to the target URL on `https://prideworld.city/`.
 
 ---
