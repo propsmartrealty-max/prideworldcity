@@ -314,7 +314,7 @@ class PrideConcierge {
         <br/>
         • Guided buggy tour across all 400 acres &amp; Club Royale
         <br/>
-        • Information Desk: <strong>+91 77440 09295</strong> &bull; <strong>Propsmart Realty (Authorized Partner)</strong>
+        • Information Desk: <strong>+91 77440 09295</strong> &bull; <strong>Pride World City Desk (Official Advisory)</strong>
         <br/><br/>
         <div class="chat-quick-replies">
           <button class="quick-reply-pill" onclick="window.scrollToSection('vip-booking')">Fill 30-Sec Booking Form</button>

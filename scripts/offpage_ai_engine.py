@@ -24,7 +24,7 @@ INDEXNOW_KEY = "4f8a9c2e1b7d3056a8e9f2c1b4d7a035"
 OUT_DIR = "offpage_pack"
 
 NAP = {
-    "business_name": "Pride World City Advisory (Propsmart Realty)",
+    "business_name": "Pride World City Advisory Desk",
     "street_address": "Pride World City, Adjacent to D.Y. Patil Knowledge City, Charholi Budruk",
     "city": "Pune",
     "state": "Maharashtra",

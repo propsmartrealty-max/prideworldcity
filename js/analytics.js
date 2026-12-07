@@ -52,7 +52,7 @@ if (storedConsent === "granted" || storedConsent === "denied") {
 
 const WHATSAPP_DIGITS = "917744009295";
 const PHONE_DISPLAY = "+91 77440 09295";
-const FALLBACK_NOTIFY_EMAIL = "propsmartrealty@gmail.com";
+const FALLBACK_NOTIFY_EMAIL = "";
 
 const PrideAnalytics = {
   WHATSAPP_DIGITS,
@@ -108,7 +108,7 @@ const PrideAnalytics = {
   },
 
   /**
-   * Build mailto fallback URL targeting propsmartrealty@gmail.com
+   * Build mailto fallback URL targeting WhatsApp fallback
    */
   buildMailtoUrl(leadData = {}, referenceId = "") {
     const subject = `New Pride World City Enquiry (${referenceId}) - ${leadData.cluster || "Valencia"}`;
@@ -124,7 +124,7 @@ const PrideAnalytics = {
       leadData.timeSlot ? `Time Slot: ${leadData.timeSlot}` : null,
       `Source: ${leadData.source || "web_portal"}`
     ].filter(Boolean).join("\n");
-    return `mailto:${FALLBACK_NOTIFY_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    return this.buildWhatsappUrl(leadData, referenceId);
   },
 
   /**
@@ -152,6 +152,7 @@ const PrideAnalytics = {
    * Browser-side FormSubmit fallback when server-side Worker relay is blocked or unconfigured
    */
   async dispatchClientEmailFallback(leadData, referenceId, whatsappUrl) {
+    if (!FALLBACK_NOTIFY_EMAIL) return false;
     try {
       const params = new URLSearchParams({
         _subject: `New Pride World City Enquiry (${referenceId}) - ${leadData.cluster || "Valencia"}`,
