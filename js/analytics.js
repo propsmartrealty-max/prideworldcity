@@ -373,11 +373,6 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // Register lightweight offline PWA Service Worker
-  if ("serviceWorker" in navigator && window.location.protocol === "https:") {
-    navigator.serviceWorker.register("/sw.js").catch(() => {});
-  }
-
   // Non-blocking Consent Mode v2 Banner & Re-openable Cookie Preferences
   function setConsentPreference(granted) {
     const state = granted ? "granted" : "denied";

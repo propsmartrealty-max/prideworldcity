@@ -18,14 +18,14 @@
             "name": "topic",
             "in": "query",
             "required": false,
-            "schema": { "type": "string", "enum": ["all", "clusters", "pricing", "rera", "connectivity", "market", "compare", "ecosystem", "contact"] }
+            "schema": { "type": "string", "enum": ["all", "clusters", "pricing", "rera", "connectivity", "market", "compare", "ecosystem", "faqs", "contact"] }
           },
           {
             "name": "q",
             "in": "query",
             "required": false,
             "schema": { "type": "string" },
-            "description": "Optional cluster slug or keyword (e.g. valencia, miami, kingsbury, maharera)"
+            "description": "Optional cluster slug or keyword (e.g. valencia, miami, kingsbury, maharera, charholi, ring road, airport, nri)"
           },
           {
             "name": "compare",

@@ -46,7 +46,7 @@
         "https://www.wikidata.org/wiki/Q366887",
         "https://www.google.com/maps/search/?api=1&query=Pride+World+City+Charholi+Budruk+Pune"
       ],
-      "disambiguatingDescription": "Pride World City is a 400-acre master-planned integrated township in Charholi Budruk, Pune (PIN 412105), developed by Pride Group, featuring 11 signature residential clusters including Valencia, Miami, Wellington, Montreal, Boston Central, Kingsbury, Brooklyn, Manhattan, Atlantic, Long Island, Notting Hill, and SoHo, with township residences starting from ₹85 Lacs* onwards."
+      "disambiguatingDescription": "Pride World City is a 400-acre master-planned integrated township in Charholi Budruk, Pune (PIN 412105), developed by Pride Group, featuring 12 signature residential clusters including Valencia, Miami, Wellington, Montreal, Boston Central, Kingsbury, Brooklyn, Manhattan, Atlantic, Long Island, Notting Hill, and SoHo, with township residences starting from ₹85 Lacs* onwards."
     }
   },
   "contact": {
@@ -697,6 +697,78 @@
         "investment 2026"
       ],
       "url": "https://prideworld.city/pune-real-estate-faqs-2026"
+    }
+  ],
+  "faqs": [
+    {
+      "id": "what-is-pwc",
+      "topic": "overview",
+      "question": "What is Pride World City in Charholi, Pune?",
+      "answer": "Pride World City (PIN 412105) is a 400-acre master-planned integrated mega township in Charholi Budruk, North-East Pune, developed by Pride Group. Over 5 million sq.ft is completed with 10,000+ families residing, 8 million+ sq.ft under active construction, and 70% open green space across 12 residential clusters.",
+      "url": "https://prideworld.city/"
+    },
+    {
+      "id": "price-range",
+      "topic": "pricing",
+      "question": "What is the price of 1, 2, 3, and 4 BHK flats in Pride World City Charholi?",
+      "answer": "Resale 1 BHK flats in Brooklyn start from ₹54 Lacs*. New-launch and under-construction 2 BHK flats start from ₹58 Lacs* (SoHo), ₹68 Lacs* (Boston Central), ₹74 Lacs* (Montreal), ₹86 Lacs* (Wellington), and ₹92.49 L* all-inclusive (Valencia). 3 & 4 BHK residences, duplexes, and sky villas range from ₹1.10 Cr* to ₹3.50 Cr* across Miami, Notting Hill, and Long Island.",
+      "url": "https://prideworld.city/pride-world-city-price-list-cost-sheet-guide"
+    },
+    {
+      "id": "ready-vs-ongoing",
+      "topic": "clusters",
+      "question": "Which clusters in Pride World City are ready to move vs under construction?",
+      "answer": "Kingsbury, Brooklyn, Manhattan, and Long Island (select 3 & 4 BHK sky villas) offer ready-to-move or delivered inventory (0% GST on OC-received units). Valencia, Miami, Wellington, Montreal, Boston Central, SoHo, Atlantic, and Notting Hill offer phased under-construction and upcoming possession timelines.",
+      "url": "https://prideworld.city/ready-to-move-flats-in-charholi-pune"
+    },
+    {
+      "id": "maharera-ids",
+      "topic": "rera",
+      "question": "What are the MahaRERA registration numbers for Pride World City?",
+      "answer": "Key MahaRERA IDs include Valencia (P52100052309), Miami (PR1260002600188 & P52100028741), Wellington (P52100054534, P52100019637, P52100045781), Montreal (P52100077138, P52100021650, P52100053272), Boston Central (P52100078307 & P52100049648), SoHo (P52100046548), Notting Hill (P52100015690), Long Island (P52100017892), and Kingsbury/Brooklyn/Manhattan (P52100000854).",
+      "url": "https://prideworld.city/pride-world-city-maharera-possession-status"
+    },
+    {
+      "id": "connectivity",
+      "topic": "connectivity",
+      "question": "How far is Pride World City Charholi from Pune Airport, Viman Nagar, and Kharadi IT Park?",
+      "answer": "Pride World City is 10 minutes (4.8 km) from Pune International Airport (Lohegaon), 3 minutes (1.2 km) from D.Y. Patil Knowledge City, 15 minutes (8.5 km) from Phoenix Marketcity & Viman Nagar, 16 minutes (9.2 km) from Yerwada Commerzone, 18 minutes (11.2 km) from Kharadi EON IT Park, and 0.5 km from the proposed PMRDA Ring Road & Metro corridor.",
+      "url": "https://prideworld.city/pride-world-city-connectivity-guide"
+    },
+    {
+      "id": "charholi-investment",
+      "topic": "market",
+      "question": "Is Charholi a good place to buy a flat or invest in Pune in 2026?",
+      "answer": "Yes. Charholi Budruk offers 30–40% lower entry pricing (~₹7,500–₹8,800/sq.ft) than adjacent Viman Nagar and Kharadi (~₹11,000–₹14,500/sq.ft) while sitting within 10–18 minutes of Pune Airport and Kharadi IT Park. Major catalysts include the 170-km PMRDA Ring Road, Alandi-Charholi-Lohegaon-Wagholi corridor upgrades, and Pride Tech Park.",
+      "url": "https://prideworld.city/charholi-pune-real-estate"
+    },
+    {
+      "id": "civic-amenities",
+      "topic": "ecosystem",
+      "question": "What schools, hospitals, water supply, and amenities are inside Pride World City?",
+      "answer": "The township includes the operational Global Indian International School (GIIS, Cambridge & CBSE), Club Charholi & Club Royale with a 7-acre central lake, Town Plaza high-street retail, dedicated STP/water treatment and rainwater harvesting, EV charging & fuel station, and planned 100-bed multi-speciality hospital and Pride Tech Park.",
+      "url": "https://prideworld.city/pride-world-city-civic-ecosystem"
+    },
+    {
+      "id": "rental-resale",
+      "topic": "market",
+      "question": "What is the rental income and resale trend in Pride World City Charholi?",
+      "answer": "Delivered 2 BHK flats typically rent for ₹22,000–₹28,000/month and 3 BHK flats for ₹30,000–₹42,000/month driven by airport, Kharadi IT, and D.Y. Patil Knowledge City tenants, delivering ~4.2%–4.8% gross rental yield alongside strong township capital appreciation.",
+      "url": "https://prideworld.city/pride-world-city-resale-rental-yield-guide"
+    },
+    {
+      "id": "nri-visit",
+      "topic": "contact",
+      "question": "Can NRIs buy in Pride World City, and how do I book a site visit?",
+      "answer": "NRIs and PIOs can purchase residential flats via NRE/NRO accounts with home loan support from SBI, HDFC, and ICICI. Complimentary executive sedan pickup and electric golf-buggy township tours can be booked online or via WhatsApp at +91 77440 09295.",
+      "url": "https://prideworld.city/pride-world-city-vip-site-visit"
+    },
+    {
+      "id": "corridor-comparison",
+      "topic": "compare",
+      "question": "How does Pride World City Charholi compare to Kharadi, Baner, and Hinjawadi?",
+      "answer": "Compared to congested West Pune (Baner/Hinjawadi) and saturated East Pune (Kharadi), Pride World City in Charholi provides 400-acre planned township infrastructure, 70% open green cover, and immediate airport proximity at ₹58L–₹95L for 2 BHK homes versus ₹1.10 Cr+ in Kharadi or Baner.",
+      "url": "https://prideworld.city/charholi-vs-kharadi-vs-baner-vs-hinjawadi-pune-real-estate"
     }
   ]
 }

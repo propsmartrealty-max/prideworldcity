@@ -1,21 +1,26 @@
 # ==============================================================================
 # Pride World City — Enterprise Search, AI & Multi-Engine Bot Governance
-# Production: https://prideworld.city/ | Updated: 2026-11-28
+# Production: https://prideworld.city/ | Updated: 2026-12-08
 # Google Web Standards Compliant | RFC 9309 Robots Exclusion Protocol
 # ==============================================================================
 
-# ── 1. Google Primary Crawlers ──────────────────────────────────────────────
+# ── 1. Google Primary & Official Crawlers (Whitelisted by Default) ───────────
 User-agent: Googlebot
 User-agent: Googlebot-Image
 User-agent: Googlebot-Video
 User-agent: Googlebot-Mobile
 User-agent: Googlebot-News
+User-agent: Storebot-Google
 User-agent: Google-InspectionTool
 User-agent: APIs-Google
 User-agent: AdsBot-Google
 User-agent: AdsBot-Google-Mobile
+User-agent: Mediapartners-Google
+User-agent: FeedFetcher-Google
 User-agent: Google-Read-Aloud
 User-agent: Google-Site-Verification
+User-agent: Google-Safety
+User-agent: DuplexWeb-Google
 Allow: /
 Allow: /assets/
 Allow: /css/
@@ -24,11 +29,13 @@ Allow: /data/
 Allow: /api/facts
 Allow: /feed.xml
 Allow: /sitemap.xml
+Allow: /image-sitemap.xml
 Allow: /news-sitemap.xml
 Allow: /llms.txt
 Allow: /llms-full.txt
 Allow: /ai-facts.json
 Allow: /ai.txt
+Allow: /openapi.json
 Allow: /robots.txt
 Allow: /.well-known/
 Allow: /opensearch.xml
@@ -41,6 +48,8 @@ Allow: /google9xKf_BSnoDkWuk8Z7DlA5KdU0-tidOeoI4TO_zasd2s.html
 Disallow: /scratch/
 Disallow: /*.py$
 Disallow: /private/
+Disallow: /api/lead
+Disallow: /api/geo
 
 # ── 2. Google AI, Extended & Structured Data Crawlers ───────────────────────
 User-agent: Google-Extended
@@ -56,8 +65,14 @@ Allow: /ai-facts.json
 Allow: /ai.txt
 Allow: /feed.xml
 Allow: /sitemap.xml
+Allow: /image-sitemap.xml
+Allow: /news-sitemap.xml
 Allow: /api/facts
 Disallow: /scratch/
+Disallow: /*.py$
+Disallow: /private/
+Disallow: /api/lead
+Disallow: /api/geo
 
 # ── 3. Bing & Microsoft Crawlers ────────────────────────────────────────────
 User-agent: Bingbot
@@ -90,6 +105,7 @@ Crawl-delay: 1
 
 # ── 5. AI Answer Engines & LLM Crawlers (ChatGPT, Claude, Perplexity, Gemini)
 User-agent: OAI-SearchBot
+User-agent: OpenAI-SearchBot
 User-agent: ChatGPT-User
 User-agent: GPTBot
 User-agent: PerplexityBot
@@ -98,6 +114,11 @@ User-agent: ClaudeBot
 User-agent: Claude-SearchBot
 User-agent: Claude-User
 User-agent: anthropic-ai
+User-agent: Meta-ExternalAgent
+User-agent: Meta-ExternalFetcher
+User-agent: MistralAI-User
+User-agent: DuckAssistBot
+User-agent: Amazonbot
 User-agent: cohere-ai
 User-agent: Cohere-AI
 User-agent: AI2Bot
@@ -111,6 +132,8 @@ Allow: /llms.txt
 Allow: /llms-full.txt
 Allow: /ai-facts.json
 Allow: /ai.txt
+Allow: /openapi.json
+Allow: /.well-known/ai-plugin.json
 Allow: /feed.xml
 Allow: /sitemap.xml
 Allow: /api/facts
@@ -166,13 +189,14 @@ User-agent: archive.org_bot
 User-agent: Wayback
 Allow: /
 
-# ── 10. All Other Bots — Default Allow ──────────────────────────────────────
+# ── 10. All Other Bots — Default Allow (Google Standards Compliant) ─────────
 User-agent: *
 Allow: /
 Allow: /assets/
 Allow: /css/
 Allow: /js/
 Allow: /sitemap.xml
+Allow: /image-sitemap.xml
 Allow: /feed.xml
 Allow: /news-sitemap.xml
 Allow: /llms.txt
@@ -181,13 +205,15 @@ Allow: /api/facts
 Disallow: /scratch/
 Disallow: /*.py$
 Disallow: /private/
-Crawl-delay: 2
+Disallow: /api/lead
+Disallow: /api/geo
 
 # ── Sitemap Declarations ─────────────────────────────────────────────────────
 Sitemap: https://prideworld.city/sitemap.xml
+Sitemap: https://prideworld.city/image-sitemap.xml
+Sitemap: https://prideworld.city/news-sitemap.xml
 Sitemap: https://prideworld.city/feed.xml
 
 # ── Google Site Verification (via DNS TXT record — preferred) ───────────────
 # google-site-verification: Use Google Search Console → DNS verification → TXT record
 # No HTML meta verification tag needed with Cloudflare DNS verification
-Sitemap: https://prideworld.city/image-sitemap.xml

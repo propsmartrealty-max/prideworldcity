@@ -144,6 +144,10 @@ export async function onRequestGet(context) {
       const matchedGuides = (facts.guidesAndTools || []).filter((g) =>
         `${g.title} ${g.topics || ""} ${g.url}`.toLowerCase().includes(normalizedQ)
       );
+      const matchedFaqs = (facts.faqs || []).filter((f) =>
+        isTownshipWideQuery ||
+        `${f.question} ${f.answer} ${f.topic || ""}`.toLowerCase().includes(normalizedQ)
+      );
       payload = {
         query: rawSearch,
         normalizedQuery: normalizedQ,
@@ -152,6 +156,7 @@ export async function onRequestGet(context) {
         matchedClusters,
         matchedEcosystem,
         matchedGuides,
+        matchedFaqs,
         tools: facts.tools
       };
     } else if (topic === "clusters" || topic === "pricing" || topic === "rera") {
@@ -176,6 +181,8 @@ export async function onRequestGet(context) {
       };
     } else if (topic === "ecosystem") {
       payload = { entity: facts.entity, ecosystem: facts.ecosystem, contact: facts.contact };
+    } else if (topic === "faqs") {
+      payload = { entity: facts.entity, faqs: facts.faqs || [], contact: facts.contact };
     } else if (topic === "contact") {
       payload = { entity: facts.entity, contact: facts.contact };
     }
