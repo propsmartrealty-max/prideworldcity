@@ -192,12 +192,20 @@ export async function onRequestGet(context) {
   }
 }
 
+export async function onRequestHead(context) {
+  const res = await onRequestGet(context);
+  return new Response(null, {
+    status: res.status,
+    headers: res.headers
+  });
+}
+
 export async function onRequestOptions() {
   return new Response(null, {
     status: 204,
     headers: {
       "Access-Control-Allow-Origin": "*",
-      "Access-Control-Allow-Methods": "GET, OPTIONS",
+      "Access-Control-Allow-Methods": "GET, HEAD, OPTIONS",
       "Access-Control-Allow-Headers": "Content-Type"
     }
   });
