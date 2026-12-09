@@ -77,9 +77,17 @@ export async function onRequest(context) {
     const cleanPath = url.pathname === "/index.html" ? "/" : url.pathname;
     const newHeaders = new Headers(response.headers);
 
-    // Authoritative HTTP Link canonical + Early Hints stylesheet preload
+    // Authoritative HTTP Link canonical + Early Hints multi-asset preload
     newHeaders.append("Link", `<https://prideworld.city${cleanPath}>; rel="canonical"`);
     newHeaders.append("Link", `</css/style.min.css?v=20261202f>; rel=preload; as=style`);
+    newHeaders.append("Link", `</js/analytics.min.js?v=20261203a>; rel=preload; as=script`);
+    if (cleanPath === "/") {
+      newHeaders.append("Link", `</css/masterplan.min.css?v=20261202f>; rel=preload; as=style`);
+    }
+    newHeaders.set("Speculation-Rules", '"/speculation.json"');
+    newHeaders.set("Accept-CH", "DPR, Viewport-Width, Width");
+    newHeaders.set("Vary", "Accept-Encoding");
+    newHeaders.set("Server-Timing", 'pwc-edge;desc="Cloudflare Edge HTMLRewriter";dur=1');
     newHeaders.set(
       "X-Robots-Tag",
       "all, index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1"

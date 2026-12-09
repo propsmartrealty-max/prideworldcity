@@ -1,0 +1,29 @@
+{
+  "prerender": [
+    {
+      "where": {
+        "and": [
+          { "href_matches": "/*" },
+          { "not": { "href_matches": "/api/*" } },
+          { "not": { "href_matches": "/cdn-cgi/*" } },
+          { "not": { "href_matches": "/*.pdf" } },
+          { "not": { "href_matches": "/*.xml" } },
+          { "not": { "href_matches": "/*.json" } }
+        ]
+      },
+      "eagerness": "moderate"
+    }
+  ],
+  "prefetch": [
+    {
+      "where": {
+        "and": [
+          { "href_matches": "/*" },
+          { "not": { "href_matches": "/api/*" } },
+          { "not": { "href_matches": "/cdn-cgi/*" } }
+        ]
+      },
+      "eagerness": "conservative"
+    }
+  ]
+}
