@@ -68,6 +68,16 @@ export async function onRequest(context) {
   }
 
   const contentType = response.headers.get("content-type") || "";
+  if (isApex && response.status === 404) {
+    const notFoundHeaders = new Headers(response.headers);
+    notFoundHeaders.set("X-Robots-Tag", "noindex, nofollow");
+    return new Response(response.body, {
+      status: response.status,
+      statusText: response.statusText,
+      headers: notFoundHeaders
+    });
+  }
+
   if (
     isApex &&
     response.status === 200 &&

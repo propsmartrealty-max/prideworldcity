@@ -8,7 +8,6 @@ https://www.prideworld.city/* https://prideworld.city/:splat 301
 
 /faqs /faq 301
 /guides /articles 301
-/disclaimer /terms 301
 /security /.well-known/security.txt 301
 /vip /pride-world-city-vip-site-visit 301
 /vip-visit /pride-world-city-vip-site-visit 301

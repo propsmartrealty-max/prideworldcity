@@ -21,6 +21,8 @@ User-agent: Google-Read-Aloud
 User-agent: Google-Site-Verification
 User-agent: Google-Safety
 User-agent: DuplexWeb-Google
+User-agent: GoogleProducer
+User-agent: Google-NotebookLM
 Allow: /
 Allow: /assets/
 Allow: /css/
@@ -89,7 +91,6 @@ Allow: /js/
 Allow: /sitemap.xml
 Allow: /feed.xml
 Disallow: /scratch/
-Crawl-delay: 1
 
 # ── 4. Apple, DuckDuckGo, Yahoo, Yandex ─────────────────────────────────────
 User-agent: Applebot
@@ -102,7 +103,6 @@ User-agent: YandexMobileBot
 User-agent: YandexMedia
 Allow: /
 Disallow: /scratch/
-Crawl-delay: 1
 
 # ── 5. AI Answer Engines & LLM Crawlers (ChatGPT, Claude, Perplexity, Gemini)
 User-agent: OAI-SearchBot
@@ -182,7 +182,6 @@ User-agent: DotBot
 User-agent: BLEXBot
 Allow: /
 Disallow: /scratch/
-Crawl-delay: 2
 
 # ── 9. Web Archive & Research ───────────────────────────────────────────────
 User-agent: ia_archiver
