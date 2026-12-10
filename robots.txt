@@ -31,6 +31,7 @@ Allow: /data/
 Allow: /api/facts
 Allow: /feed.xml
 Allow: /sitemap.xml
+Allow: /sitemap_index.xml
 Allow: /image-sitemap.xml
 Allow: /news-sitemap.xml
 Allow: /llms.txt
@@ -68,6 +69,7 @@ Allow: /ai-facts.json
 Allow: /ai.txt
 Allow: /feed.xml
 Allow: /sitemap.xml
+Allow: /sitemap_index.xml
 Allow: /image-sitemap.xml
 Allow: /news-sitemap.xml
 Allow: /api/facts
@@ -196,6 +198,7 @@ Allow: /assets/
 Allow: /css/
 Allow: /js/
 Allow: /sitemap.xml
+Allow: /sitemap_index.xml
 Allow: /image-sitemap.xml
 Allow: /feed.xml
 Allow: /news-sitemap.xml
@@ -209,6 +212,7 @@ Disallow: /api/lead
 Disallow: /api/geo
 
 # ── Sitemap Declarations ─────────────────────────────────────────────────────
+Sitemap: https://prideworld.city/sitemap_index.xml
 Sitemap: https://prideworld.city/sitemap.xml
 Sitemap: https://prideworld.city/image-sitemap.xml
 Sitemap: https://prideworld.city/news-sitemap.xml
