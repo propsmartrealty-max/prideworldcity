@@ -1011,4 +1011,44 @@
     <changefreq>monthly</changefreq>
     <priority>0.40</priority>
   </url>
+  <url>
+    <loc>https://prideworld.city/pride-world-city-charholi-new-launch-2026-2027</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.90</priority>
+    <image:image>
+      <image:loc>https://prideworld.city/assets/images/Twilight-Valencia-Apartment-Launch-Banner.webp.bv.webp</image:loc>
+      <image:title>Pride World City New Launch 2026–2027 | Charholi Pune</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://prideworld.city/pride-world-city-charholi-location-address-pincode-map</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://prideworld.city/assets/images/pwc-location-google-map.jpg</image:loc>
+      <image:title>Pride World City Location, Address &amp; PIN 412105 Map</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://prideworld.city/pride-world-city-charholi-maintenance-society-living</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://prideworld.city/assets/images/Cam_03Final.jpg</image:loc>
+      <image:title>Pride World City Maintenance, Water &amp; Society Living</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://prideworld.city/pride-world-city-valencia-vs-boston-vs-montreal</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://prideworld.city/assets/images/Cam_07Final.jpg</image:loc>
+      <image:title>Valencia vs Boston vs Montreal | Pride World City Pune</image:title>
+    </image:image>
+  </url>
 </urlset>
