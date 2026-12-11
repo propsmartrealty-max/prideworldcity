@@ -32,11 +32,18 @@ def verify():
         slug = "" if f == "index.html" else f[:-5]
         expected = f"{BASE_URL}/{slug}"
 
-        # 1. Title & og:site_name
+        # 1. Title, og:site_name, googlebot & twitter:card
         if not re.search(r"<title>[^<]+</title>", s):
             errors.append(f"{f}: missing <title>")
         if '<meta property="og:site_name" content="Pride World City">' not in s:
             errors.append(f"{f}: missing og:site_name")
+        if 'name="googlebot"' not in s:
+            errors.append(f"{f}: missing googlebot meta")
+        if 'name="twitter:card"' not in s:
+            errors.append(f"{f}: missing twitter:card meta")
+        for legal in ("/privacy", "/terms", "/disclaimer"):
+            if legal not in s:
+                errors.append(f"{f}: missing footer link {legal}")
 
         # 2. Canonical & og:url
         cm = re.search(r'<link\s+rel="canonical"\s+href="([^"]+)"', s)
@@ -65,9 +72,11 @@ def verify():
         if "charoli" not in body_text.lower():
             errors.append(f"{f}: missing 'Charoli' in visible body")
 
-        # 6. JSON-LD validity & FAQPage
+        # 6. JSON-LD validity, FAQPage & SpeakableSpecification
         if '"FAQPage"' not in s and f not in ("articles.html", "privacy.html", "terms.html"):
             errors.append(f"{f}: missing FAQPage schema")
+        if '"SpeakableSpecification"' not in s and f not in ("privacy.html", "terms.html"):
+            errors.append(f"{f}: missing SpeakableSpecification schema")
         for b in re.findall(r'<script type="application/ld\+json">(.*?)</script>', s, re.S):
             try:
                 json.loads(b)
@@ -86,7 +95,7 @@ def verify():
                 errors.append(f"{f}: broken internal href {href}")
 
     # 8. XML & JSON feeds
-    for xml_file in ("sitemap.xml", "news-sitemap.xml", "image-sitemap.xml", "feed.xml", "google-shopping-feed.xml"):
+    for xml_file in ("sitemap_index.xml", "sitemap.xml", "news-sitemap.xml", "image-sitemap.xml", "feed.xml", "google-shopping-feed.xml"):
         try:
             ET.fromstring(open(xml_file, encoding="utf-8").read())
         except Exception as e:
