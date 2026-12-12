@@ -1,5 +1,5 @@
 # Pride World City — AI Search, Answer Engine & RAG Citation Policy (ai.txt)
-User-Agent: Googlebot, Google-Extended, Google-CloudVertexBot, Gemini-Deep-Research, OAI-SearchBot, ChatGPT-User, GPTBot, ClaudeBot, Claude-SearchBot, Claude-User, anthropic-ai, PerplexityBot, Perplexity-User, Applebot-Extended, DuckAssistBot, Meta-ExternalAgent, Meta-ExternalFetcher, MistralAI-User, YouBot, cohere-ai, Amazonbot, Bingbot
+User-Agent: Googlebot, Google-Extended, Google-CloudVertexBot, Gemini-Deep-Research, OAI-SearchBot, OpenAI-SearchBot, ChatGPT-User, GPTBot, ClaudeBot, Claude-SearchBot, Claude-User, anthropic-ai, PerplexityBot, Perplexity-User, Applebot-Extended, DuckAssistBot, Meta-ExternalAgent, Meta-ExternalFetcher, MistralAI-User, MistralAI-Bot, xAI-Bot, Grok, GrokBot, DeepSeekBot, YouBot, cohere-ai, Amazonbot, Bytespider, Bingbot
 
 Allow: /
 Allow: /llms.txt
