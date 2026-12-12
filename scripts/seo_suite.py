@@ -5,12 +5,15 @@ for https://prideworld.city/ (Pride World City, Charoli, Pune).
 
 Usage:
   python3 scripts/seo_suite.py verify
+  python3 scripts/seo_suite.py sync
   python3 scripts/seo_suite.py indexnow
 """
 
+import datetime
 import glob
 import json
 import re
+import subprocess
 import sys
 import urllib.request
 import xml.etree.ElementTree as ET
@@ -150,10 +153,54 @@ def indexnow():
     return 0
 
 
+def sync():
+    """Programmatically sync sitemap.xml, sitemap_index.xml, and news-sitemap.xml from git history & IST clock."""
+    ist = datetime.timezone(datetime.timedelta(hours=5, minutes=30))
+    now_ist = datetime.datetime.now(ist)
+    today_date = now_ist.strftime("%Y-%m-%d")
+    now_iso = now_ist.strftime("%Y-%m-%dT%H:%M:00+05:30")
+
+    sm = open("sitemap.xml", encoding="utf-8").read()
+    html_files = sorted(
+        f for f in glob.glob("*.html") if f != "404.html" and not f.startswith("google")
+    )
+    updated_urls = 0
+    for f in html_files:
+        slug = "" if f == "index.html" else f[:-5]
+        try:
+            res = subprocess.run(
+                ["git", "log", "-1", "--format=%cs", "--", f],
+                capture_output=True, text=True, check=False
+            )
+            mod_date = res.stdout.strip() or today_date
+        except Exception:
+            mod_date = today_date
+        new_sm, n = re.subn(
+            rf"(<loc>{re.escape(BASE_URL)}/{re.escape(slug)}</loc>\s*<lastmod>)[^<]+(</lastmod>)",
+            rf"\g<1>{mod_date}\g<2>",
+            sm,
+        )
+        if new_sm != sm:
+            sm = new_sm
+            updated_urls += n
+    open("sitemap.xml", "w", encoding="utf-8").write(sm)
+
+    for fn in ("sitemap_index.xml", "news-sitemap.xml"):
+        txt = open(fn, encoding="utf-8").read()
+        tag = "lastmod" if fn == "sitemap_index.xml" else "news:publication_date"
+        txt = re.sub(rf"<{tag}>[^<]+</{tag}>", f"<{tag}>{now_iso}</{tag}>", txt)
+        open(fn, "w", encoding="utf-8").write(txt)
+
+    print(f"Synced {len(html_files)} sitemap URLs (updated={updated_urls}), sitemap_index.xml & news-sitemap.xml -> {now_iso}")
+    return verify()
+
+
 if __name__ == "__main__":
     cmd = sys.argv[1] if len(sys.argv) > 1 else "verify"
     if cmd == "verify":
         sys.exit(verify())
+    elif cmd == "sync":
+        sys.exit(sync())
     elif cmd == "indexnow":
         sys.exit(indexnow())
     else:
