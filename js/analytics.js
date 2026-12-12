@@ -444,4 +444,36 @@ document.addEventListener("DOMContentLoaded", () => {
       navigator.serviceWorker.register("/sw.js").catch(() => {});
     });
   }
+
+  // Zero-dependency Field Core Web Vitals (LCP & CLS) RUM Telemetry to GA4
+  if ("PerformanceObserver" in window) {
+    let lcpVal = 0;
+    let clsVal = 0;
+    try {
+      new PerformanceObserver((list) => {
+        const entries = list.getEntries();
+        if (entries.length) lcpVal = Math.round(entries[entries.length - 1].startTime);
+      }).observe({ type: "largest-contentful-paint", buffered: true });
+      new PerformanceObserver((list) => {
+        for (const entry of list.getEntries()) {
+          if (!entry.hadRecentInput) clsVal += entry.value;
+        }
+      }).observe({ type: "layout-shift", buffered: true });
+      let cwvSent = false;
+      const sendCwv = () => {
+        if (cwvSent || (lcpVal === 0 && clsVal === 0)) return;
+        cwvSent = true;
+        gtag("event", "web_vitals", {
+          event_category: "Web Vitals",
+          lcp_ms: lcpVal,
+          cls_score: Math.round(clsVal * 1000) / 1000,
+          page_path: window.location.pathname
+        });
+      };
+      document.addEventListener("visibilitychange", () => {
+        if (document.visibilityState === "hidden") sendCwv();
+      });
+      window.addEventListener("pagehide", sendCwv);
+    } catch (_) {}
+  }
 });
