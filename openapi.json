@@ -18,7 +18,7 @@
             "name": "topic",
             "in": "query",
             "required": false,
-            "schema": { "type": "string", "enum": ["all", "clusters", "pricing", "rera", "connectivity", "market", "compare", "ecosystem", "faqs", "contact"] }
+            "schema": { "type": "string", "enum": ["all", "clusters", "pricing", "rera", "connectivity", "market", "compare", "ecosystem", "faqs", "guides", "tools", "contact"] }
           },
           {
             "name": "q",

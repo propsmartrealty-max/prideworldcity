@@ -183,6 +183,8 @@ export async function onRequestGet(context) {
       payload = { entity: facts.entity, ecosystem: facts.ecosystem, contact: facts.contact };
     } else if (topic === "faqs") {
       payload = { entity: facts.entity, faqs: facts.faqs || [], contact: facts.contact };
+    } else if (topic === "guides" || topic === "tools") {
+      payload = { entity: facts.entity, guidesAndTools: facts.guidesAndTools || [], tools: facts.tools, contact: facts.contact };
     } else if (topic === "contact") {
       payload = { entity: facts.entity, contact: facts.contact };
     }

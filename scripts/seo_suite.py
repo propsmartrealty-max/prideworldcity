@@ -101,10 +101,11 @@ def verify():
         except Exception as e:
             errors.append(f"{xml_file}: invalid XML ({e})")
 
-    try:
-        json.loads(open("ai-facts.json", encoding="utf-8").read())
-    except Exception as e:
-        errors.append(f"ai-facts.json: invalid JSON ({e})")
+    for json_file in ("ai-facts.json", "openapi.json", ".well-known/ai-plugin.json", "speculation.json"):
+        try:
+            json.loads(open(json_file, encoding="utf-8").read())
+        except Exception as e:
+            errors.append(f"{json_file}: invalid JSON ({e})")
 
     sm_root = ET.fromstring(open("sitemap.xml", encoding="utf-8").read())
     sm_urls = {
