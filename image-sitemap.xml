@@ -264,4 +264,72 @@
       <image:caption>Pride Miami Floor Plan 6 at Pride World City, Charholi Budruk, Pune 412105</image:caption>
     </image:image>
   </url>
+  <url>
+    <loc>https://prideworld.city/miami</loc>
+    <image:image>
+      <image:loc>https://prideworld.city/assets/images/Pride_Miami-Master-Layout_01Final.webp</image:loc>
+      <image:title>Pride Miami 9-Tower Waterfront Master Layout</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://prideworld.city/assets/images/Miami-plan1.jpg</image:loc>
+      <image:title>Pride Miami 2 BHK Waterfront Floor Plan 1</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://prideworld.city/assets/images/Miami-plan3.jpg</image:loc>
+      <image:title>Pride Miami 3 BHK Lake-View Floor Plan 3</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://prideworld.city/assets/images/Miami-plan5.jpg</image:loc>
+      <image:title>Pride Miami 4.5 BHK Sky Penthouse Floor Plan 5</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://prideworld.city/boston</loc>
+    <image:image>
+      <image:loc>https://prideworld.city/assets/images/BOSTON-A-B-C-P52100049648.webp</image:loc>
+      <image:title>Pride Boston Central Towers A B C Master Layout</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://prideworld.city/assets/images/2-BHK-S-Boston.jpg</image:loc>
+      <image:title>Pride Boston Central 2 BHK-S Twin-Balcony Floor Plan</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://prideworld.city/assets/images/2-BHK-L-Boston.jpg</image:loc>
+      <image:title>Pride Boston Central 2 BHK-L Twin-Balcony Floor Plan</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://prideworld.city/wellington</loc>
+    <image:image>
+      <image:loc>https://prideworld.city/assets/images/Wellington-Master-Layout.jpg.bv.webp</image:loc>
+      <image:title>Pride Wellington 14-Tower Lakefront Master Layout</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://prideworld.city/assets/images/3-BHK-L.png</image:loc>
+      <image:title>Pride Wellington 3 BHK-L Floor Plan</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://prideworld.city/assets/images/3-BHK-XL.png</image:loc>
+      <image:title>Pride Wellington 3 BHK-XL Grand Floor Plan</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://prideworld.city/montreal</loc>
+    <image:image>
+      <image:loc>https://prideworld.city/assets/images/MONTREAL-ABCD.png</image:loc>
+      <image:title>Pride Montreal Towers A B C D Master Layout</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://prideworld.city/assets/images/MONTREAL-EH.png</image:loc>
+      <image:title>Pride Montreal Towers E F G H Master Layout</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://prideworld.city/assets/images/2-BHK-Montreal.jpg</image:loc>
+      <image:title>Pride Montreal 2 BHK Smart Tech Floor Plan</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://prideworld.city/assets/images/3BHK-montreal.jpg</image:loc>
+      <image:title>Pride Montreal 3 BHK Premier Floor Plan</image:title>
+    </image:image>
+  </url>
 </urlset>
