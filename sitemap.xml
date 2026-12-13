@@ -757,13 +757,13 @@
 </url>
 <url>
 <loc>https://prideworld.city/privacy</loc>
-<lastmod>2026-12-11</lastmod>
+<lastmod>2026-12-13</lastmod>
 <changefreq>monthly</changefreq>
 <priority>0.50</priority>
 </url>
 <url>
 <loc>https://prideworld.city/terms</loc>
-<lastmod>2026-12-11</lastmod>
+<lastmod>2026-12-13</lastmod>
 <changefreq>monthly</changefreq>
 <priority>0.50</priority>
 </url>
@@ -1007,7 +1007,7 @@
   </url>
   <url>
     <loc>https://prideworld.city/disclaimer</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.40</priority>
   </url>
@@ -1129,6 +1129,46 @@
     <image:image>
       <image:loc>https://prideworld.city/assets/images/Cam_22Final.jpg</image:loc>
       <image:title>Pride World City Deep-Dive Buyer FAQs [2026–2027]</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://prideworld.city/pride-world-city-charholi-possession-dates-oc-status-2026-2029</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://prideworld.city/assets/images/Cam_13_EveningFinal.jpg</image:loc>
+      <image:title>Pride World City Possession Dates &amp; OC Status [2026–2029]</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://prideworld.city/pride-world-city-charholi-vs-life-republic-vs-blue-ridge</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://prideworld.city/assets/images/Cam_25_EveningFinal.jpg</image:loc>
+      <image:title>Pride World City vs Life Republic &amp; Blue Ridge [2026]</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://prideworld.city/pride-world-city-charholi-club-royale-clubhouse-sports-amenities</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://prideworld.city/assets/images/05-original.webp</image:loc>
+      <image:title>Club Royale, 7-Acre Lake &amp; Sports | Pride World City</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://prideworld.city/pride-world-city-charholi-contact-number-office-address-site-visit</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://prideworld.city/assets/images/og-share.jpg</image:loc>
+      <image:title>Pride World City Contact Number +91 77440 09295 &amp; Office</image:title>
     </image:image>
   </url>
 </urlset>
