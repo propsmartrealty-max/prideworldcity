@@ -709,7 +709,7 @@
 </url>
 <url>
 <loc>https://prideworld.city/articles</loc>
-<lastmod>2026-12-12</lastmod>
+<lastmod>2026-12-13</lastmod>
 <changefreq>weekly</changefreq>
 <priority>0.92</priority>
 
@@ -1089,6 +1089,46 @@
     <image:image>
       <image:loc>https://prideworld.city/assets/images/Cam_21Final.jpg</image:loc>
       <image:title>Pride World City Approved Banks, Loans &amp; Checklist</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://prideworld.city/pride-world-city-charholi-kingsbury-vs-brooklyn-vs-manhattan</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://prideworld.city/assets/images/Cam_12Final.jpg</image:loc>
+      <image:title>Kingsbury vs Brooklyn vs Manhattan [2026 Ready 0% GST]</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://prideworld.city/pride-world-city-charholi-soho-vs-pride-tech-park-commercial</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://prideworld.city/assets/images/Business-and-Tech-Park.webp</image:loc>
+      <image:title>SoHo vs Pride Tech Park | Commercial Charholi [2026]</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://prideworld.city/pride-world-city-charholi-wellington-vs-miami-vs-long-island</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://prideworld.city/assets/images/wellington-overview.jpg</image:loc>
+      <image:title>Wellington vs Miami vs Long Island | Luxury Charholi</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://prideworld.city/pride-world-city-charholi-complete-buyers-faq-2026-2027</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://prideworld.city/assets/images/Cam_22Final.jpg</image:loc>
+      <image:title>Pride World City Deep-Dive Buyer FAQs [2026–2027]</image:title>
     </image:image>
   </url>
 </urlset>
