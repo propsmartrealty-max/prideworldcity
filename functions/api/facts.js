@@ -148,6 +148,10 @@ export async function onRequestGet(context) {
         isTownshipWideQuery ||
         `${f.question} ${f.answer} ${f.topic || ""}`.toLowerCase().includes(normalizedQ)
       );
+      const matchedCorridors = (facts.puneCorridorKeywords || []).filter((c) =>
+        isTownshipWideQuery ||
+        c.keywords.some((kw) => normalizedQ.includes(kw))
+      );
       payload = {
         query: rawSearch,
         normalizedQuery: normalizedQ,
@@ -157,6 +161,7 @@ export async function onRequestGet(context) {
         matchedEcosystem,
         matchedGuides,
         matchedFaqs,
+        matchedCorridors,
         tools: facts.tools
       };
     } else if (topic === "clusters" || topic === "pricing" || topic === "rera") {
