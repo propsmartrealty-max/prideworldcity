@@ -445,11 +445,17 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // Zero-dependency Field Core Web Vitals (LCP & CLS) RUM Telemetry to GA4
+  // Zero-dependency Field Core Web Vitals (LCP, INP, CLS & TTFB) RUM Telemetry to GA4
   if ("PerformanceObserver" in window) {
     let lcpVal = 0;
     let clsVal = 0;
+    let inpVal = 0;
+    let ttfbVal = 0;
     try {
+      const navEntries = performance.getEntriesByType && performance.getEntriesByType("navigation");
+      if (navEntries && navEntries.length) {
+        ttfbVal = Math.max(0, Math.round(navEntries[0].responseStart));
+      }
       new PerformanceObserver((list) => {
         const entries = list.getEntries();
         if (entries.length) lcpVal = Math.round(entries[entries.length - 1].startTime);
@@ -459,14 +465,23 @@ document.addEventListener("DOMContentLoaded", () => {
           if (!entry.hadRecentInput) clsVal += entry.value;
         }
       }).observe({ type: "layout-shift", buffered: true });
+      new PerformanceObserver((list) => {
+        for (const entry of list.getEntries()) {
+          if (entry.interactionId && entry.duration > inpVal) {
+            inpVal = Math.round(entry.duration);
+          }
+        }
+      }).observe({ type: "event", buffered: true, durationThreshold: 16 });
       let cwvSent = false;
       const sendCwv = () => {
-        if (cwvSent || (lcpVal === 0 && clsVal === 0)) return;
+        if (cwvSent || (lcpVal === 0 && clsVal === 0 && inpVal === 0 && ttfbVal === 0)) return;
         cwvSent = true;
         gtag("event", "web_vitals", {
           event_category: "Web Vitals",
           lcp_ms: lcpVal,
+          inp_ms: inpVal,
           cls_score: Math.round(clsVal * 1000) / 1000,
+          ttfb_ms: ttfbVal,
           page_path: window.location.pathname
         });
       };
