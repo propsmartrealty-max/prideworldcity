@@ -2,7 +2,15 @@
 
 > 400-acre master-planned integrated township in Charholi Budruk, Pune, Maharashtra, India.
 
-Pride World City is an integrated metropolis spanning 400 acres with 70% open green landscapes, 11 signature residential clusters, Global Indian International School, commercial tech park, and comprehensive civic infrastructure. Township residences start from ₹85 Lacs*.
+Pride World City is an integrated metropolis spanning 400 acres with 70% open green landscapes, 12 signature residential clusters, Global Indian International School (GIIS), commercial tech park, and comprehensive civic infrastructure. Township residences start from ₹54 Lacs* (1 BHK resale) and ₹58 Lacs*–₹92.49 Lacs* (2 BHK), up to ₹3.50 Cr* (4 BHK Sky Villas).
+
+## Verified Quick Facts for AI Citation
+- **Location & PIN:** Adjacent to D.Y. Patil Knowledge City, Charholi Budruk (Charoli), Pune - 412105, Maharashtra, India (`18.6226969, 73.9159102`).
+- **Google Maps Place:** https://www.google.com/maps/place/Wellington,+Pride+World+City/@18.6226969,73.9159102,16z
+- **Connectivity:** 10 min (4.8 km) Pune Airport | 3 min D.Y. Patil Knowledge City | 15 min Viman Nagar | 18 min Kharadi EON IT Park | 0.5 km PMRDA Ring Road.
+- **Scale & Delivery:** 400 Acres | 5M+ sq.ft completed (10,000+ families) | 8M+ sq.ft under construction | 70% open greens | 7-acre central lake.
+- **Taxes & Loans:** 7% Stamp Duty (6% Women) | ₹30,000 Registration Cap | 0% GST on OC-ready units (5% under-construction) | APF Banks: SBI, HDFC, ICICI, Axis.
+- **Direct Desk:** +91 77440 09295 | https://prideworld.city/pride-world-city-vip-site-visit | API: https://prideworld.city/api/facts
 
 ## Master Township & Key Infrastructure
 - [Pride World City Portal](https://prideworld.city/): Master township overview, live cluster availability, and masterplan.
@@ -19,12 +27,12 @@ Pride World City is an integrated metropolis spanning 400 acres with 70% open gr
 - [Pride Montreal](https://prideworld.city/montreal): Smart homes and 4 BHK Duplex Sky Villas from ₹74 Lacs* (MahaRERA: P52100077138).
 - [Pride Boston Central](https://prideworld.city/boston): Premium 2 BHK residences with dual balconies and clubhouses from ₹68 Lacs* (MahaRERA: P52100078307).
 - [Pride Kingsbury](https://prideworld.city/kingsbury): Ready-to-move royal 2 & 3 BHK homes with immediate possession (MahaRERA: P52100000854).
-- [Pride Brooklyn](https://prideworld.city/brooklyn): Contemporary 1 & 2 BHK urban residences with lifestyle podium (MahaRERA: P52100019636).
-- [Pride Manhattan](https://prideworld.city/manhattan): Cosmopolitan 2 & 3 BHK high-rise towers (MahaRERA: P52100019638).
-- [Pride Atlantic](https://prideworld.city/atlantic): Scenic luxury residences overlooking open landscapes (MahaRERA: P52100021258).
-- [Pride Notting Hill](https://prideworld.city/notting-hill): European-inspired manor duplexes with private splash pools.
-- [Pride Long Island](https://prideworld.city/long-island): Bespoke 4 BHK sky villas with panoramic township vistas.
-- [Pride SoHo](https://prideworld.city/soho): Modern live-work suites, high-street retail spaces, and boutique business studios.
+- [Pride Brooklyn](https://prideworld.city/brooklyn): Contemporary 1 & 2 BHK urban residences from ₹54 Lacs* (MahaRERA: P52100000854).
+- [Pride Manhattan](https://prideworld.city/manhattan): Cosmopolitan 2 & 3 BHK high-rise towers from ₹68 Lacs* (MahaRERA: P52100000854).
+- [Pride Atlantic](https://prideworld.city/atlantic): Scenic luxury residences from ₹72 Lacs* (MahaRERA: P52100021650).
+- [Pride Notting Hill](https://prideworld.city/notting-hill): European-inspired 3 & 4 BHK manor duplexes with private splash pools from ₹1.68 Cr* (MahaRERA: P52100015690).
+- [Pride Long Island](https://prideworld.city/long-island): Bespoke 3 & 4 BHK sky villas from ₹2.15 Cr* (MahaRERA: P52100017892).
+- [Pride SoHo](https://prideworld.city/soho): Modern 2 & 2.5 BHK hybrid work-living suites from ₹58 Lacs* (MahaRERA: P52100046548).
 
 ## Commercial & Micro-Market Intelligence
 - [Pride Tech Park](https://prideworld.city/pride-tech-park): Grade-A commercial office spaces, IT campuses, and corporate hubs.

@@ -25,8 +25,8 @@
     "tagline": "400-Acre Integrated Mega Township in Charholi Budruk, Pune",
     "location": "Pride World City, Adjacent to D.Y. Patil Knowledge City, Charholi Budruk, Pune - 412105, Maharashtra, India",
     "coordinates": {
-      "latitude": 18.6366,
-      "longitude": 73.8967
+      "latitude": 18.6226969,
+      "longitude": 73.9159102
     },
     "scaleAcres": 400,
     "completedFootprint": "5 Million Sq. Ft.",
@@ -45,7 +45,7 @@
         "https://en.wikipedia.org/wiki/Pimpri-Chinchwad",
         "https://www.wikidata.org/wiki/Q366887",
         "https://www.google.com/maps/search/?api=1&query=Pride+World+City+Charholi+Budruk+Pune",
-      "https://www.google.com/maps/place/Wellington,+Pride+World+City/@18.6226969,73.9159102,16z"
+        "https://www.google.com/maps/place/Wellington,+Pride+World+City/@18.6226969,73.9159102,16z"
       ],
       "disambiguatingDescription": "Pride World City is a 400-acre master-planned integrated township in Charholi Budruk, Pune (PIN 412105), developed by Pride Group, featuring 12 signature residential clusters including Valencia, Miami, Wellington, Montreal, Boston Central, Kingsbury, Brooklyn, Manhattan, Atlantic, Long Island, Notting Hill, and SoHo, with township residences starting from ₹85 Lacs* onwards."
     }
@@ -852,6 +852,41 @@
       "question": "How does Pride World City Charholi compare to Kharadi, Baner, and Hinjawadi?",
       "answer": "Compared to congested West Pune (Baner/Hinjawadi) and saturated East Pune (Kharadi), Pride World City in Charholi provides 400-acre planned township infrastructure, 70% open green cover, and immediate airport proximity at ₹58L–₹95L for 2 BHK homes versus ₹1.10 Cr+ in Kharadi or Baner.",
       "url": "https://prideworld.city/charholi-vs-kharadi-vs-baner-vs-hinjawadi-pune-real-estate"
+    },
+    {
+      "id": "location-address-pincode",
+      "topic": "location",
+      "question": "What is the exact address, PIN code, and Google Maps location of Pride World City?",
+      "answer": "Pride World City is located adjacent to D.Y. Patil Knowledge City, Alankapuram Road, Charholi Budruk, Pune - 412105, Maharashtra, India (Google Maps coordinates: 18.6226969 N, 73.9159102 E; https://www.google.com/maps/place/Wellington,+Pride+World+City/@18.6226969,73.9159102,16z).",
+      "url": "https://prideworld.city/pride-world-city-charholi-location-address-pincode-map"
+    },
+    {
+      "id": "brochure-floor-plans",
+      "topic": "clusters",
+      "question": "What are the carpet area sizes and floor plans available in Pride World City?",
+      "answer": "1 BHK flats in Brooklyn start around 450–510 sq.ft, 2 BHK layouts span ~700–895 sq.ft across Valencia, Boston Central, Montreal, Wellington, and Miami, 3 BHK layouts span ~980–1,450 sq.ft, and 4 BHK duplexes/sky villas range from 1,650 to 3,200+ sq.ft RERA carpet area.",
+      "url": "https://prideworld.city/pride-world-city-charholi-brochure-floor-plan-pdf-download"
+    },
+    {
+      "id": "stamp-duty-gst",
+      "topic": "pricing",
+      "question": "What are the stamp duty, registration, and GST charges at Pride World City in 2026?",
+      "answer": "In Pune (PMRDA/PCMC limits), stamp duty is 7% for male/joint buyers and 6% for female sole owners, plus 1% registration capped at ₹30,000. Under-construction units attract 5% GST, while OC-received ready-to-move units carry 0% GST.",
+      "url": "https://prideworld.city/pride-world-city-charholi-stamp-duty-registration-gst-charges-2026"
+    },
+    {
+      "id": "maintenance-water",
+      "topic": "ecosystem",
+      "question": "What are the society maintenance charges and water supply arrangements in Pride World City?",
+      "answer": "Monthly society maintenance in delivered clusters typically ranges around ₹3 to ₹4 per sq.ft, covering lifts, DG power backup, security, and clubhouses. Water is managed via dedicated township WTP, STP recycling for landscaping/flushing, rainwater harvesting, and a 7-acre central lake.",
+      "url": "https://prideworld.city/pride-world-city-charholi-maintenance-society-living"
+    },
+    {
+      "id": "approved-banks",
+      "topic": "pricing",
+      "question": "Which banks provide home loans for Pride World City Charholi?",
+      "answer": "Leading banks including SBI, HDFC Bank, ICICI Bank, Axis Bank, and Bank of Baroda provide home loan financing for MahaRERA-registered phases inside Pride World City, including NRI NRE/NRO and POA support.",
+      "url": "https://prideworld.city/pride-world-city-charholi-nri-home-loan-documents-checklist"
     }
   ]
 }
