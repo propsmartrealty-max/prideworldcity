@@ -1,0 +1,14 @@
+# Cloudflare Pages Configuration — Pride World City (https://prideworld.city)
+name = "prideworldcity"
+compatibility_date = "2026-12-01"
+pages_build_output_dir = "."
+
+# Optional Cloudflare KV / D1 Bindings (configure IDs in Cloudflare Dashboard or locally)
+# [[kv_namespaces]]
+# binding = "LEADS_KV"
+# id = "<your-kv-namespace-id>"
+#
+# [[d1_databases]]
+# binding = "DB"
+# database_name = "prideworldcity-leads"
+# database_id = "<your-d1-database-id>"
