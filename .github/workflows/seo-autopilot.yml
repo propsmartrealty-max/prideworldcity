@@ -39,7 +39,18 @@ jobs:
       - name: Run full SEO, Schema & Accessibility Verification
         run: python3 scripts/seo_suite.py verify
 
-      - name: Ping IndexNow (86 URLs) & WebSub RSS Hub (feed.xml)
+      - name: Validate XML Sitemaps, Feeds & JSON Manifests
+        run: |
+          python3 -c '
+          import json, pathlib, xml.etree.ElementTree as ET
+          for xf in ["sitemap.xml", "sitemap_index.xml", "news-sitemap.xml", "image-sitemap.xml", "feed.xml", "google-shopping-feed.xml"]:
+              ET.parse(xf)
+          for jf in ["feed.json", "ai-facts.json", "site.webmanifest", "speculation.json"]:
+              json.loads(pathlib.Path(jf).read_text(encoding="utf-8"))
+          print("All XML sitemaps, feeds, and JSON manifests valid.")
+          '
+
+      - name: Ping IndexNow (All Sitemap URLs) & WebSub RSS Hub (feed.xml)
         if: success()
         run: python3 scripts/offpage_ai_engine.py ping
 

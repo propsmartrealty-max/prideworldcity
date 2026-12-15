@@ -255,10 +255,17 @@ def audit():
         f"{BASE_URL}/articles",
         f"{BASE_URL}/pride-world-city-sample-flat-virtual-tour",
         f"{BASE_URL}/feed.xml",
+        f"{BASE_URL}/feed.json",
+        f"{BASE_URL}/sitemap_index.xml",
         f"{BASE_URL}/sitemap.xml",
+        f"{BASE_URL}/image-sitemap.xml",
+        f"{BASE_URL}/news-sitemap.xml",
+        f"{BASE_URL}/google-shopping-feed.xml",
         f"{BASE_URL}/pride-world-city-locations.kml",
         f"{BASE_URL}/ai-facts.json",
+        f"{BASE_URL}/api/facts",
         f"{BASE_URL}/llms.txt",
+        f"{BASE_URL}/llms-full.txt",
     ]
     for ep in endpoints:
         req = urllib.request.Request(ep, headers={"User-Agent": "Googlebot/2.1"})
