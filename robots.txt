@@ -30,6 +30,7 @@ Allow: /js/
 Allow: /data/
 Allow: /api/facts
 Allow: /feed.xml
+Allow: /feed.json
 Allow: /sitemap.xml
 Allow: /sitemap_index.xml
 Allow: /image-sitemap.xml
@@ -68,6 +69,7 @@ Allow: /llms-full.txt
 Allow: /ai-facts.json
 Allow: /ai.txt
 Allow: /feed.xml
+Allow: /feed.json
 Allow: /sitemap.xml
 Allow: /sitemap_index.xml
 Allow: /image-sitemap.xml
@@ -92,6 +94,7 @@ Allow: /css/
 Allow: /js/
 Allow: /sitemap.xml
 Allow: /feed.xml
+Allow: /feed.json
 Disallow: /scratch/
 
 # ── 4. Apple, DuckDuckGo, Yahoo, Yandex ─────────────────────────────────────
@@ -144,6 +147,7 @@ Allow: /ai.txt
 Allow: /openapi.json
 Allow: /.well-known/ai-plugin.json
 Allow: /feed.xml
+Allow: /feed.json
 Allow: /sitemap.xml
 Allow: /api/facts
 Disallow: /scratch/
@@ -207,6 +211,7 @@ Allow: /sitemap.xml
 Allow: /sitemap_index.xml
 Allow: /image-sitemap.xml
 Allow: /feed.xml
+Allow: /feed.json
 Allow: /news-sitemap.xml
 Allow: /llms.txt
 Allow: /ai-facts.json

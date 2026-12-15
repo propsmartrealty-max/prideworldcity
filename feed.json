@@ -1,0 +1,961 @@
+{
+  "version": "https://jsonfeed.org/version/1.1",
+  "title": "Pride World City, Charholi Pune — Official Township & Real Estate Feed",
+  "home_page_url": "https://prideworld.city/",
+  "feed_url": "https://prideworld.city/feed.json",
+  "description": "400-acre integrated township in Charholi Budruk, Pune 412105 — clusters, floor plans, MahaRERA status, Pune Airport/Viman Nagar/Kharadi guides & NRI resources.",
+  "language": "en-IN",
+  "authors": [
+    {
+      "name": "Pride World City Portal",
+      "url": "https://prideworld.city/"
+    }
+  ],
+  "items": [
+    {
+      "id": "https://prideworld.city/",
+      "url": "https://prideworld.city/",
+      "title": "Pride World City Pune | Homes from ₹85 Lacs* [2026]",
+      "summary": "Explore 400-acre Pride World City Charholi by Pride Group. Township homes from ₹85 Lacs* across flagship clusters, 10 mins from Pune Airport.",
+      "date_published": "2026-12-15T12:35:00+05:30",
+      "image": "https://prideworld.city/assets/images/og-share.jpg",
+      "language": "en-IN"
+    },
+    {
+      "id": "https://prideworld.city/1-bhk-flats-in-charholi-pune",
+      "url": "https://prideworld.city/1-bhk-flats-in-charholi-pune",
+      "title": "1 BHK Flats Charholi ₹54L* [2026] | 6% Rental Yield",
+      "summary": "High-yield 1 BHK apartments in Charholi Pune & Pride World City Brooklyn from ₹54L* (560–640 sq.ft). 10 mins from Pune Airport & D.Y. Patil Knowledge City.",
+      "date_published": "2026-12-15T12:35:00+05:30",
+      "image": "https://prideworld.city/assets/images/og-share.jpg",
+      "language": "en-IN"
+    },
+    {
+      "id": "https://prideworld.city/2-bhk-flats-in-charholi-pune",
+      "url": "https://prideworld.city/2-bhk-flats-in-charholi-pune",
+      "title": "2 BHK Flats in Charholi Pune | From ₹85 Lacs* [2026]",
+      "summary": "Explore luxury 2 BHK residences in Charholi & Pride World City from ₹85 Lacs* onwards (690–880 sq.ft) across flagship & lakefront clusters. View Floor Plans!",
+      "date_published": "2026-12-15T12:35:00+05:30",
+      "image": "https://prideworld.city/assets/images/og-share.jpg",
+      "language": "en-IN"
+    },
+    {
+      "id": "https://prideworld.city/2-bhk-flats-under-80-lakhs-pune",
+      "url": "https://prideworld.city/2-bhk-flats-under-80-lakhs-pune",
+      "title": "2 BHK Flats Under ₹80L Pune [2026] | Pride World City",
+      "summary": "Discover 2 BHK flats under ₹80 Lakhs in North Pune: Boston Central (₹68L*), Manhattan (₹68L*), Atlantic (₹72L*), Montreal (₹74L*) & Kingsbury (₹78L*).",
+      "date_published": "2026-12-15T12:35:00+05:30",
+      "image": "https://prideworld.city/assets/images/og-share.jpg",
+      "language": "en-IN"
+    },
+    {
+      "id": "https://prideworld.city/3-bhk-flats-in-charholi-pune",
+      "url": "https://prideworld.city/3-bhk-flats-in-charholi-pune",
+      "title": "3 BHK Flats Charholi ₹98L* [2026] | Pride World City",
+      "summary": "Explore 3 BHK luxury apartments in Charholi Pune at Pride World City (1,045–1,650 sq.ft) from ₹98L*–₹1.68Cr*. Valencia, Wellington Lakefront, Miami & Kingsbury.",
+      "date_published": "2026-12-15T12:35:00+05:30",
+      "image": "https://prideworld.city/assets/images/og-share.jpg",
+      "language": "en-IN"
+    },
+    {
+      "id": "https://prideworld.city/airport-road-pune-flats-investment-guide",
+      "url": "https://prideworld.city/airport-road-pune-flats-investment-guide",
+      "title": "Airport Road Pune Flats [2026] | ROI Guide From ₹85L*",
+      "summary": "Pune Airport Road investment guide 2026: Lohegaon, Charholi & Viman Nagar price trends, NRI advice & Pride World City homes from ₹85 Lacs*.",
+      "date_published": "2026-12-15T12:35:00+05:30",
+      "image": "https://prideworld.city/assets/images/og-share.jpg",
+      "language": "en-IN"
+    },
+    {
+      "id": "https://prideworld.city/articles",
+      "url": "https://prideworld.city/articles",
+      "title": "Pride World City Guides & Research [2026] | From ₹85L*",
+      "summary": "Complete 2026 research directory for Pride World City Charholi (homes from ₹85 Lacs*): 12 clusters, master plan, owner reviews, cost sheet & Pune ROI guides.",
+      "date_published": "2026-12-15T12:35:00+05:30",
+      "image": "https://prideworld.city/assets/images/og-share.jpg",
+      "language": "en-IN"
+    },
+    {
+      "id": "https://prideworld.city/atlantic",
+      "url": "https://prideworld.city/atlantic",
+      "title": "Pride Atlantic Charholi [2026] | 2 & 3 BHK From ₹72L*",
+      "summary": "Scenic valley-facing 2 & 3 BHK homes at Pride Atlantic, Charholi Pune from ₹72L*. Next to 10-acre sports arena & GIIS. Check MahaRERA status & floor plans!",
+      "date_published": "2026-12-15T12:35:00+05:30",
+      "image": "https://prideworld.city/assets/images/og-share.jpg",
+      "language": "en-IN"
+    },
+    {
+      "id": "https://prideworld.city/boston",
+      "url": "https://prideworld.city/boston",
+      "title": "Pride Boston Charholi [2026] | 2 BHK Homes From ₹68L*",
+      "summary": "Pride Boston Central at Pride World City offers 2X Advantage: 2 balconies & 2 clubhouses in smart 2 BHKs from ₹68L*. MahaRERA P52100078307. Book Visit!",
+      "date_published": "2026-12-15T12:35:00+05:30",
+      "image": "https://prideworld.city/assets/images/og-share.jpg",
+      "language": "en-IN"
+    },
+    {
+      "id": "https://prideworld.city/brooklyn",
+      "url": "https://prideworld.city/brooklyn",
+      "title": "Pride Brooklyn Charholi [2026] | 1 & 2 BHK From ₹54L*",
+      "summary": "High-yield 1 & 2 BHK flats in Pride Brooklyn, Charholi Pune from ₹54L* (560–780 sq.ft). 0% GST ready/resale options, 10 mins to Airport. Check availability!",
+      "date_published": "2026-12-15T12:35:00+05:30",
+      "image": "https://prideworld.city/assets/images/og-share.jpg",
+      "language": "en-IN"
+    },
+    {
+      "id": "https://prideworld.city/charholi-airport-ring-road-infrastructure-report",
+      "url": "https://prideworld.city/charholi-airport-ring-road-infrastructure-report",
+      "title": "Charholi Ring Road & Airport T2 Guide | From ₹85L*",
+      "summary": "How Pune Airport Terminal 2 (4.8 km), PMRDA 128-km Ring Road & Kharadi 8-lane link fuel Pride World City Charholi homes from ₹85 Lacs*.",
+      "date_published": "2026-12-15T12:35:00+05:30",
+      "image": "https://prideworld.city/assets/images/og-share.jpg",
+      "language": "en-IN"
+    },
+    {
+      "id": "https://prideworld.city/charholi-lohegaon-airport-road-property-investment",
+      "url": "https://prideworld.city/charholi-lohegaon-airport-road-property-investment",
+      "title": "Charholi Airport Road [2026] | Investment From ₹85L*",
+      "summary": "Charholi–Lohegaon Airport Road investment thesis 2026: infrastructure catalysts, price appreciation & Pride World City homes from ₹85 Lacs*.",
+      "date_published": "2026-12-15T12:35:00+05:30",
+      "image": "https://prideworld.city/assets/images/og-share.jpg",
+      "language": "en-IN"
+    },
+    {
+      "id": "https://prideworld.city/charholi-property-faqs-2026",
+      "url": "https://prideworld.city/charholi-property-faqs-2026",
+      "title": "Charholi Property FAQs 2026 | Water, Roads, Schools & Infra",
+      "summary": "Charholi Budruk property buyer FAQs 2026: water supply, road quality, schools, hospitals, infrastructure & Pride World City neighbourhood facts.",
+      "date_published": "2026-12-15T12:35:00+05:30",
+      "image": "https://prideworld.city/assets/images/og-share.jpg",
+      "language": "en-IN"
+    },
+    {
+      "id": "https://prideworld.city/charholi-pune-real-estate",
+      "url": "https://prideworld.city/charholi-pune-real-estate",
+      "title": "Charholi Pune Property | From ₹85 Lacs* [2026]",
+      "summary": "2026 North Pune Real Estate Report: Pride World City Charholi residences starting from ₹85 Lacs* with 4.8%–6% rental yields & 10-min Pune Airport access.",
+      "date_published": "2026-12-15T12:35:00+05:30",
+      "image": "https://prideworld.city/assets/images/og-share.jpg",
+      "language": "en-IN"
+    },
+    {
+      "id": "https://prideworld.city/charholi-ready-reckoner-rate-and-price-trends",
+      "url": "https://prideworld.city/charholi-ready-reckoner-rate-and-price-trends",
+      "title": "Charholi Price Trends & RR Rate [2026] | From ₹85L*",
+      "summary": "2026 Pune dataset comparing Charholi Budruk (Pride World City homes from ₹85 Lacs*) vs Dhanori, Viman Nagar, Kharadi, Wagholi & Moshi rates + yields.",
+      "date_published": "2026-12-15T12:35:00+05:30",
+      "image": "https://prideworld.city/assets/images/og-share.jpg",
+      "language": "en-IN"
+    },
+    {
+      "id": "https://prideworld.city/charholi-vs-dhanori-lohegaon-flats",
+      "url": "https://prideworld.city/charholi-vs-dhanori-lohegaon-flats",
+      "title": "Charholi vs Dhanori & Lohegaon | From ₹85 Lacs*",
+      "summary": "Why Dhanori & Lohegaon buyers choose 400-acre Pride World City Charholi (from ₹85 Lacs*): wider internal roads, GIIS school & township water security.",
+      "date_published": "2026-12-15T12:35:00+05:30",
+      "image": "https://prideworld.city/assets/images/og-share.jpg",
+      "language": "en-IN"
+    },
+    {
+      "id": "https://prideworld.city/charholi-vs-kharadi-vs-baner-vs-hinjawadi-pune-real-estate",
+      "url": "https://prideworld.city/charholi-vs-kharadi-vs-baner-vs-hinjawadi-pune-real-estate",
+      "title": "Charholi vs Kharadi, Baner & Hinjawadi | From ₹85L*",
+      "summary": "2026 Pune 4-corridor benchmark comparing Pride World City Charholi (from ₹85 Lacs*) vs Kharadi, Baner & Hinjawadi on ticket size, green scale & ROI.",
+      "date_published": "2026-12-15T12:35:00+05:30",
+      "image": "https://prideworld.city/assets/images/og-share.jpg",
+      "language": "en-IN"
+    },
+    {
+      "id": "https://prideworld.city/charholi-vs-moshi-dudulgaon-real-estate",
+      "url": "https://prideworld.city/charholi-vs-moshi-dudulgaon-real-estate",
+      "title": "Charholi vs Moshi & Dudulgaon | From ₹85 Lacs*",
+      "summary": "Compare Charholi Budruk (Pride World City from ₹85 Lacs* near Pune Airport/Kharadi) vs Moshi & Dudulgaon PCMC corridor for IT families & investors.",
+      "date_published": "2026-12-15T12:35:00+05:30",
+      "image": "https://prideworld.city/assets/images/og-share.jpg",
+      "language": "en-IN"
+    },
+    {
+      "id": "https://prideworld.city/charholi-vs-wagholi-property-investment",
+      "url": "https://prideworld.city/charholi-vs-wagholi-property-investment",
+      "title": "Charholi vs Wagholi Property | From ₹85 Lacs* [2026]",
+      "summary": "Data comparison: Pride World City Charholi (homes starting from ₹85 Lacs*) vs Wagholi Nagar Road on municipal water, traffic, airport link & rental yield.",
+      "date_published": "2026-12-15T12:35:00+05:30",
+      "image": "https://prideworld.city/assets/images/og-share.jpg",
+      "language": "en-IN"
+    },
+    {
+      "id": "https://prideworld.city/club-royale-and-7-acre-lake-charholi",
+      "url": "https://prideworld.city/club-royale-and-7-acre-lake-charholi",
+      "title": "Club Royale & 7-Acre Lake | Pride World City ₹85L*",
+      "summary": "Explore 50,000 sq.ft Club Royale, 7-Acre Central Lake & 10-Acre Sports Arena inside Pride World City Charholi — township homes starting from ₹85 Lacs*.",
+      "date_published": "2026-12-15T12:35:00+05:30",
+      "image": "https://prideworld.city/assets/images/og-share.jpg",
+      "language": "en-IN"
+    },
+    {
+      "id": "https://prideworld.city/dhanori-lohegaon-charholi-property-comparison-airport-pune",
+      "url": "https://prideworld.city/dhanori-lohegaon-charholi-property-comparison-airport-pune",
+      "title": "Dhanori vs Lohegaon vs Charholi 2026 | Pune Airport Corridor",
+      "summary": "Dhanori vs Lohegaon vs Charholi property comparison 2026: infrastructure, pricing, amenities & why Pride World City wins from ₹85 Lacs*.",
+      "date_published": "2026-12-15T12:35:00+05:30",
+      "image": "https://prideworld.city/assets/images/og-share.jpg",
+      "language": "en-IN"
+    },
+    {
+      "id": "https://prideworld.city/disclaimer",
+      "url": "https://prideworld.city/disclaimer",
+      "title": "Disclaimer & MahaRERA | Pride World City Charholi",
+      "summary": "Official Disclaimer, Authorized Channel Partner disclosure, MahaRERA statutory notice, pricing & financial calculator disclaimers for prideworld.city.",
+      "date_published": "2026-12-15T12:35:00+05:30",
+      "image": "https://prideworld.city/assets/images/og-share.jpg",
+      "language": "en-IN"
+    },
+    {
+      "id": "https://prideworld.city/duplex-and-4-bhk-homes-pune",
+      "url": "https://prideworld.city/duplex-and-4-bhk-homes-pune",
+      "title": "4 BHK Duplex Sky Villas Pune [2026] | From ₹1.65 Cr*",
+      "summary": "Discover ultra-luxury 4 BHK Duplexes, Plunge-Pool Manors, 4.5 BHK Waterfront Penthouses & Sky Villas (1,850–3,200 sq.ft) in Pride World City Charholi from ₹1.65Cr*.",
+      "date_published": "2026-12-15T12:35:00+05:30",
+      "image": "https://prideworld.city/assets/images/og-share.jpg",
+      "language": "en-IN"
+    },
+    {
+      "id": "https://prideworld.city/dy-patil-knowledge-city-charholi-flats",
+      "url": "https://prideworld.city/dy-patil-knowledge-city-charholi-flats",
+      "title": "Flats Near D.Y. Patil Charholi Pune | Pride World City",
+      "summary": "Walk-to-campus residences adjacent to D.Y. Patil Knowledge City, Charholi 412105 — Pride World City homes starting from ₹85 Lacs* with 4.8%–6% yield.",
+      "date_published": "2026-12-15T12:35:00+05:30",
+      "image": "https://prideworld.city/assets/images/og-share.jpg",
+      "language": "en-IN"
+    },
+    {
+      "id": "https://prideworld.city/east-vs-west-facing-flat-vastu-sunlight-pune",
+      "url": "https://prideworld.city/east-vs-west-facing-flat-vastu-sunlight-pune",
+      "title": "East vs West Facing Flat & Vastu Pune | From ₹85L*",
+      "summary": "Compare East-facing vs West-facing flat sunlight, monsoon winds & Vastu in Pune — featuring Pride World City Charholi sun-side homes from ₹85 Lacs*.",
+      "date_published": "2026-12-15T12:35:00+05:30",
+      "image": "https://prideworld.city/assets/images/og-share.jpg",
+      "language": "en-IN"
+    },
+    {
+      "id": "https://prideworld.city/faq",
+      "url": "https://prideworld.city/faq",
+      "title": "Pride World City FAQs [2026 — 37 Answers] | From ₹85L*",
+      "summary": "All 37 buyer FAQs for Pride World City Charholi answered (homes from ₹85 Lacs*): clusters, MahaRERA IDs, GIIS school, Airport commute & rental yields.",
+      "date_published": "2026-12-15T12:35:00+05:30",
+      "image": "https://prideworld.city/assets/images/og-share.jpg",
+      "language": "en-IN"
+    },
+    {
+      "id": "https://prideworld.city/first-time-home-buyer-checklist-maharera-pune",
+      "url": "https://prideworld.city/first-time-home-buyer-checklist-maharera-pune",
+      "title": "Pune Homebuyer & MahaRERA Checklist | From ₹85L*",
+      "summary": "10-step Maharashtra buyer checklist for Pride World City Charholi (homes from ₹85 Lacs*): MahaRERA checks, carpet ratio, GST, female stamp rebate & loans.",
+      "date_published": "2026-12-15T12:35:00+05:30",
+      "image": "https://prideworld.city/assets/images/og-share.jpg",
+      "language": "en-IN"
+    },
+    {
+      "id": "https://prideworld.city/flats-in-lohegaon-dhanori-pune",
+      "url": "https://prideworld.city/flats-in-lohegaon-dhanori-pune",
+      "title": "Flats in Lohegaon & Dhanori Pune | Pride World City",
+      "summary": "Looking in Lohegaon or Dhanori? Upgrade 3.5 km north to 400-acre Pride World City Charholi (from ₹85 Lacs*): 7-acre lake, GIIS school & zero tanker risk.",
+      "date_published": "2026-12-15T12:35:00+05:30",
+      "image": "https://prideworld.city/assets/images/og-share.jpg",
+      "language": "en-IN"
+    },
+    {
+      "id": "https://prideworld.city/flats-in-vishrantwadi-alandi-road-yerwada-pune",
+      "url": "https://prideworld.city/flats-in-vishrantwadi-alandi-road-yerwada-pune",
+      "title": "Flats Near Vishrantwadi & Yerwada Pune | Pride World City",
+      "summary": "Compare Vishrantwadi, Alandi Road & Yerwada IT flats vs 400-acre Pride World City Charholi starting from ₹85 Lacs* (12–16 mins north via Alandi Spine).",
+      "date_published": "2026-12-15T12:35:00+05:30",
+      "image": "https://prideworld.city/assets/images/og-share.jpg",
+      "language": "en-IN"
+    },
+    {
+      "id": "https://prideworld.city/flats-near-bhosari-chakan-midc-charholi",
+      "url": "https://prideworld.city/flats-near-bhosari-chakan-midc-charholi",
+      "title": "Flats Near Bhosari & Chakan MIDC | Pride World City Pune",
+      "summary": "Integrated township residences in Charholi (412105) from ₹85 Lacs* — 15–20 mins from Bhosari MIDC, Chakan Auto Hub, Alandi & Moshi industrial corridor.",
+      "date_published": "2026-12-15T12:35:00+05:30",
+      "image": "https://prideworld.city/assets/images/og-share.jpg",
+      "language": "en-IN"
+    },
+    {
+      "id": "https://prideworld.city/flats-near-kharadi-eon-it-park",
+      "url": "https://prideworld.city/flats-near-kharadi-eon-it-park",
+      "title": "Flats Near Kharadi EON IT Park Pune | Pride World City",
+      "summary": "Township homes from ₹85 Lacs* at Pride World City Charholi — 18 mins from Kharadi EON Free Zone & World Trade Center via the 8-lane corridor.",
+      "date_published": "2026-12-15T12:35:00+05:30",
+      "image": "https://prideworld.city/assets/images/og-share.jpg",
+      "language": "en-IN"
+    },
+    {
+      "id": "https://prideworld.city/flats-near-pune-airport-viman-nagar",
+      "url": "https://prideworld.city/flats-near-pune-airport-viman-nagar",
+      "title": "Flats Near Pune Airport & Viman Nagar | From ₹85L*",
+      "summary": "Gated residences from ₹85 Lacs* just 10 mins (4.8 km) from Pune International Airport & 14 mins from Viman Nagar inside 400-acre Pride World City.",
+      "date_published": "2026-12-15T12:35:00+05:30",
+      "image": "https://prideworld.city/assets/images/og-share.jpg",
+      "language": "en-IN"
+    },
+    {
+      "id": "https://prideworld.city/flats-near-pune-metro-ring-road-charholi",
+      "url": "https://prideworld.city/flats-near-pune-metro-ring-road-charholi",
+      "title": "Flats Near Pune Ring Road & Metro | From ₹85 Lacs*",
+      "summary": "Township homes starting from ₹85 Lacs* just 1.8 km from PMRDA 128-km Pune Ring Road at Pride World City Charholi with strong appreciation catalysts.",
+      "date_published": "2026-12-15T12:35:00+05:30",
+      "image": "https://prideworld.city/assets/images/og-share.jpg",
+      "language": "en-IN"
+    },
+    {
+      "id": "https://prideworld.city/flats-near-viman-nagar-kalyani-nagar-koregaon-park-pune",
+      "url": "https://prideworld.city/flats-near-viman-nagar-kalyani-nagar-koregaon-park-pune",
+      "title": "Flats Near Viman Nagar Pune | Pride World City Charholi",
+      "summary": "Compare ₹13k–₹19k/sq.ft Viman Nagar & Kalyani Nagar flats vs 400-acre Pride World City Charholi starting from ₹85 Lacs* (14–22 mins drive).",
+      "date_published": "2026-12-15T12:35:00+05:30",
+      "image": "https://prideworld.city/assets/images/og-share.jpg",
+      "language": "en-IN"
+    },
+    {
+      "id": "https://prideworld.city/global-indian-international-school-pride-world-city",
+      "url": "https://prideworld.city/global-indian-international-school-pride-world-city",
+      "title": "GIIS School at Pride World City | Homes From ₹85L*",
+      "summary": "Global Indian International School (GIIS) operates inside Pride World City Charholi — walk-to-school K-12 township living starting from ₹85 Lacs*.",
+      "date_published": "2026-12-15T12:35:00+05:30",
+      "image": "https://prideworld.city/assets/images/og-share.jpg",
+      "language": "en-IN"
+    },
+    {
+      "id": "https://prideworld.city/it-professionals-housing-kharadi-magarpatta-eon-hadapsar-pune",
+      "url": "https://prideworld.city/it-professionals-housing-kharadi-magarpatta-eon-hadapsar-pune",
+      "title": "IT Flats Near Kharadi EON Park Pune | Pride World City",
+      "summary": "2026 guide for Kharadi EON, WTC, Magarpatta & Viman Nagar IT teams exploring Pride World City Charholi (homes from ₹85 Lacs*): commutes & WFH pods.",
+      "date_published": "2026-12-15T12:35:00+05:30",
+      "image": "https://prideworld.city/assets/images/og-share.jpg",
+      "language": "en-IN"
+    },
+    {
+      "id": "https://prideworld.city/kingsbury",
+      "url": "https://prideworld.city/kingsbury",
+      "title": "Pride Kingsbury [2026] | Ready 2 & 3 BHK From ₹78L*",
+      "summary": "Ready-to-move 2 & 3 BHK flats & resale inventory in Pride Kingsbury, Charholi Pune (765–1,120 sq.ft). 0% GST on OC units. MahaRERA P52100000854.",
+      "date_published": "2026-12-15T12:35:00+05:30",
+      "image": "https://prideworld.city/assets/images/og-share.jpg",
+      "language": "en-IN"
+    },
+    {
+      "id": "https://prideworld.city/lohegaon-real-estate-airport-road-flats-pune",
+      "url": "https://prideworld.city/lohegaon-real-estate-airport-road-flats-pune",
+      "title": "Lohegaon Airport Road Flats Pune | Pride World City 2026",
+      "summary": "Lohegaon Airport Road property guide 2026: 10-min Pune Airport proximity, Ring Road access & Pride World City Charholi homes from ₹85 Lacs*.",
+      "date_published": "2026-12-15T12:35:00+05:30",
+      "image": "https://prideworld.city/assets/images/og-share.jpg",
+      "language": "en-IN"
+    },
+    {
+      "id": "https://prideworld.city/long-island",
+      "url": "https://prideworld.city/long-island",
+      "title": "Pride Long Island [2026] | 4 BHK Sky Villas ₹2.15Cr*",
+      "summary": "Presidential 3 & 4 BHK Sky Villas (1,850–3,200 sq.ft) with private lifts & 40-ft terraces at Pride World City, Charholi. MahaRERA P52100017892.",
+      "date_published": "2026-12-15T12:35:00+05:30",
+      "image": "https://prideworld.city/assets/images/og-share.jpg",
+      "language": "en-IN"
+    },
+    {
+      "id": "https://prideworld.city/maharashtra-rera-carpet-area-loading-calculator-guide",
+      "url": "https://prideworld.city/maharashtra-rera-carpet-area-loading-calculator-guide",
+      "title": "MahaRERA Carpet Area & Loading % | Pride World City Pune",
+      "summary": "Maharashtra RERA carpet formula, loading % guide (25%–38%) & floor plan breakdown across Pride World City Charholi (township homes from ₹85 Lacs*).",
+      "date_published": "2026-12-15T12:35:00+05:30",
+      "image": "https://prideworld.city/assets/images/og-share.jpg",
+      "language": "en-IN"
+    },
+    {
+      "id": "https://prideworld.city/manhattan",
+      "url": "https://prideworld.city/manhattan",
+      "title": "Pride Manhattan Pune [2026] | Ready 2 & 3 BHK ₹68L*",
+      "summary": "Delivered 2 & 3 BHK ready & resale flats in Pride Manhattan, Charholi Pune from ₹68L* near Town Plaza. Zero GST options—check RERA carpet & floor plans today!",
+      "date_published": "2026-12-15T12:35:00+05:30",
+      "image": "https://prideworld.city/assets/images/og-share.jpg",
+      "language": "en-IN"
+    },
+    {
+      "id": "https://prideworld.city/miami",
+      "url": "https://prideworld.city/miami",
+      "title": "Pride Miami Charholi [2026] | 2–4.5 BHK From ₹92L*",
+      "summary": "Explore Pride Miami at Pride World City, Charholi. Art-Deco waterfront 2, 3 & 4.5 BHK overlooking 7-acre lake. MahaRERA PR1260002600188. Get Cost Sheet!",
+      "date_published": "2026-12-15T12:35:00+05:30",
+      "image": "https://prideworld.city/assets/images/og-share.jpg",
+      "language": "en-IN"
+    },
+    {
+      "id": "https://prideworld.city/montreal",
+      "url": "https://prideworld.city/montreal",
+      "title": "Pride Montreal Pune [2026] | 2–4 BHK Duplex ₹74L*",
+      "summary": "Pride Montreal at Pride World City Charholi offers smart-home 2 & 3 BHKs plus 4 BHK Duplex Sky Villas (₹1.65Cr*). MahaRERA P52100077138. View Plans!",
+      "date_published": "2026-12-15T12:35:00+05:30",
+      "image": "https://prideworld.city/assets/images/og-share.jpg",
+      "language": "en-IN"
+    },
+    {
+      "id": "https://prideworld.city/notting-hill",
+      "url": "https://prideworld.city/notting-hill",
+      "title": "Pride Notting Hill [2026] | Pool Duplexes ₹1.68Cr*",
+      "summary": "Ultra-low-density British Manors & 4 BHK Plunge-Pool Duplexes (1,480–2,550 sq.ft) in Pride World City Charholi. MahaRERA P52100015690. Private Tour!",
+      "date_published": "2026-12-15T12:35:00+05:30",
+      "image": "https://prideworld.city/assets/images/og-share.jpg",
+      "language": "en-IN"
+    },
+    {
+      "id": "https://prideworld.city/nri-real-estate-investment-pune",
+      "url": "https://prideworld.city/nri-real-estate-investment-pune",
+      "title": "NRI Property Investment Pune | From ₹85 Lacs*",
+      "summary": "Complete NRI investment guide for Pride World City Pune starting from ₹85 Lacs*: FEMA/NRE/NRO compliance, 4.8%–6% rental yields & VIP airport pickup.",
+      "date_published": "2026-12-15T12:35:00+05:30",
+      "image": "https://prideworld.city/assets/images/og-share.jpg",
+      "language": "en-IN"
+    },
+    {
+      "id": "https://prideworld.city/pet-friendly-flats-township-with-park-pune",
+      "url": "https://prideworld.city/pet-friendly-flats-township-with-park-pune",
+      "title": "Pet-Friendly Township & Park Pune | From ₹85 Lacs*",
+      "summary": "Explore pet-friendly homes from ₹85 Lacs* with dedicated Bark Park agility zones, wide trails & open lawns inside 400-acre Pride World City Charholi.",
+      "date_published": "2026-12-15T12:35:00+05:30",
+      "image": "https://prideworld.city/assets/images/og-share.jpg",
+      "language": "en-IN"
+    },
+    {
+      "id": "https://prideworld.city/pride-boston-central-2x-advantage-review",
+      "url": "https://prideworld.city/pride-boston-central-2x-advantage-review",
+      "title": "Pride Boston Central 2X Review 2026 | 2 BHK from ₹68 Lacs*",
+      "summary": "Pride Boston Central 2X Advantage review 2026: dual-balcony 2 BHK, 2 clubhouses, MahaRERA P52100078307 & pricing from ₹68 Lacs*.",
+      "date_published": "2026-12-15T12:35:00+05:30",
+      "image": "https://prideworld.city/assets/images/og-share.jpg",
+      "language": "en-IN"
+    },
+    {
+      "id": "https://prideworld.city/pride-miami-waterfront-art-deco-review",
+      "url": "https://prideworld.city/pride-miami-waterfront-art-deco-review",
+      "title": "Pride Miami Waterfront Review [2026] | 2-3 BHK ₹92L*",
+      "summary": "Complete review of Pride Miami Charholi 2026: Art-Deco architecture, lake-facing amenities, MahaRERA PR1260002600188, luxury 2 & 3 BHK configurations from ₹92 Lacs*.",
+      "date_published": "2026-12-15T12:35:00+05:30",
+      "image": "https://prideworld.city/assets/images/og-share.jpg",
+      "language": "en-IN"
+    },
+    {
+      "id": "https://prideworld.city/pride-montreal-smart-home-4bhk-duplex-guide",
+      "url": "https://prideworld.city/pride-montreal-smart-home-4bhk-duplex-guide",
+      "title": "Pride Montreal 4 BHK Duplex Guide 2026 | From ₹74 Lacs*",
+      "summary": "Complete guide to Pride Montreal Charholi 2026: smart home technology, 4 BHK duplex configurations, MahaRERA P52100077138, premium amenities from ₹74 Lacs*.",
+      "date_published": "2026-12-15T12:35:00+05:30",
+      "image": "https://prideworld.city/assets/images/og-share.jpg",
+      "language": "en-IN"
+    },
+    {
+      "id": "https://prideworld.city/pride-tech-park",
+      "url": "https://prideworld.city/pride-tech-park",
+      "title": "Pride Tech Park Charholi [2026] | Offices & Retail",
+      "summary": "Grade-A IT office floorplates & high-street retail shops in Pride Tech Park & Town Plaza, Pride World City Charholi—10 mins from Pune Airport.",
+      "date_published": "2026-12-15T12:35:00+05:30",
+      "image": "https://prideworld.city/assets/images/og-share.jpg",
+      "language": "en-IN"
+    },
+    {
+      "id": "https://prideworld.city/pride-wellington-7-acre-lake-resort-living",
+      "url": "https://prideworld.city/pride-wellington-7-acre-lake-resort-living",
+      "title": "Pride Wellington Lake Resort Review 2026 | From ₹86 Lacs*",
+      "summary": "Pride Wellington Charholi review 2026: 7-acre lake-facing podium, resort living, MahaRERA P52100054534, 3 & 4 BHK from ₹86 Lacs*.",
+      "date_published": "2026-12-15T12:35:00+05:30",
+      "image": "https://prideworld.city/assets/images/og-share.jpg",
+      "language": "en-IN"
+    },
+    {
+      "id": "https://prideworld.city/pride-world-city-2-bhk-vs-3-bhk-cost-sheet-comparison",
+      "url": "https://prideworld.city/pride-world-city-2-bhk-vs-3-bhk-cost-sheet-comparison",
+      "title": "2 BHK vs 3 BHK Cost Sheet Pune | From ₹85 Lacs*",
+      "summary": "Compare Pride World City Charholi all-inclusive cost sheets (township launches from ₹85 Lacs*), 6%/7% stamp duty, GST & 20-year SBI/HDFC EMI difference.",
+      "date_published": "2026-12-15T12:35:00+05:30",
+      "image": "https://prideworld.city/assets/images/og-share.jpg",
+      "language": "en-IN"
+    },
+    {
+      "id": "https://prideworld.city/pride-world-city-charholi-brochure-floor-plan-pdf-download",
+      "url": "https://prideworld.city/pride-world-city-charholi-brochure-floor-plan-pdf-download",
+      "title": "Pride World City Brochure & Floor Plans PDF [2026]",
+      "summary": "Access verified 2026 cluster brochures, 1, 2, 3 & 4 BHK floor plans, carpet areas & MahaRERA layouts for Pride World City Charholi Pune.",
+      "date_published": "2026-12-15T12:35:00+05:30",
+      "image": "https://prideworld.city/assets/images/og-share.jpg",
+      "language": "en-IN"
+    },
+    {
+      "id": "https://prideworld.city/pride-world-city-charholi-club-royale-clubhouse-sports-amenities",
+      "url": "https://prideworld.city/pride-world-city-charholi-club-royale-clubhouse-sports-amenities",
+      "title": "Club Royale, 7-Acre Lake & Sports | Pride World City",
+      "summary": "Explore Club Royale (50,000 sq.ft), Club Charholi, 7-acre central lake, Olympic pool & 10-acre sports arena at Pride World City, Charholi Pune.",
+      "date_published": "2026-12-15T12:35:00+05:30",
+      "image": "https://prideworld.city/assets/images/og-share.jpg",
+      "language": "en-IN"
+    },
+    {
+      "id": "https://prideworld.city/pride-world-city-charholi-complete-buyers-faq-2026-2027",
+      "url": "https://prideworld.city/pride-world-city-charholi-complete-buyers-faq-2026-2027",
+      "title": "Pride World City Deep-Dive Buyer FAQs [2026–2027]",
+      "summary": "2026–2027 due-diligence FAQs for Pride World City Charholi: airport acoustics, MahaRERA QPR checks, resale NOC, EV charging & token refund rules.",
+      "date_published": "2026-12-15T12:35:00+05:30",
+      "image": "https://prideworld.city/assets/images/og-share.jpg",
+      "language": "en-IN"
+    },
+    {
+      "id": "https://prideworld.city/pride-world-city-charholi-contact-number-office-address-site-visit",
+      "url": "https://prideworld.city/pride-world-city-charholi-contact-number-office-address-site-visit",
+      "title": "Pride World City Contact Number +91 77440 09295 & Office",
+      "summary": "Direct Pride World City Charholi advisory contact (+91 77440 09295), experience lounge address (PIN 412105), visiting hours & free sedan pickup.",
+      "date_published": "2026-12-15T12:35:00+05:30",
+      "image": "https://prideworld.city/assets/images/og-share.jpg",
+      "language": "en-IN"
+    },
+    {
+      "id": "https://prideworld.city/pride-world-city-charholi-kingsbury-vs-brooklyn-vs-manhattan",
+      "url": "https://prideworld.city/pride-world-city-charholi-kingsbury-vs-brooklyn-vs-manhattan",
+      "title": "Kingsbury vs Brooklyn vs Manhattan [2026 Ready 0% GST]",
+      "summary": "Compare Pride Kingsbury (₹78L*), Brooklyn (₹54L*) & Manhattan (₹68L*) in Pride World City Charholi: ready possession, 0% GST, resale & rental yields.",
+      "date_published": "2026-12-15T12:35:00+05:30",
+      "image": "https://prideworld.city/assets/images/og-share.jpg",
+      "language": "en-IN"
+    },
+    {
+      "id": "https://prideworld.city/pride-world-city-charholi-location-address-pincode-map",
+      "url": "https://prideworld.city/pride-world-city-charholi-location-address-pincode-map",
+      "title": "Pride World City Location, Address & PIN 412105 Map",
+      "summary": "Exact Google Maps location, site address, PIN code 412105, GPS coordinates & driving directions to Pride World City, Charholi Budruk, Pune (10 min Airport).",
+      "date_published": "2026-12-15T12:35:00+05:30",
+      "image": "https://prideworld.city/assets/images/og-share.jpg",
+      "language": "en-IN"
+    },
+    {
+      "id": "https://prideworld.city/pride-world-city-charholi-maintenance-society-living",
+      "url": "https://prideworld.city/pride-world-city-charholi-maintenance-society-living",
+      "title": "Pride World City Maintenance & Water [2026 Charholi]",
+      "summary": "Resident guide to living in Pride World City Charholi: society maintenance charges, 24x7 water & STP security, DG backup, GIIS school & 10,000+ families.",
+      "date_published": "2026-12-15T12:35:00+05:30",
+      "image": "https://prideworld.city/assets/images/og-share.jpg",
+      "language": "en-IN"
+    },
+    {
+      "id": "https://prideworld.city/pride-world-city-charholi-new-launch-2026-2027",
+      "url": "https://prideworld.city/pride-world-city-charholi-new-launch-2026-2027",
+      "title": "Pride World City New Launch 2026–2027 | Charholi Pune",
+      "summary": "Explore 2026–2027 new launch & upcoming towers in Pride World City Charholi Pune: Valencia (₹92.49L* all-in), Miami, Wellington & Boston Central with MahaRERA IDs.",
+      "date_published": "2026-12-15T12:35:00+05:30",
+      "image": "https://prideworld.city/assets/images/og-share.jpg",
+      "language": "en-IN"
+    },
+    {
+      "id": "https://prideworld.city/pride-world-city-charholi-nri-dubai-usa-uk-singapore-investment",
+      "url": "https://prideworld.city/pride-world-city-charholi-nri-dubai-usa-uk-singapore-investment",
+      "title": "NRI Investment Pride World City [Dubai, USA, UK, SG 2026]",
+      "summary": "Global NRI & OCI guide to buying 2, 3 & 4 BHK flats in Pride World City Charholi Pune from Dubai/Gulf, USA, UK, Europe & Singapore: NRE/NRO, POA & ROI.",
+      "date_published": "2026-12-15T12:35:00+05:30",
+      "image": "https://prideworld.city/assets/images/og-share.jpg",
+      "language": "en-IN"
+    },
+    {
+      "id": "https://prideworld.city/pride-world-city-charholi-nri-home-loan-documents-checklist",
+      "url": "https://prideworld.city/pride-world-city-charholi-nri-home-loan-documents-checklist",
+      "title": "Pride World City Banks, Home Loan & NRI [2026]",
+      "summary": "Complete 2026 home loan APF bank list (SBI, HDFC, ICICI, Axis), NRI NRE/NRO & POA documentation checklist for booking flats in Pride World City Charholi.",
+      "date_published": "2026-12-15T12:35:00+05:30",
+      "image": "https://prideworld.city/assets/images/og-share.jpg",
+      "language": "en-IN"
+    },
+    {
+      "id": "https://prideworld.city/pride-world-city-charholi-possession-dates-oc-status-2026-2029",
+      "url": "https://prideworld.city/pride-world-city-charholi-possession-dates-oc-status-2026-2029",
+      "title": "Pride World City Possession Dates & OC Status [2026–2029]",
+      "summary": "Cluster-wise possession dates & OC status for Pride World City Charholi (2026–2029): Kingsbury, Brooklyn, Manhattan OC ready vs Valencia, Miami & Boston.",
+      "date_published": "2026-12-15T12:35:00+05:30",
+      "image": "https://prideworld.city/assets/images/og-share.jpg",
+      "language": "en-IN"
+    },
+    {
+      "id": "https://prideworld.city/pride-world-city-charholi-soho-vs-pride-tech-park-commercial",
+      "url": "https://prideworld.city/pride-world-city-charholi-soho-vs-pride-tech-park-commercial",
+      "title": "SoHo vs Pride Tech Park | Commercial Charholi [2026]",
+      "summary": "Explore Pride SoHo live-work suites (₹58L*), Pride Tech Park IT campuses & Town Plaza retail in Pride World City Charholi Pune: ROI, MahaRERA & leasing.",
+      "date_published": "2026-12-15T12:35:00+05:30",
+      "image": "https://prideworld.city/assets/images/og-share.jpg",
+      "language": "en-IN"
+    },
+    {
+      "id": "https://prideworld.city/pride-world-city-charholi-stamp-duty-registration-gst-charges-2026",
+      "url": "https://prideworld.city/pride-world-city-charholi-stamp-duty-registration-gst-charges-2026",
+      "title": "Pride World City Stamp Duty, Registration & GST [2026]",
+      "summary": "Exact 2026 Maharashtra stamp duty (7% / 6% women), ₹30,000 registration cap, 5% GST vs 0% OC-unit GST breakdown for Pride World City Charholi Pune.",
+      "date_published": "2026-12-15T12:35:00+05:30",
+      "image": "https://prideworld.city/assets/images/og-share.jpg",
+      "language": "en-IN"
+    },
+    {
+      "id": "https://prideworld.city/pride-world-city-charholi-vs-life-republic-vs-blue-ridge",
+      "url": "https://prideworld.city/pride-world-city-charholi-vs-life-republic-vs-blue-ridge",
+      "title": "Pride World City vs Life Republic & Blue Ridge [2026]",
+      "summary": "Compare Pride World City Charholi vs Kolte Patil Life Republic & Paranjape Blue Ridge Hinjawadi on Pune Airport access, ticket size & ROI [2026].",
+      "date_published": "2026-12-15T12:35:00+05:30",
+      "image": "https://prideworld.city/assets/images/og-share.jpg",
+      "language": "en-IN"
+    },
+    {
+      "id": "https://prideworld.city/pride-world-city-charholi-vs-wagholi-vs-moshi-townships",
+      "url": "https://prideworld.city/pride-world-city-charholi-vs-wagholi-vs-moshi-townships",
+      "title": "Pride World City vs Wagholi & Moshi Townships [2026]",
+      "summary": "Data-backed 2026 comparison: Pride World City Charholi vs Wagholi & Moshi townships on Pune Airport distance, water security, GIIS school & ROI.",
+      "date_published": "2026-12-15T12:35:00+05:30",
+      "image": "https://prideworld.city/assets/images/og-share.jpg",
+      "language": "en-IN"
+    },
+    {
+      "id": "https://prideworld.city/pride-world-city-charholi-wellington-vs-miami-vs-long-island",
+      "url": "https://prideworld.city/pride-world-city-charholi-wellington-vs-miami-vs-long-island",
+      "title": "Wellington vs Miami vs Long Island | Luxury Charholi",
+      "summary": "Compare Pride Wellington (₹86L*), Miami (₹92L*) & Long Island Sky Villas (₹2.15Cr*) in Pride World City Charholi: 7-acre lakefront, 3 & 4 BHK specs.",
+      "date_published": "2026-12-15T12:35:00+05:30",
+      "image": "https://prideworld.city/assets/images/og-share.jpg",
+      "language": "en-IN"
+    },
+    {
+      "id": "https://prideworld.city/pride-world-city-civic-ecosystem",
+      "url": "https://prideworld.city/pride-world-city-civic-ecosystem",
+      "title": "Pride World City Civic Ecosystem | Homes From ₹85L*",
+      "summary": "400-acre Pride World City Charholi (homes from ₹85 Lacs*): GIIS school, 50,000 sq.ft Club Royale, 7-acre lake, Pride Tech Park, Town Plaza & hospital.",
+      "date_published": "2026-12-15T12:35:00+05:30",
+      "image": "https://prideworld.city/assets/images/og-share.jpg",
+      "language": "en-IN"
+    },
+    {
+      "id": "https://prideworld.city/pride-world-city-clubhouse-sports-swimming-pool-amenities",
+      "url": "https://prideworld.city/pride-world-city-clubhouse-sports-swimming-pool-amenities",
+      "title": "Pride World City Clubhouses & Pools | From ₹85L*",
+      "summary": "Explore 50+ sports & leisure amenities inside Pride World City Charholi (homes from ₹85 Lacs*): clubhouses, Olympic pools, cricket turf & 7-acre lake.",
+      "date_published": "2026-12-15T12:35:00+05:30",
+      "image": "https://prideworld.city/assets/images/og-share.jpg",
+      "language": "en-IN"
+    },
+    {
+      "id": "https://prideworld.city/pride-world-city-community-living-review",
+      "url": "https://prideworld.city/pride-world-city-community-living-review",
+      "title": "Pride World City Community Review 2026 | 10,000+ Families",
+      "summary": "Pride World City Charholi community review 2026: 10,000+ families, 400-acre township from ₹85L*, 7-acre lake, GIIS school & Club Royale. Read verified audit!",
+      "date_published": "2026-12-15T12:35:00+05:30",
+      "image": "https://prideworld.city/assets/images/og-share.jpg",
+      "language": "en-IN"
+    },
+    {
+      "id": "https://prideworld.city/pride-world-city-connectivity-guide",
+      "url": "https://prideworld.city/pride-world-city-connectivity-guide",
+      "title": "Pride World City Connectivity [2026] | 10 Min Airport",
+      "summary": "Complete commute & connectivity guide for Pride World City Charholi 2026: Airport 10 min, Kharadi 18 min, Viman Nagar 14 min, Ring Road 1.8 km, BRTS & bus access.",
+      "date_published": "2026-12-15T12:35:00+05:30",
+      "image": "https://prideworld.city/assets/images/og-share.jpg",
+      "language": "en-IN"
+    },
+    {
+      "id": "https://prideworld.city/pride-world-city-construction-update-possession-timeline",
+      "url": "https://prideworld.city/pride-world-city-construction-update-possession-timeline",
+      "title": "Pride World City Possession Status | From ₹85 Lacs*",
+      "summary": "Phase-by-phase construction status & OC/possession timelines at Pride World City Charholi (residences from ₹85 Lacs*) plus MahaRERA cluster schedule.",
+      "date_published": "2026-12-15T12:35:00+05:30",
+      "image": "https://prideworld.city/assets/images/og-share.jpg",
+      "language": "en-IN"
+    },
+    {
+      "id": "https://prideworld.city/pride-world-city-emi-stamp-duty-calculator",
+      "url": "https://prideworld.city/pride-world-city-emi-stamp-duty-calculator",
+      "title": "Pride World City EMI & Stamp Calculator | From ₹85L*",
+      "summary": "Calculate home loan EMI, 6% female vs 7% male Maharashtra stamp duty & GST for Pride World City Charholi residences starting from ₹85 Lacs*.",
+      "date_published": "2026-12-15T12:35:00+05:30",
+      "image": "https://prideworld.city/assets/images/og-share.jpg",
+      "language": "en-IN"
+    },
+    {
+      "id": "https://prideworld.city/pride-world-city-faqs-buying-process",
+      "url": "https://prideworld.city/pride-world-city-faqs-buying-process",
+      "title": "Pride World City Buying FAQs 2026 | Booking, AFS & Home Loan",
+      "summary": "Pride World City Charholi buying process FAQs 2026: booking amount, Agreement for Sale (AFS), home loan disbursement, stamp duty & RERA.",
+      "date_published": "2026-12-15T12:35:00+05:30",
+      "image": "https://prideworld.city/assets/images/og-share.jpg",
+      "language": "en-IN"
+    },
+    {
+      "id": "https://prideworld.city/pride-world-city-green-spaces-biodiversity-park",
+      "url": "https://prideworld.city/pride-world-city-green-spaces-biodiversity-park",
+      "title": "Pride World City Green Spaces & Biodiversity Park | 70% Open",
+      "summary": "Explore 400-acre Pride World City 70% open greens in Charholi Pune (from ₹85L*): biodiversity park, butterfly garden, forest trails & 7-acre lake. Book visit!",
+      "date_published": "2026-12-15T12:35:00+05:30",
+      "image": "https://prideworld.city/assets/images/og-share.jpg",
+      "language": "en-IN"
+    },
+    {
+      "id": "https://prideworld.city/pride-world-city-maharera-possession-status",
+      "url": "https://prideworld.city/pride-world-city-maharera-possession-status",
+      "title": "Pride World City MahaRERA List [2026] | From ₹85L*",
+      "summary": "Verify all 12 Pride World City Charholi MahaRERA IDs (P52100052309, PR1260002600188, P52100054534) & phase status — township homes from ₹85 Lacs*.",
+      "date_published": "2026-12-15T12:35:00+05:30",
+      "image": "https://prideworld.city/assets/images/og-share.jpg",
+      "language": "en-IN"
+    },
+    {
+      "id": "https://prideworld.city/pride-world-city-master-plan-floor-plans",
+      "url": "https://prideworld.city/pride-world-city-master-plan-floor-plans",
+      "title": "Pride World City Master Plan & Plans | From ₹85L*",
+      "summary": "Explore Pride World City Charholi 400-acre master plan & cluster floor plans with township homes starting from ₹85 Lacs*. Get HD E-brochure on WhatsApp!",
+      "date_published": "2026-12-15T12:35:00+05:30",
+      "image": "https://prideworld.city/assets/images/og-share.jpg",
+      "language": "en-IN"
+    },
+    {
+      "id": "https://prideworld.city/pride-world-city-photos-gallery-3d-renders-aerial-views",
+      "url": "https://prideworld.city/pride-world-city-photos-gallery-3d-renders-aerial-views",
+      "title": "Pride World City Photos & 3D Gallery | From ₹85L*",
+      "summary": "HD visual gallery of Pride World City Charholi (homes from ₹85 Lacs*): 400-acre layout, Valencia, Miami pool deck, cricket pitch & sample interiors.",
+      "date_published": "2026-12-15T12:35:00+05:30",
+      "image": "https://prideworld.city/assets/images/og-share.jpg",
+      "language": "en-IN"
+    },
+    {
+      "id": "https://prideworld.city/pride-world-city-price-list-cost-sheet-guide",
+      "url": "https://prideworld.city/pride-world-city-price-list-cost-sheet-guide",
+      "title": "Pride World City Price List 2026 | From ₹85 Lacs*",
+      "summary": "2026 Price List & cost sheet guide for Pride World City Charholi (township launches starting from ₹85 Lacs*), stamp duty, GST & SBI/HDFC payment milestones.",
+      "date_published": "2026-12-15T12:35:00+05:30",
+      "image": "https://prideworld.city/assets/images/og-share.jpg",
+      "language": "en-IN"
+    },
+    {
+      "id": "https://prideworld.city/pride-world-city-rent-maintenance-resale-price-trends",
+      "url": "https://prideworld.city/pride-world-city-rent-maintenance-resale-price-trends",
+      "title": "Pride World City Rent & Resale Trends | From ₹85L*",
+      "summary": "2026 monthly rent yields, society maintenance & resale vs new-launch comparison at Pride World City Charholi (primary township residences from ₹85 Lacs*).",
+      "date_published": "2026-12-15T12:35:00+05:30",
+      "image": "https://prideworld.city/assets/images/og-share.jpg",
+      "language": "en-IN"
+    },
+    {
+      "id": "https://prideworld.city/pride-world-city-resale-rental-yield-guide",
+      "url": "https://prideworld.city/pride-world-city-resale-rental-yield-guide",
+      "title": "Pride World City Resale & 6% Yield | From ₹85 Lacs*",
+      "summary": "2026 resale benchmarks & rental yields across Pride World City Charholi alongside primary township homes from ₹85 Lacs*. Compare ROI returns today!",
+      "date_published": "2026-12-15T12:35:00+05:30",
+      "image": "https://prideworld.city/assets/images/og-share.jpg",
+      "language": "en-IN"
+    },
+    {
+      "id": "https://prideworld.city/pride-world-city-reviews-owner-feedback",
+      "url": "https://prideworld.city/pride-world-city-reviews-owner-feedback",
+      "title": "Pride World City Charholi Reviews | Homes From ₹85L*",
+      "summary": "Balanced 2026 resident review of Pride World City Charholi (homes from ₹85 Lacs*): build quality, 7-acre water security, acoustics & MahaRERA audit.",
+      "date_published": "2026-12-15T12:35:00+05:30",
+      "image": "https://prideworld.city/assets/images/og-share.jpg",
+      "language": "en-IN"
+    },
+    {
+      "id": "https://prideworld.city/pride-world-city-sample-flat-virtual-tour",
+      "url": "https://prideworld.city/pride-world-city-sample-flat-virtual-tour",
+      "title": "Pride World City Sample Flat Tour | From ₹85 Lacs*",
+      "summary": "Preview sample interiors, modular kitchens & private VIP site tours across Pride World City Charholi clusters — township residences from ₹85 Lacs*.",
+      "date_published": "2026-12-15T12:35:00+05:30",
+      "image": "https://prideworld.city/assets/images/og-share.jpg",
+      "language": "en-IN"
+    },
+    {
+      "id": "https://prideworld.city/pride-world-city-valencia-vs-boston-vs-montreal",
+      "url": "https://prideworld.city/pride-world-city-valencia-vs-boston-vs-montreal",
+      "title": "Valencia vs Boston vs Montreal | Pride World City Pune",
+      "summary": "Compare Pride Valencia (₹92.49L* all-in), Boston Central (₹68L*) & Montreal (₹74L*) in Pride World City Charholi on 2 & 3 BHK price, balconies & MahaRERA IDs.",
+      "date_published": "2026-12-15T12:35:00+05:30",
+      "image": "https://prideworld.city/assets/images/og-share.jpg",
+      "language": "en-IN"
+    },
+    {
+      "id": "https://prideworld.city/pride-world-city-valencia-vs-miami-vs-wellington",
+      "url": "https://prideworld.city/pride-world-city-valencia-vs-miami-vs-wellington",
+      "title": "Valencia vs Miami vs Wellington | Pride World City Pune",
+      "summary": "Side-by-side comparison of flagship clusters inside Pride World City Charholi (township homes from ₹85 Lacs*): carpet areas, lake views & MahaRERA IDs.",
+      "date_published": "2026-12-15T12:35:00+05:30",
+      "image": "https://prideworld.city/assets/images/og-share.jpg",
+      "language": "en-IN"
+    },
+    {
+      "id": "https://prideworld.city/pride-world-city-viman-nagar-lohegaon-2-3-4-bhk-duplex",
+      "url": "https://prideworld.city/pride-world-city-viman-nagar-lohegaon-2-3-4-bhk-duplex",
+      "title": "2, 3, 4 BHK & Duplex Near Viman Nagar & Lohegaon [2026]",
+      "summary": "Compare 2 BHK, 3 BHK, 4 BHK Duplex & Sky Villas at Pride World City Charholi (10–15 min from Lohegaon & Viman Nagar) with 30–40% value advantage.",
+      "date_published": "2026-12-15T12:35:00+05:30",
+      "image": "https://prideworld.city/assets/images/og-share.jpg",
+      "language": "en-IN"
+    },
+    {
+      "id": "https://prideworld.city/pride-world-city-vip-site-visit",
+      "url": "https://prideworld.city/pride-world-city-vip-site-visit",
+      "title": "Book Pride World City VIP Site Visit | From ₹85L*",
+      "summary": "Schedule a complimentary sedan pickup, 400-acre buggy tour & cost sheet request for Pride World City Charholi (from ₹85 Lacs*). Call +91 77440 09295.",
+      "date_published": "2026-12-15T12:35:00+05:30",
+      "image": "https://prideworld.city/assets/images/og-share.jpg",
+      "language": "en-IN"
+    },
+    {
+      "id": "https://prideworld.city/pride-world-city-vs-amanora-magarpatta",
+      "url": "https://prideworld.city/pride-world-city-vs-amanora-magarpatta",
+      "title": "Pride World City vs Amanora & Magarpatta | From ₹85L*",
+      "summary": "Compare Pune's 400-acre townships: Pride World City Charholi (from ₹85 Lacs*) vs Amanora & Magarpatta Hadapsar on price, yield & airport access.",
+      "date_published": "2026-12-15T12:35:00+05:30",
+      "image": "https://prideworld.city/assets/images/og-share.jpg",
+      "language": "en-IN"
+    },
+    {
+      "id": "https://prideworld.city/pride-world-city-vs-pune-townships",
+      "url": "https://prideworld.city/pride-world-city-vs-pune-townships",
+      "title": "Pride World City vs Life Republic | From ₹85 Lacs*",
+      "summary": "2026 Pune township comparison: Pride World City Charholi (400 acres, from ₹85 Lacs*) vs Life Republic, Ganga New Town, Kumar Princetown & Godrej.",
+      "date_published": "2026-12-15T12:35:00+05:30",
+      "image": "https://prideworld.city/assets/images/og-share.jpg",
+      "language": "en-IN"
+    },
+    {
+      "id": "https://prideworld.city/pride-world-city-water-security-lake-stp",
+      "url": "https://prideworld.city/pride-world-city-water-security-lake-stp",
+      "title": "Pride World City Water Security 2026 | 7-Acre Lake & STP",
+      "summary": "How 400-acre Pride World City Charholi (homes from ₹85L*) ensures 24x7 water security: 7-acre lake, dual STP recycling & rainwater harvesting. Read full audit!",
+      "date_published": "2026-12-15T12:35:00+05:30",
+      "image": "https://prideworld.city/assets/images/og-share.jpg",
+      "language": "en-IN"
+    },
+    {
+      "id": "https://prideworld.city/privacy",
+      "url": "https://prideworld.city/privacy",
+      "title": "Privacy Policy | Pride World City, Charholi Pune",
+      "summary": "Privacy Policy and DPDP Act 2023 data protection practices for prideworld.city, operated by Pride World City for Pride World City, Pune.",
+      "date_published": "2026-12-15T12:35:00+05:30",
+      "image": "https://prideworld.city/assets/images/og-share.jpg",
+      "language": "en-IN"
+    },
+    {
+      "id": "https://prideworld.city/pune-home-loan-eligibility-sbi-hdfc-icici-stamp-duty",
+      "url": "https://prideworld.city/pune-home-loan-eligibility-sbi-hdfc-icici-stamp-duty",
+      "title": "Pune Home Loan & Stamp Duty Guide | From ₹85 Lacs*",
+      "summary": "Compare SBI, HDFC & ICICI home loan eligibility, FOIR rules, Pune stamp duty (6% female / 7% male) & tax benefits for Pride World City from ₹85 Lacs*.",
+      "date_published": "2026-12-15T12:35:00+05:30",
+      "image": "https://prideworld.city/assets/images/og-share.jpg",
+      "language": "en-IN"
+    },
+    {
+      "id": "https://prideworld.city/pune-real-estate-faqs-2026",
+      "url": "https://prideworld.city/pune-real-estate-faqs-2026",
+      "title": "Pune Real Estate FAQs 2026 | GST, RERA, NRI & Charholi Guide",
+      "summary": "Pune real estate FAQs 2026: GST on property, MahaRERA checks, NRI investment rules, top areas & Pride World City homes from ₹85 Lacs*.",
+      "date_published": "2026-12-15T12:35:00+05:30",
+      "image": "https://prideworld.city/assets/images/og-share.jpg",
+      "language": "en-IN"
+    },
+    {
+      "id": "https://prideworld.city/pune-real-estate-market-2026-complete-guide",
+      "url": "https://prideworld.city/pune-real-estate-market-2026-complete-guide",
+      "title": "Pune Real Estate Market [2026] | Rates & Top Projects",
+      "summary": "Complete 2026 Pune real estate market report: ₹/sq.ft micro-market rates, Ring Road & Metro impact, East vs West Pune ROI, and Pride World City Charoli.",
+      "date_published": "2026-12-15T12:35:00+05:30",
+      "image": "https://prideworld.city/assets/images/og-share.jpg",
+      "language": "en-IN"
+    },
+    {
+      "id": "https://prideworld.city/pune-township-investment-roi-guide",
+      "url": "https://prideworld.city/pune-township-investment-roi-guide",
+      "title": "Pune Real Estate Investment ROI | Homes From ₹85L*",
+      "summary": "2026 Pune property ROI comparison: how 400-acre Pride World City Charholi (from ₹85 Lacs*, 4.8%–6% yield) compares vs Baner, Kharadi & Hinjawadi.",
+      "date_published": "2026-12-15T12:35:00+05:30",
+      "image": "https://prideworld.city/assets/images/og-share.jpg",
+      "language": "en-IN"
+    },
+    {
+      "id": "https://prideworld.city/ready-to-move-flats-in-charholi-pune",
+      "url": "https://prideworld.city/ready-to-move-flats-in-charholi-pune",
+      "title": "Ready to Move Flats Charholi Pune | From ₹85 Lacs*",
+      "summary": "Explore OC-ready 0% GST residences and active township launches at Pride World City Charholi (from ₹85 Lacs*) alongside ready resale inventory.",
+      "date_published": "2026-12-15T12:35:00+05:30",
+      "image": "https://prideworld.city/assets/images/og-share.jpg",
+      "language": "en-IN"
+    },
+    {
+      "id": "https://prideworld.city/senior-citizen-retirement-friendly-township-pune",
+      "url": "https://prideworld.city/senior-citizen-retirement-friendly-township-pune",
+      "title": "Senior Citizen Township Living Pune | From ₹85L*",
+      "summary": "Senior-friendly living from ₹85 Lacs* inside 400-acre Pride World City Charholi: vehicle-free lake walkways, lifts, parks & planned 100-bed hospital.",
+      "date_published": "2026-12-15T12:35:00+05:30",
+      "image": "https://prideworld.city/assets/images/og-share.jpg",
+      "language": "en-IN"
+    },
+    {
+      "id": "https://prideworld.city/soho",
+      "url": "https://prideworld.city/soho",
+      "title": "Pride SoHo World City [2026] | Studio Suites ₹58L*",
+      "summary": "Smart 2 & 2.5 BHK live-work studios & boutique offices in Pride SoHo, Charholi Pune with gigabit co-working lounges. MahaRERA P52100029810.",
+      "date_published": "2026-12-15T12:35:00+05:30",
+      "image": "https://prideworld.city/assets/images/og-share.jpg",
+      "language": "en-IN"
+    },
+    {
+      "id": "https://prideworld.city/terms",
+      "url": "https://prideworld.city/terms",
+      "title": "Terms & MahaRERA Disclaimer | Pride World City [2026]",
+      "summary": "Terms of Service, Authorized Channel Partner disclosure, financial disclaimers, and MahaRERA registration details for Pride World City, Charholi Budruk, Pune.",
+      "date_published": "2026-12-15T12:35:00+05:30",
+      "image": "https://prideworld.city/assets/images/og-share.jpg",
+      "language": "en-IN"
+    },
+    {
+      "id": "https://prideworld.city/town-plaza-and-hospital-charholi",
+      "url": "https://prideworld.city/town-plaza-and-hospital-charholi",
+      "title": "Town Plaza Retail & Hospital | Pride World City Charholi",
+      "summary": "Walk-to-retail Town Plaza, planned 100-bed healthcare zone & BRTS access inside Pride World City Charholi — township homes starting from ₹85 Lacs*.",
+      "date_published": "2026-12-15T12:35:00+05:30",
+      "image": "https://prideworld.city/assets/images/og-share.jpg",
+      "language": "en-IN"
+    },
+    {
+      "id": "https://prideworld.city/upcoming-pune-infrastructure-ring-road-airport-metro-north-pune",
+      "url": "https://prideworld.city/upcoming-pune-infrastructure-ring-road-airport-metro-north-pune",
+      "title": "North Pune Ring Road & Airport T2 | From ₹85 Lacs*",
+      "summary": "How PMRDA 128-km Pune Ring Road, Airport Terminal 2, BRTS & Kharadi link accelerate Pride World City Charholi (homes starting from ₹85 Lacs*).",
+      "date_published": "2026-12-15T12:35:00+05:30",
+      "image": "https://prideworld.city/assets/images/og-share.jpg",
+      "language": "en-IN"
+    },
+    {
+      "id": "https://prideworld.city/valencia",
+      "url": "https://prideworld.city/valencia",
+      "title": "Pride Valencia Charholi | 2 & 3 BHK ₹92.49L* (New Launch)",
+      "summary": "Book New Launch Pride Valencia Charholi, Pune. East-West Sun-Side 2 BHK (₹92.49L*) & 3 BHK (₹1.23Cr*). MahaRERA P52100052309. Free VIP Tour!",
+      "date_published": "2026-12-15T12:35:00+05:30",
+      "image": "https://prideworld.city/assets/images/og-share.jpg",
+      "language": "en-IN"
+    },
+    {
+      "id": "https://prideworld.city/wellington",
+      "url": "https://prideworld.city/wellington",
+      "title": "Pride Wellington Pune [2026] | Lakefront Homes ₹86L*",
+      "summary": "Pride Wellington at Pride World City Charholi: 14 towers on 7-acre lakefront podium with lagoon pool & WFH pods. MahaRERA P52100054534. Book Tour!",
+      "date_published": "2026-12-15T12:35:00+05:30",
+      "image": "https://prideworld.city/assets/images/og-share.jpg",
+      "language": "en-IN"
+    },
+    {
+      "id": "https://prideworld.city/which-cluster-to-buy-pride-world-city",
+      "url": "https://prideworld.city/which-cluster-to-buy-pride-world-city",
+      "title": "Which Pride World City Cluster to Buy? From ₹85L*",
+      "summary": "Buyer guide comparing flagship enclaves inside Pride World City Charholi (township launches from ₹85 Lacs*): sun-side layouts, lake podiums & amenities.",
+      "date_published": "2026-12-15T12:35:00+05:30",
+      "image": "https://prideworld.city/assets/images/og-share.jpg",
+      "language": "en-IN"
+    }
+  ]
+}

@@ -33,8 +33,9 @@
   # 9. Google & Bing Indexing Directives Header
   X-Robots-Tag: all, index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1
 
-  # 10. AI Discovery & LLM Grounding Link Relations (RFC 8288)
-  Link: </llms.txt>; rel="alternate"; type="text/plain", </llms-full.txt>; rel="alternate"; type="text/plain", </ai-facts.json>; rel="alternate"; type="application/json"
+  # 10. AI Discovery, Feeds & Sitemap Link Relations (RFC 8288)
+  Link: </llms.txt>; rel="alternate"; type="text/plain", </llms-full.txt>; rel="alternate"; type="text/plain", </ai-facts.json>; rel="alternate"; type="application/json", </feed.xml>; rel="alternate"; type="application/rss+xml", </feed.json>; rel="alternate"; type="application/feed+json", </sitemap_index.xml>; rel="sitemap"; type="application/xml"
+  Speculation-Rules: "/speculation.json"
   Content-Signal: ai-grounding=true, verified-by=maharera
 
 # ==========================================================================
@@ -153,6 +154,12 @@
   Cache-Control: public, max-age=3600, stale-while-revalidate=1800
   Content-Type: application/rss+xml; charset=utf-8
   Access-Control-Allow-Origin: *
+
+/feed.json
+  Cache-Control: public, max-age=3600, stale-while-revalidate=1800
+  Content-Type: application/feed+json; charset=utf-8
+  Access-Control-Allow-Origin: *
+  X-Robots-Tag: all, index, follow
 
 # Google Ads Business Data Feed (Excluded from public SERPs)
 /google-ads-page-feed.csv
