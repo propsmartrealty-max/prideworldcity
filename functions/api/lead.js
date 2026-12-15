@@ -224,6 +224,13 @@ export async function onRequestPost(context) {
       });
     }
 
+    if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+      return new Response(JSON.stringify({ ok: false, error: "Valid email address is required." }), {
+        status: 400,
+        headers: JSON_HEADERS
+      });
+    }
+
     // 3. Optional Cloudflare Turnstile Server Verification (if secret key configured)
     if (env && env.TURNSTILE_SECRET_KEY) {
       if (!turnstileToken) {
