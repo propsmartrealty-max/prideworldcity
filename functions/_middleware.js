@@ -87,8 +87,13 @@ export async function onRequest(context) {
     const cleanPath = url.pathname === "/index.html" ? "/" : url.pathname;
     const newHeaders = new Headers(response.headers);
 
-    // Authoritative HTTP Link canonical + Early Hints multi-asset preload
+    // Authoritative HTTP Link canonical, feeds, sitemaps, AI grounding & Early Hints preload
     newHeaders.append("Link", `<https://prideworld.city${cleanPath}>; rel="canonical"`);
+    newHeaders.append("Link", `</sitemap_index.xml>; rel="sitemap"; type="application/xml"`);
+    newHeaders.append("Link", `</feed.xml>; rel="alternate"; type="application/rss+xml"`);
+    newHeaders.append("Link", `</feed.json>; rel="alternate"; type="application/feed+json"`);
+    newHeaders.append("Link", `</llms.txt>; rel="alternate"; type="text/plain"`);
+    newHeaders.append("Link", `</ai-facts.json>; rel="alternate"; type="application/json"`);
     newHeaders.append("Link", `</css/style.min.css?v=20261202f>; rel=preload; as=style`);
     newHeaders.append("Link", `</js/analytics.min.js?v=20261203a>; rel=preload; as=script`);
     if (cleanPath === "/") {
@@ -136,6 +141,38 @@ export async function onRequest(context) {
       );
 
     return transformed;
+  }
+
+  // Edge-hardened headers for Googlebot / AI Fetcher Feeds & Sitemaps
+  if (
+    isApex &&
+    response.status === 200 &&
+    (url.pathname === "/feed.xml" ||
+      url.pathname === "/feed.json" ||
+      url.pathname === "/google-shopping-feed.xml" ||
+      url.pathname === "/sitemap.xml" ||
+      url.pathname === "/sitemap_index.xml" ||
+      url.pathname === "/news-sitemap.xml" ||
+      url.pathname === "/image-sitemap.xml" ||
+      url.pathname === "/llms.txt" ||
+      url.pathname === "/llms-full.txt" ||
+      url.pathname === "/ai-facts.json")
+  ) {
+    const feedHeaders = new Headers(response.headers);
+    feedHeaders.set("Access-Control-Allow-Origin", "*");
+    feedHeaders.set("X-Content-Type-Options", "nosniff");
+    feedHeaders.set("Vary", "Accept-Encoding");
+    feedHeaders.set("Server-Timing", 'pwc-edge-feed;desc="Cloudflare Edge Crawler Feed";dur=1');
+    if (url.pathname.endsWith("sitemap.xml") || url.pathname === "/sitemap_index.xml") {
+      feedHeaders.set("X-Robots-Tag", "noindex, follow");
+    } else {
+      feedHeaders.set("X-Robots-Tag", "all, index, follow");
+    }
+    return new Response(response.body, {
+      status: response.status,
+      statusText: response.statusText,
+      headers: feedHeaders
+    });
   }
 
   return response;
