@@ -20,7 +20,7 @@ class MasterplanViewer {
 
   renderSVG() {
     const svgHTML = `
-      <svg class="masterplan-svg-root" viewBox="0 0 1000 650" xmlns="http://www.w3.org/2000/svg" id="masterplanSvg">
+      <svg class="masterplan-svg-root" viewBox="0 0 1000 650" xmlns="http://www.w3.org/2000/svg" id="masterplanSvg" role="img" aria-label="Pride World City 400-Acre Interactive Masterplan">
         <defs>
           <!-- Gradients -->
           <linearGradient id="lakeGradient" x1="0%" y1="0%" x2="100%" y2="100%">
