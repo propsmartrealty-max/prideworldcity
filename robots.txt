@@ -235,6 +235,7 @@ Allow: /
 
 # ── 10. All Other Bots — Default Allow (Google Standards Compliant) ─────────
 User-agent: *
+Content-Signal: ai-train=yes, search=yes, ai-input=yes
 Allow: /
 Allow: /assets/
 Allow: /css/
