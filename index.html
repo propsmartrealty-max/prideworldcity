@@ -1251,7 +1251,7 @@
 
   <main id="mainContent">
   <!-- ==================== HERO SECTION ==================== -->
-  <section class="hero-section" id="hero">
+  <section class="hero-section" id="hero" tabindex="-1">
     <div class="hero-backdrop-glow"></div>
     <div class="container">
       <div class="hero-grid">
@@ -1281,9 +1281,24 @@
             </div>
           </div>
 
-          <!-- Hero Highlights Metrics Strip -->
+          <!-- Hero Highlights Metrics Strip (Pre-rendered to prevent Mobile CLS) -->
           <div class="hero-metrics-strip" id="heroMetricsContainer">
-            <!-- Dynamically populated from TOWNSHIP_DATA.keyHighlights -->
+            <div class="hero-metric-item">
+              <div class="metric-number text-gold-gradient">400</div>
+              <div class="metric-label">Acres Masterplan</div>
+            </div>
+            <div class="hero-metric-item">
+              <div class="metric-number text-gold-gradient">10,000+</div>
+              <div class="metric-label">Township Families</div>
+            </div>
+            <div class="hero-metric-item">
+              <div class="metric-number text-gold-gradient">5M+ Sq.Ft</div>
+              <div class="metric-label">Completed Area</div>
+            </div>
+            <div class="hero-metric-item">
+              <div class="metric-number text-gold-gradient">8M+ Sq.Ft</div>
+              <div class="metric-label">Under Construction</div>
+            </div>
           </div>
         </div>
 
@@ -2531,16 +2546,16 @@
   </button>
 
   <!-- ==================== CREATIVE VIP EXPERIENCE & ENQUIRY MODAL ==================== -->
-  <div class="vip-experience-modal" id="vipExperienceModal">
+  <div class="vip-experience-modal" id="vipExperienceModal" role="dialog" aria-modal="true" aria-labelledby="vipModalTitle">
     <div class="vip-experience-card">
-      <button class="vip-modal-close-btn" id="closeVipModalBtn" title="Close VIP Booking Modal" aria-label="Close VIP Booking Modal"><i class="fa-solid fa-xmark"></i></button>
+      <button type="button" class="vip-modal-close-btn" id="closeVipModalBtn" title="Close VIP Booking Modal" aria-label="Close VIP Booking Modal"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
 
       <!-- Modal Head -->
       <div class="vip-modal-header">
         <div class="vip-modal-badge">
-          <i class="fa-solid fa-gem"></i> Complimentary Executive Concierge Service
+          <i class="fa-solid fa-gem" aria-hidden="true"></i> Complimentary Executive Concierge Service
         </div>
-        <h2 class="vip-modal-title">Design Your Private VIP Township Tour</h2>
+        <h2 class="vip-modal-title" id="vipModalTitle">Design Your Private VIP Township Tour</h2>
         <p class="vip-modal-subtitle">
           Experience Pune's visionary 400-acre metropolis in bespoke comfort. Receive door-to-door luxury sedan transit, a private electric golf buggy tour, and 2026 cost sheets.
         </p>
@@ -2951,7 +2966,7 @@
   </div>
 
   <!-- Fullscreen Media Gallery Lightbox Modal -->
-  <div class="lightbox-modal" id="galleryLightboxModal">
+  <div class="lightbox-modal" id="galleryLightboxModal" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle">
     <div class="lightbox-content-wrap">
       <button class="lightbox-close-btn" id="closeLightboxBtn" aria-label="Close Lightbox"><i class="fa-solid fa-xmark"></i></button>
       <button class="lightbox-nav-btn lightbox-prev-btn" id="lightboxPrevBtn" aria-label="Previous Slide"><i class="fa-solid fa-chevron-left"></i></button>
