@@ -1,6 +1,6 @@
 # ==============================================================================
 # Pride World City — Enterprise Search, AI & Multi-Engine Bot Governance
-# Production: https://prideworld.city/ | Updated: 2026-12-08
+# Production: https://prideworld.city/ | Updated: 2026-12-16
 # Google Web Standards Compliant | RFC 9309 Robots Exclusion Protocol
 # ==============================================================================
 
@@ -23,6 +23,11 @@ User-agent: Google-Safety
 User-agent: DuplexWeb-Google
 User-agent: GoogleProducer
 User-agent: Google-NotebookLM
+User-agent: Google-Pinpoint
+User-agent: Google-PageRenderer
+User-agent: Google-AMPHTML
+User-agent: AdsBot-Google-Mobile-Apps
+User-agent: Google-AdWords-Instant
 Allow: /
 Allow: /assets/
 Allow: /css/
@@ -60,6 +65,8 @@ Disallow: /api/geo
 User-agent: Google-Extended
 User-agent: Google-CloudVertexBot
 User-agent: Gemini-Deep-Research
+User-agent: Google-Agent
+User-agent: Google-Gemini
 User-agent: GoogleOther
 User-agent: GoogleOther-Image
 User-agent: GoogleOther-Video
@@ -214,7 +221,9 @@ Allow: /feed.xml
 Allow: /feed.json
 Allow: /news-sitemap.xml
 Allow: /llms.txt
+Allow: /llms-full.txt
 Allow: /ai-facts.json
+Allow: /google-shopping-feed.xml
 Allow: /api/facts
 Disallow: /scratch/
 Disallow: /*.py$
