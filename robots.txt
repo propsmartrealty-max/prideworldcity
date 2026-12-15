@@ -113,6 +113,14 @@ User-agent: YandexBot
 User-agent: YandexImages
 User-agent: YandexMobileBot
 User-agent: YandexMedia
+User-agent: Baiduspider
+User-agent: Yeti
+User-agent: NaverBot
+User-agent: SeznamBot
+User-agent: Qwantify
+User-agent: PetalBot
+User-agent: MojeekBot
+User-agent: BraveBot
 Allow: /
 Disallow: /scratch/
 
@@ -200,6 +208,23 @@ User-agent: MJ12bot
 User-agent: DotBot
 User-agent: BLEXBot
 Allow: /
+Disallow: /scratch/
+
+# ── 8B. Cloudflare Crawlers, AutoRAG & Edge Rendering Bots ───────────────────
+User-agent: Cloudflare-AutoRAG
+User-agent: CloudflareBrowserRendering
+User-agent: Cloudflare-SSLDetector
+User-agent: Cloudflare-Healthchecks
+User-agent: Cloudflare-Traffic-Manager
+User-agent: Cloudflare-Prefetch
+Allow: /
+Allow: /llms.txt
+Allow: /llms-full.txt
+Allow: /ai-facts.json
+Allow: /feed.xml
+Allow: /feed.json
+Allow: /sitemap_index.xml
+Allow: /sitemap.xml
 Disallow: /scratch/
 
 # ── 9. Web Archive & Research ───────────────────────────────────────────────
