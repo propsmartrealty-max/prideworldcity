@@ -391,7 +391,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function showConsentBanner() {
     if (document.getElementById("pwcConsentBanner")) return;
-    const banner = document.createElement("aside");
+    const banner = document.createElement("div");
     banner.id = "pwcConsentBanner";
     banner.className = "pwc-consent-banner";
     banner.setAttribute("role", "dialog");
