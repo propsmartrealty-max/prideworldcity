@@ -70,7 +70,7 @@ def submit_sitemaps(token: str, ctx: ssl.SSLContext) -> None:
             print(f"GSC Sitemap PUT {sm} -> HTTP {e.code}: {e.read().decode()}")
 
 
-def publish_urls(token: str, ctx: ssl.SSLContext, limit: int = 50) -> None:
+def publish_urls(token: str, ctx: ssl.SSLContext, limit: int = 200) -> None:
     sm_root = ET.fromstring(open("sitemap.xml", encoding="utf-8").read())
     urls = [
         el.text
