@@ -54,6 +54,14 @@ jobs:
         if: success()
         run: python3 scripts/offpage_ai_engine.py ping
 
+      - name: Google Search Console Sitemaps & Indexing API Sync
+        if: success() && secrets.GOOGLE_INDEXING_SA_JSON != ''
+        env:
+          GOOGLE_INDEXING_SA_JSON: ${{ secrets.GOOGLE_INDEXING_SA_JSON }}
+        run: |
+          pip install -q cryptography
+          python3 scripts/google_indexing_sync.py
+
       - name: Audit Live Endpoints
         if: success()
         run: python3 scripts/offpage_ai_engine.py audit
