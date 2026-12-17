@@ -266,6 +266,9 @@ def audit():
         f"{BASE_URL}/api/facts",
         f"{BASE_URL}/llms.txt",
         f"{BASE_URL}/llms-full.txt",
+        f"{BASE_URL}/ai.txt",
+        f"{BASE_URL}/openapi.json",
+        f"{BASE_URL}/.well-known/ai-plugin.json",
     ]
     for ep in endpoints:
         req = urllib.request.Request(ep, headers={"User-Agent": "Googlebot/2.1"})
