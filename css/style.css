@@ -4636,7 +4636,7 @@ body.mode-night .pillar-spec-box strong {
   }
 
   .pillar-hero {
-    padding: 90px 0 32px 0 !important;
+    padding: 108px 0 36px 0 !important;
   }
 
   .pillar-specs-strip {
@@ -4986,3 +4986,6 @@ body.mode-night .pwc-consent-banner {
     transition: none !important;
   }
 }
+.breadcrumb{display:flex;flex-wrap:wrap;align-items:center;gap:0.4rem;margin:0 0 1.15rem 0;font-size:0.85rem;line-height:1.5;color:var(--text-dim)}
+.breadcrumb a{color:var(--accent-gold);text-decoration:none;font-weight:500}
+.breadcrumb a:hover{text-decoration:underline}
