@@ -56,6 +56,32 @@
           }
         }
       }
+    },
+    "/api/ask": {
+      "post": {
+        "operationId": "askPrideWorldCityGemini",
+        "summary": "Ask the Gemini-powered Pride World City Charholi AI Advisor (grounded in /ai-facts.json)",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["question"],
+                "properties": {
+                  "question": { "type": "string", "maxLength": 500 }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Grounded Gemini AI answer",
+            "content": { "application/json": {} }
+          }
+        }
+      }
     }
   }
 }
