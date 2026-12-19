@@ -60,7 +60,11 @@ jobs:
           GOOGLE_INDEXING_SA_JSON: ${{ secrets.GOOGLE_INDEXING_SA_JSON }}
         run: |
           pip install -q cryptography
-          python3 scripts/google_indexing_sync.py
+          if [ "${{ github.event_name }}" = "push" ]; then
+            python3 scripts/google_indexing_sync.py --mode=changed --limit=200
+          else
+            python3 scripts/google_indexing_sync.py --mode=all --limit=200
+          fi
 
       - name: Audit Live Endpoints
         if: success()
