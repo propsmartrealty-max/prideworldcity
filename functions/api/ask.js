@@ -90,7 +90,10 @@ export async function onRequestPost(context) {
           contact: facts.contact,
           clusters: facts.clusters,
           connectivity: facts.connectivity,
-          faqs: (facts.faqs || []).slice(0, 12),
+          puneMarketBenchmarks: facts.puneMarketBenchmarks,
+          puneCorridorKeywords: facts.puneCorridorKeywords,
+          faqs: facts.faqs || [],
+          guidesAndTools: (facts.guidesAndTools || []).slice(0, 40),
         });
       }
     }
