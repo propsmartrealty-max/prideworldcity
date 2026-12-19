@@ -110,7 +110,34 @@ export async function onRequest(context) {
     newHeaders.set("X-Content-Type-Options", "nosniff");
     newHeaders.set("Referrer-Policy", "strict-origin-when-cross-origin");
 
+    let hasOgSiteName = false;
     const transformed = new HTMLRewriter()
+      .on("html", {
+        element(el) {
+          el.setAttribute("data-pwc-edge", "cloudflare-htmlrewriter");
+          if (!el.getAttribute("lang")) {
+            el.setAttribute("lang", "en");
+          }
+        }
+      })
+      .on('meta[property="og:site_name"]', {
+        element(el) {
+          hasOgSiteName = true;
+          if (!el.getAttribute("content")) {
+            el.setAttribute("content", "Pride World City");
+          }
+        }
+      })
+      .on("head", {
+        element(el) {
+          el.append('<meta name="pwc-edge-ssr" content="cloudflare-htmlrewriter" />', { html: true });
+        },
+        end(end) {
+          if (!hasOgSiteName) {
+            end.before('<meta property="og:site_name" content="Pride World City" />', { html: true });
+          }
+        }
+      })
       .on('a[target="_blank"]', {
         element(el) {
           const rel = (el.getAttribute("rel") || "").split(/\s+/).filter(Boolean);
@@ -124,11 +151,24 @@ export async function onRequest(context) {
           if (!el.getAttribute("decoding")) {
             el.setAttribute("decoding", "async");
           }
-          if (
-            el.getAttribute("fetchpriority") !== "high" &&
-            !el.getAttribute("loading")
-          ) {
+          if (el.getAttribute("fetchpriority") === "high") {
+            if (!el.getAttribute("loading")) el.setAttribute("loading", "eager");
+          } else if (!el.getAttribute("loading")) {
             el.setAttribute("loading", "lazy");
+          }
+        }
+      })
+      .on("iframe", {
+        element(el) {
+          if (!el.getAttribute("loading")) {
+            el.setAttribute("loading", "lazy");
+          }
+        }
+      })
+      .on("button", {
+        element(el) {
+          if (!el.getAttribute("type")) {
+            el.setAttribute("type", "button");
           }
         }
       })
