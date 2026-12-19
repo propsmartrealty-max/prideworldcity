@@ -80,11 +80,21 @@ export async function onRequestPost(context) {
     }
 
     let factsSummary = "Pride World City is a 400-acre integrated township in Charholi Budruk, Pune 412105. Helpline: +91 77440 09295.";
+    let matchedUrls = [];
     if (env && env.ASSETS && typeof env.ASSETS.fetch === "function") {
       const reqUrl = new URL(request.url);
       const assetRes = await env.ASSETS.fetch(new Request(new URL("/ai-facts.json", reqUrl.origin)));
       if (assetRes.ok) {
         const facts = await assetRes.json();
+        const qTokens = question.toLowerCase().split(/\s+/).filter((t) => t.length > 2);
+        const urlSet = new Set();
+        for (const c of facts.clusters || []) {
+          if (qTokens.some((t) => `${c.id} ${c.name}`.toLowerCase().includes(t)) && c.url) urlSet.add(c.url);
+        }
+        for (const g of facts.guidesAndTools || []) {
+          if (qTokens.some((t) => `${g.title} ${(g.topics || []).join(" ")}`.toLowerCase().includes(t)) && g.url) urlSet.add(g.url);
+        }
+        matchedUrls = Array.from(urlSet).slice(0, 4);
         factsSummary = JSON.stringify({
           entity: facts.entity,
           contact: facts.contact,
@@ -147,6 +157,7 @@ export async function onRequestPost(context) {
       JSON.stringify({
         ok: true,
         answer,
+        matchedUrls,
         model: usedModel,
         source: "https://prideworld.city/ai-facts.json",
       }),

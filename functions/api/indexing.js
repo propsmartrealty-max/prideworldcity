@@ -1,7 +1,7 @@
 /**
  * Cloudflare Pages Function: /api/indexing
- * Edge-Native Web Indexing Dispatcher (IndexNow + WebSub RSS Hub)
- * Paired with GitHub Actions Google Search Console & Google Web Indexing API Sync.
+ * Edge-Native Web Indexing & Keyword-Priority Dispatcher (IndexNow + WebSub RSS Hub)
+ * Grounded in /sitemap.xml & /ai-facts.json; paired with GitHub Actions Google Indexing API Sync.
  */
 
 const INDEXNOW_KEY = "4f8a9c2e1b7d3056a8e9f2c1b4d7a035";
@@ -42,17 +42,57 @@ async function extractSitemapUrls(env, reqUrl) {
   return urls.length > 0 ? urls : [`${BASE_URL}/`];
 }
 
+async function loadAiFacts(env, reqUrl) {
+  if (!env || !env.ASSETS || typeof env.ASSETS.fetch !== "function") return null;
+  const res = await env.ASSETS.fetch(new Request(new URL("/ai-facts.json", reqUrl.origin)));
+  return res.ok ? await res.json() : null;
+}
+
+function matchKeywordUrls(facts, keyword, allUrls) {
+  const tokens = String(keyword || "").toLowerCase().split(/\s+/).filter((t) => t.length > 1);
+  if (!tokens.length) return [];
+  const matched = new Set();
+
+  if (facts) {
+    for (const c of facts.clusters || []) {
+      const hay = `${c.id} ${c.name} ${(c.configurations || []).join(" ")} ${c.tagline || ""}`.toLowerCase();
+      if (tokens.some((t) => hay.includes(t)) && c.url) matched.add(c.url);
+    }
+    for (const corr of facts.puneCorridorKeywords || []) {
+      const hay = `${(corr.keywords || []).join(" ")} ${corr.summary || ""}`.toLowerCase();
+      if (tokens.some((t) => hay.includes(t)) && corr.url) matched.add(corr.url);
+    }
+    for (const g of facts.guidesAndTools || []) {
+      const hay = `${g.title || ""} ${(g.topics || []).join(" ")}`.toLowerCase();
+      if (tokens.some((t) => hay.includes(t)) && g.url) matched.add(g.url);
+    }
+  }
+  for (const u of allUrls) {
+    if (tokens.some((t) => u.toLowerCase().includes(t))) matched.add(u);
+  }
+  return Array.from(matched).slice(0, 200);
+}
+
 export async function onRequestGet(context) {
   const { request, env } = context;
   const reqUrl = new URL(request.url);
-  const urls = await extractSitemapUrls(env, reqUrl);
+  const [urls, facts] = await Promise.all([
+    extractSitemapUrls(env, reqUrl),
+    loadAiFacts(env, reqUrl),
+  ]);
   return new Response(
     JSON.stringify({
       ok: true,
       service: "Cloudflare Edge Web Indexing Dispatcher",
       sitemapUrlCount: urls.length,
+      keywordEcosystem: {
+        clusters: (facts?.clusters || []).length,
+        corridorKeywordGroups: (facts?.puneCorridorKeywords || []).length,
+        guidesAndTools: (facts?.guidesAndTools || []).length,
+      },
       indexNowKeyLocation: `${BASE_URL}/${INDEXNOW_KEY}.txt`,
       webSubFeed: `${BASE_URL}/feed.xml`,
+      geminiEndpoint: `${BASE_URL}/api/ask`,
       googleIndexingSync: "GitHub Actions (.github/workflows/seo-autopilot.yml)",
     }),
     { status: 200, headers: JSON_HEADERS }
@@ -74,7 +114,13 @@ export async function onRequestPost(context) {
 
   try {
     const reqUrl = new URL(request.url);
+    const [allUrls, facts] = await Promise.all([
+      extractSitemapUrls(env, reqUrl),
+      loadAiFacts(env, reqUrl),
+    ]);
+
     let customUrls = null;
+    let keyword = "";
     try {
       const body = await request.json();
       if (body && Array.isArray(body.urls) && body.urls.length > 0) {
@@ -82,12 +128,16 @@ export async function onRequestPost(context) {
           .map((u) => String(u).trim())
           .filter((u) => u.startsWith(BASE_URL))
           .slice(0, 200);
+      } else if (body && body.keyword) {
+        keyword = String(body.keyword).trim();
+        const matched = matchKeywordUrls(facts, keyword, allUrls);
+        if (matched.length > 0) customUrls = matched;
       }
     } catch {
       // Empty body defaults to full sitemap.xml
     }
 
-    const urlList = customUrls && customUrls.length > 0 ? customUrls : await extractSitemapUrls(env, reqUrl);
+    const urlList = customUrls && customUrls.length > 0 ? customUrls : allUrls;
 
     const [indexNowRes, webSubRes] = await Promise.all([
       fetch("https://api.indexnow.org/indexnow", {
@@ -113,6 +163,7 @@ export async function onRequestPost(context) {
     return new Response(
       JSON.stringify({
         ok: true,
+        keyword: keyword || null,
         submittedUrls: urlList.length,
         indexNowStatus: indexNowRes.status,
         webSubStatus: webSubRes.status,
