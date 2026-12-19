@@ -5,6 +5,7 @@ Reads GEMINI_API_KEY from environment (never commit keys to Git).
 1. Scans all 123+ HTML5 pages locally for title/meta/H1/canonical/JSON-LD/breadcrumb/llms readiness.
 2. Sends portal-wide metrics + top flagship & any flagged pages to Gemini API for SEO hardening review.
 """
+import datetime
 import html as html_mod
 import json
 import os
@@ -78,6 +79,57 @@ def call_gemini(api_key: str, prompt: str) -> tuple[str, str]:
     return "unavailable", f"Gemini SEO audit skipped ({last_err or 'models busy'})."
 
 
+def fetch_gsc_top_queries(limit: int = 10) -> list[dict]:
+    raw_sa = os.environ.get("GOOGLE_INDEXING_SA_JSON", "").strip()
+    if not raw_sa:
+        return []
+    try:
+        import base64, time
+        from cryptography.hazmat.primitives import hashes, serialization
+        from cryptography.hazmat.primitives.asymmetric import padding
+
+        sa = json.loads(raw_sa)
+        now = int(time.time())
+        b64 = lambda b: base64.urlsafe_b64encode(b).rstrip(b"=").decode("ascii")
+        hdr = b64(json.dumps({"alg": "RS256", "typ": "JWT"}).encode())
+        clm = b64(json.dumps({
+            "iss": sa["client_email"],
+            "scope": "https://www.googleapis.com/auth/webmasters.readonly",
+            "aud": sa["token_uri"],
+            "exp": now + 3600,
+            "iat": now,
+        }).encode())
+        key = serialization.load_pem_private_key(sa["private_key"].encode(), password=None)
+        sig = b64(key.sign(f"{hdr}.{clm}".encode(), padding.PKCS1v15(), hashes.SHA256()))
+        ctx = ssl.create_default_context()
+        tok_req = urllib.request.Request(
+            sa["token_uri"],
+            data=urllib.parse.urlencode({"grant_type": "urn:ietf:params:oauth:grant-type:jwt-bearer", "assertion": f"{hdr}.{clm}.{sig}"}).encode(),
+            method="POST",
+        )
+        with urllib.request.urlopen(tok_req, context=ctx, timeout=15) as r:
+            tok = json.loads(r.read().decode())["access_token"]
+
+        end = datetime.date.today()
+        start = end - datetime.timedelta(days=28)
+        enc_site = urllib.parse.quote("https://prideworld.city/", safe="")
+        q_req = urllib.request.Request(
+            f"https://www.googleapis.com/webmasters/v3/sites/{enc_site}/searchAnalytics/query",
+            data=json.dumps({
+                "startDate": start.isoformat(),
+                "endDate": end.isoformat(),
+                "dimensions": ["query", "page"],
+                "rowLimit": limit,
+            }).encode(),
+            headers={"Authorization": f"Bearer {tok}", "Content-Type": "application/json"},
+            method="POST",
+        )
+        with urllib.request.urlopen(q_req, context=ctx, timeout=15) as r:
+            return json.loads(r.read().decode()).get("rows", [])
+    except Exception:
+        return []
+
+
 def main() -> int:
     pages = [
         extract_page_summary(p)
@@ -97,13 +149,14 @@ def main() -> int:
         print("GEMINI_API_KEY not set; skipping Gemini API SEO review.")
         return 0
 
+    gsc_rows = fetch_gsc_top_queries(10)
     sample = flagged[:5] if flagged else pages[:5]
     prompt = (
         f"You are a Google Search Quality & Technical SEO Auditor for Pride World City, Charholi Budruk, Pune (412105). "
-        f"We scanned all {len(pages)} HTML5 pages on https://prideworld.city/ (flagged={len(flagged)}). "
-        f"Audit these pages for Pride World City keyword dominance (Valencia, Wellington, Miami, Montreal, Boston, Kingsbury, Brooklyn, Manhattan, Atlantic, SOHO, 1-4 BHK, Duplex, Viman Nagar, Lohegaon Airport, Kharadi EON IT Park, NRI Dubai/USA/UK/SG) "
-        f"and give 5 concise bullet points on Google SERP #1 readiness, E-E-A-T, and Indexing API priority:\n"
-        + json.dumps(sample, indent=2)
+        f"We scanned all {len(pages)} HTML5 pages on https://prideworld.city/ (flagged={len(flagged)}, gsc_rows={len(gsc_rows)}). "
+        f"Audit these pages (and any GSC query/CTR rows) for Pride World City keyword dominance (Valencia, Wellington, Miami, Montreal, Boston, Kingsbury, Brooklyn, Manhattan, Atlantic, SOHO, 1-4 BHK, Duplex, Viman Nagar, Lohegaon Airport, Kharadi EON IT Park, NRI Dubai/USA/UK/SG) "
+        f"and give 5 concise bullet points on Google SERP #1 readiness, E-E-A-T, and CTR optimization:\n"
+        + json.dumps({"pages": sample, "gsc_top_queries": gsc_rows}, indent=2)
     )
     model, report = call_gemini(api_key, prompt)
     output = f"### Gemini SEO & Indexing Audit (`{model}`)\n- Scanned: **{len(pages)}** HTML5 pages (`flagged={len(flagged)}`)\n\n{report}\n"
