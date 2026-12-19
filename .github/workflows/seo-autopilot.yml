@@ -55,7 +55,7 @@ jobs:
         run: python3 scripts/offpage_ai_engine.py ping
 
       - name: Google Search Console Sitemaps & Indexing API Sync
-        if: success() && secrets.GOOGLE_INDEXING_SA_JSON != ''
+        if: success()
         env:
           GOOGLE_INDEXING_SA_JSON: ${{ secrets.GOOGLE_INDEXING_SA_JSON }}
         run: |
