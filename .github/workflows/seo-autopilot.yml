@@ -69,3 +69,9 @@ jobs:
       - name: Audit Live Endpoints
         if: success()
         run: python3 scripts/offpage_ai_engine.py audit
+
+      - name: Gemini API SEO & E-E-A-T Calibration Audit
+        if: success()
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python3 scripts/gemini_seo_audit.py

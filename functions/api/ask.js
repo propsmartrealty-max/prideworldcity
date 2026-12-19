@@ -25,6 +25,20 @@ function isAllowedOrigin(origin) {
   }
 }
 
+export async function onRequestGet(context) {
+  const { env } = context;
+  return new Response(
+    JSON.stringify({
+      ok: true,
+      service: "Pride World City Gemini AI Advisory Endpoint",
+      configured: Boolean(env && env.GEMINI_API_KEY),
+      models: ["gemini-2.5-flash", "gemini-flash-lite-latest", "gemini-flash-latest", "gemini-2.5-pro"],
+      groundingSource: "https://prideworld.city/ai-facts.json",
+    }),
+    { status: 200, headers: JSON_HEADERS }
+  );
+}
+
 export async function onRequestOptions(context) {
   const origin = context.request.headers.get("Origin") || "https://prideworld.city";
   return new Response(null, {
