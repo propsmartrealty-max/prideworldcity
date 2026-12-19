@@ -99,13 +99,20 @@ def main() -> int:
 
     sample = flagged[:5] if flagged else pages[:5]
     prompt = (
-        f"You are a Google Search Quality & Technical SEO Auditor. "
-        f"We scanned all {len(pages)} HTML5 pages on prideworld.city (flagged={len(flagged)}). "
-        f"Review this portal summary and sample pages and give 5 concise bullet points on Google SEO, E-E-A-T, and CTR readiness:\n"
+        f"You are a Google Search Quality & Technical SEO Auditor for Pride World City, Charholi Budruk, Pune (412105). "
+        f"We scanned all {len(pages)} HTML5 pages on https://prideworld.city/ (flagged={len(flagged)}). "
+        f"Audit these pages for Pride World City keyword dominance (Valencia, Wellington, Miami, Montreal, Boston, Kingsbury, Brooklyn, Manhattan, Atlantic, SOHO, 1-4 BHK, Duplex, Viman Nagar, Lohegaon Airport, Kharadi EON IT Park, NRI Dubai/USA/UK/SG) "
+        f"and give 5 concise bullet points on Google SERP #1 readiness, E-E-A-T, and Indexing API priority:\n"
         + json.dumps(sample, indent=2)
     )
     model, report = call_gemini(api_key, prompt)
-    print(f"Gemini Full-Portal SEO Audit (model={model}):\n{report}")
+    output = f"### Gemini SEO & Indexing Audit (`{model}`)\n- Scanned: **{len(pages)}** HTML5 pages (`flagged={len(flagged)}`)\n\n{report}\n"
+    print(output)
+
+    summary_path = os.environ.get("GITHUB_STEP_SUMMARY", "").strip()
+    if summary_path:
+        with open(summary_path, "a", encoding="utf-8") as fh:
+            fh.write("\n" + output + "\n")
     return 0
 
 
