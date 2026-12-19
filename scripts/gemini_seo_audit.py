@@ -55,6 +55,7 @@ def call_gemini(api_key: str, prompt: str) -> tuple[str, str]:
         "generationConfig": {"temperature": 0.1, "maxOutputTokens": 512},
     }).encode("utf-8")
 
+    last_err = ""
     for model in MODELS:
         url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={urllib.parse.quote(api_key)}"
         req = urllib.request.Request(
@@ -71,10 +72,12 @@ def call_gemini(api_key: str, prompt: str) -> tuple[str, str]:
                 if text:
                     return model, text
         except urllib.error.HTTPError as e:
-            if e.code in (429, 500, 502, 503, 504):
-                continue
-            raise
-    return "unavailable", "All Gemini models temporarily busy."
+            last_err = f"HTTP {e.code}: {e.read().decode('utf-8', errors='replace')[:180]}"
+            continue
+        except (urllib.error.URLError, TimeoutError) as e:
+            last_err = str(e)
+            continue
+    return "unavailable", f"Gemini SEO audit skipped ({last_err or 'models busy'})."
 
 
 def main() -> int:
