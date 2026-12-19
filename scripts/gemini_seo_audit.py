@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """
-Gemini-Powered Google SEO & E-E-A-T Calibration Auditor.
+Full-Portal Gemini-Powered Google SEO & E-E-A-T Calibration Auditor.
 Reads GEMINI_API_KEY from environment (never commit keys to Git).
-Audits core HTML5 pages against ai-facts.json for title/description CTR,
-Pride World City Charholi keyword accuracy, and schema alignment.
+1. Scans all 123+ HTML5 pages locally for title/meta/H1/canonical/JSON-LD/breadcrumb/llms readiness.
+2. Sends portal-wide metrics + top flagship & any flagged pages to Gemini API for SEO hardening review.
 """
 import html as html_mod
 import json
@@ -23,13 +23,7 @@ MODELS = [
     "gemini-2.5-pro",
 ]
 
-SAMPLE_PAGES = [
-    "index.html",
-    "valencia.html",
-    "pride-world-city-charholi-nri-dubai-usa-uk-singapore-investment.html",
-    "pride-world-city-viman-nagar-lohegaon-2-3-4-bhk-duplex.html",
-    "pride-world-city-charholi-complete-buyers-faq-2026-2027.html",
-]
+SKIP_FILES = {"404.html", "google9xKf_BSnoDkWuk8Z7DlA5KdU0-tidOeoI4TO_zasd2s.html"}
 
 
 def extract_page_summary(path: pathlib.Path) -> dict:
@@ -37,14 +31,18 @@ def extract_page_summary(path: pathlib.Path) -> dict:
     t_m = re.search(r"<title>(.*?)</title>", txt, re.S)
     d_m = re.search(r'<meta\s+name="description"\s+content="(.*?)"', txt, re.S | re.I)
     h1_m = re.search(r"<h1\b[^>]*>(.*?)</h1>", txt, re.S | re.I)
+    title = html_mod.unescape(t_m.group(1).strip()) if t_m else ""
+    desc = html_mod.unescape(d_m.group(1).strip()) if d_m else ""
     return {
         "file": path.name,
-        "title": html_mod.unescape(t_m.group(1).strip()) if t_m else "",
-        "description": html_mod.unescape(d_m.group(1).strip()) if d_m else "",
-        "h1": html_mod.unescape(re.sub(r"<[^>]+>", "", h1_m.group(1)).strip()) if h1_m else "",
+        "title_len": len(title),
+        "desc_len": len(desc),
+        "has_h1": bool(h1_m),
         "has_canonical": 'rel="canonical"' in txt,
         "has_jsonld": "application/ld+json" in txt,
         "has_breadcrumb": 'aria-label="Breadcrumb"' in txt or "BreadcrumbList" in txt,
+        "has_llms": "llms.txt" in txt and "ai-facts.json" in txt,
+        "title": title,
     }
 
 
@@ -81,20 +79,33 @@ def call_gemini(api_key: str, prompt: str) -> tuple[str, str]:
 
 
 def main() -> int:
+    pages = [
+        extract_page_summary(p)
+        for p in sorted(pathlib.Path(".").glob("*.html"))
+        if p.name not in SKIP_FILES
+    ]
+    flagged = [
+        p for p in pages
+        if not (p["has_h1"] and p["has_canonical"] and p["has_jsonld"] and p["has_breadcrumb"] and p["has_llms"])
+        or p["title_len"] > 65
+        or p["desc_len"] > 165
+    ]
+    print(f"Scanned {len(pages)} HTML5 pages: flagged={len(flagged)}")
+
     api_key = os.environ.get("GEMINI_API_KEY", "").strip()
     if not api_key:
-        print("GEMINI_API_KEY not set; skipping Gemini SEO calibration audit.")
+        print("GEMINI_API_KEY not set; skipping Gemini API SEO review.")
         return 0
 
-    summaries = [extract_page_summary(pathlib.Path(p)) for p in SAMPLE_PAGES if pathlib.Path(p).exists()]
+    sample = flagged[:5] if flagged else pages[:5]
     prompt = (
-        "You are a Google Search Quality & Technical SEO Auditor. "
-        "Review these 5 Pride World City (Charholi Budruk, Pune 412105) HTML5 page summaries and reply in 5 concise bullet points "
-        "confirming title/description/H1/schema/breadcrumb readiness and any high-value CTR improvement:\n"
-        + json.dumps(summaries, indent=2)
+        f"You are a Google Search Quality & Technical SEO Auditor. "
+        f"We scanned all {len(pages)} HTML5 pages on prideworld.city (flagged={len(flagged)}). "
+        f"Review this portal summary and sample pages and give 5 concise bullet points on Google SEO, E-E-A-T, and CTR readiness:\n"
+        + json.dumps(sample, indent=2)
     )
     model, report = call_gemini(api_key, prompt)
-    print(f"Gemini SEO Calibration Audit (model={model}):\n{report}")
+    print(f"Gemini Full-Portal SEO Audit (model={model}):\n{report}")
     return 0
 
 
