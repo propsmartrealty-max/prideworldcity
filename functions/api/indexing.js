@@ -63,7 +63,8 @@ function matchKeywordUrls(facts, keyword, allUrls) {
       if (tokens.some((t) => hay.includes(t)) && corr.url) matched.add(corr.url);
     }
     for (const g of facts.guidesAndTools || []) {
-      const hay = `${g.title || ""} ${(g.topics || []).join(" ")}`.toLowerCase();
+      const topicsStr = Array.isArray(g.topics) ? g.topics.join(" ") : String(g.topics || "");
+      const hay = `${g.title || ""} ${topicsStr}`.toLowerCase();
       if (tokens.some((t) => hay.includes(t)) && g.url) matched.add(g.url);
     }
   }

@@ -92,7 +92,8 @@ export async function onRequestPost(context) {
           if (qTokens.some((t) => `${c.id} ${c.name}`.toLowerCase().includes(t)) && c.url) urlSet.add(c.url);
         }
         for (const g of facts.guidesAndTools || []) {
-          if (qTokens.some((t) => `${g.title} ${(g.topics || []).join(" ")}`.toLowerCase().includes(t)) && g.url) urlSet.add(g.url);
+          const topicsStr = Array.isArray(g.topics) ? g.topics.join(" ") : String(g.topics || "");
+          if (qTokens.some((t) => `${g.title || ""} ${topicsStr}`.toLowerCase().includes(t)) && g.url) urlSet.add(g.url);
         }
         matchedUrls = Array.from(urlSet).slice(0, 4);
         factsSummary = JSON.stringify({
