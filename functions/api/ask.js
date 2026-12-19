@@ -88,25 +88,40 @@ export async function onRequestPost(context) {
       "VERIFIED_FACTS:\n" +
       factsSummary;
 
-    const geminiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent?key=${encodeURIComponent(apiKey)}`;
-    const gemRes = await fetch(geminiUrl, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        systemInstruction: { parts: [{ text: systemPrompt }] },
-        contents: [{ role: "user", parts: [{ text: question }] }],
-        generationConfig: { temperature: 0.2, maxOutputTokens: 512 },
-      }),
-    });
+    const models = [
+      "gemini-2.5-flash",
+      "gemini-flash-lite-latest",
+      "gemini-flash-latest",
+      "gemini-2.5-pro",
+    ];
+    let gemJson = null;
+    let usedModel = null;
 
-    if (!gemRes.ok) {
-      return new Response(JSON.stringify({ ok: false, error: "Upstream Gemini request failed." }), {
-        status: 502,
+    for (const model of models) {
+      const geminiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`;
+      const gemRes = await fetch(geminiUrl, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          systemInstruction: { parts: [{ text: systemPrompt }] },
+          contents: [{ role: "user", parts: [{ text: question }] }],
+          generationConfig: { temperature: 0.2, maxOutputTokens: 512 },
+        }),
+      });
+      if (gemRes.ok) {
+        gemJson = await gemRes.json();
+        usedModel = model;
+        break;
+      }
+    }
+
+    if (!gemJson) {
+      return new Response(JSON.stringify({ ok: false, error: "Gemini models temporarily busy. Please try again." }), {
+        status: 503,
         headers: JSON_HEADERS,
       });
     }
 
-    const gemJson = await gemRes.json();
     const answer =
       gemJson?.candidates?.[0]?.content?.parts?.map((p) => p.text || "").join("").trim() ||
       "Please contact our advisory desk at +91 77440 09295 for details.";
@@ -115,7 +130,7 @@ export async function onRequestPost(context) {
       JSON.stringify({
         ok: true,
         answer,
-        model: "gemini-flash-latest",
+        model: usedModel,
         source: "https://prideworld.city/ai-facts.json",
       }),
       {
