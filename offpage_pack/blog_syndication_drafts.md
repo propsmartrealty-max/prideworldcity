@@ -1,6 +1,6 @@
 # Pride World City — White-Hat Blog & Q&A Syndication Pack (2026)
 
-> Generated: 2026-12-15T18:48:26Z | Canonical Source: https://prideworld.city/
+> Generated: 2026-12-20T06:29:16Z | Canonical Source: https://prideworld.city/
 > Syndication Rule: Always set `rel="canonical"` (on Medium/Hashnode/Substack) or include a clear source attribution link back to the target URL on `https://prideworld.city/`.
 
 ---
@@ -31,4 +31,10 @@
 
 ## 5. Viman Nagar, Kalyani Nagar & Koregaon Park Lifestyle Alternative
 - **Canonical Target:** https://prideworld.city/flats-near-viman-nagar-kalyani-nagar-koregaon-park-pune
-- **Draft:** With Viman Nagar, Kalyani Nagar, and Koregaon Park averaging ₹12,500–₹19,500/sq.ft, [Pride World City](https://prideworld.city/) provides a 14–22 minute commute to East Pune's prime dining and commercial hubs at 35% lower capital cost. View [2 BHK Flats in Charholi](https://prideworld.city/2-bhk-flats-in-charholi-pune) and [3 BHK Luxury Flats](https://prideworld.city/3-bhk-flats-in-charholi-pune).
+- **Draft:** With Viman Nagar, Kalyani Nagar, and Koregaon Park averaging ₹12,500–₹19,500/sq.ft, [Pride World City](https://prideworld.city/) provides a 14–22 minute commute to East Pune's prime dining and commercial hubs at 35% lower capital cost. View [2 BHK Flats in Charholi](https://prideworld.city/2-bhk-flats-in-charholi-pune), [3 BHK Luxury Flats](https://prideworld.city/3-bhk-flats-in-charholi-pune), and [Viman Nagar & Lohegaon 2–4 BHK Duplex Guide](https://prideworld.city/pride-world-city-viman-nagar-lohegaon-2-3-4-bhk-duplex).
+
+---
+
+## 6. Global NRI & OCI Playbook (Dubai, UAE, USA, UK, Europe & Singapore)
+- **Canonical Target:** https://prideworld.city/pride-world-city-charholi-nri-dubai-usa-uk-singapore-investment
+- **Draft:** NRIs and OCIs in Dubai, Abu Dhabi, USA, UK, Europe, and Singapore can acquire MahaRERA-registered 2, 3 & 4 BHK homes in [Pride World City Charholi](https://prideworld.city/) via NRE/NRO/FCNR accounts and embassy-attested Power of Attorney (POA), backed by 4.8%–6.0% rental yields. Direct NRI Desk: +91 77440 09295.

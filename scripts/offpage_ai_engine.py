@@ -32,15 +32,15 @@ NAP = {
     "country": "IN",
     "phone": "+91 77440 09295",
     "website": "https://prideworld.city/",
-    "latitude": "18.6219",
-    "longitude": "73.9553",
+    "latitude": "18.6226969",
+    "longitude": "73.9159102",
     "category": "Real Estate Agency / Integrated Township Advisory",
-    "short_desc": "400-acre integrated mega township in Charholi Budruk, Pune. 1 to 4.5 BHK homes & duplexes from ₹85 Lacs*. 10 mins to Pune Airport.",
+    "short_desc": "400-acre integrated mega township in Charholi Budruk, Pune 412105. 1 to 4.5 BHK homes & duplexes from ₹45L*–₹2.15Cr*. 10 mins to Pune Airport.",
     "long_desc": (
-        "Pride World City (Charholi Budruk, Pune 412105) is a 400-acre master-planned integrated township by Pride Group, "
-        "featuring 11 residential clusters (Valencia, Miami, Wellington, Montreal, Boston Central, Kingsbury, Brooklyn, Manhattan, "
-        "Atlantic, Notting Hill, Long Island, SoHo), Global Indian International School (GIIS), Pride Tech Park, 7-acre central lake, "
-        "and 50,000 sq.ft Club Royale. Residences start from ₹85 Lacs* onwards. MahaRERA registered."
+        "Pride World City (Charholi Budruk / Charoli, Pune 412105) is a 400-acre master-planned integrated township by Pride Purple Group, "
+        "featuring 12 residential & commercial clusters (Valencia, Miami, Wellington, Montreal, Boston Central, Kingsbury, Brooklyn, Manhattan, "
+        "Atlantic, Notting Hill, Long Island, SoHo, Pride Tech Park), Global Indian International School (GIIS), 7-acre central lake, "
+        "and 50,000 sq.ft Club Royale. Helpline: +91 77440 09295. MahaRERA registered."
     ),
 }
 
@@ -155,10 +155,38 @@ def generate():
 
 ## 5. Viman Nagar, Kalyani Nagar & Koregaon Park Lifestyle Alternative
 - **Canonical Target:** {BASE_URL}/flats-near-viman-nagar-kalyani-nagar-koregaon-park-pune
-- **Draft:** With Viman Nagar, Kalyani Nagar, and Koregaon Park averaging ₹12,500–₹19,500/sq.ft, [Pride World City]({BASE_URL}/) provides a 14–22 minute commute to East Pune's prime dining and commercial hubs at 35% lower capital cost. View [2 BHK Flats in Charholi]({BASE_URL}/2-bhk-flats-in-charholi-pune) and [3 BHK Luxury Flats]({BASE_URL}/3-bhk-flats-in-charholi-pune).
+- **Draft:** With Viman Nagar, Kalyani Nagar, and Koregaon Park averaging ₹12,500–₹19,500/sq.ft, [Pride World City]({BASE_URL}/) provides a 14–22 minute commute to East Pune's prime dining and commercial hubs at 35% lower capital cost. View [2 BHK Flats in Charholi]({BASE_URL}/2-bhk-flats-in-charholi-pune), [3 BHK Luxury Flats]({BASE_URL}/3-bhk-flats-in-charholi-pune), and [Viman Nagar & Lohegaon 2–4 BHK Duplex Guide]({BASE_URL}/pride-world-city-viman-nagar-lohegaon-2-3-4-bhk-duplex).
+
+---
+
+## 6. Global NRI & OCI Playbook (Dubai, UAE, USA, UK, Europe & Singapore)
+- **Canonical Target:** {BASE_URL}/pride-world-city-charholi-nri-dubai-usa-uk-singapore-investment
+- **Draft:** NRIs and OCIs in Dubai, Abu Dhabi, USA, UK, Europe, and Singapore can acquire MahaRERA-registered 2, 3 & 4 BHK homes in [Pride World City Charholi]({BASE_URL}/) via NRE/NRO/FCNR accounts and embassy-attested Power of Attorney (POA), backed by 4.8%–6.0% rental yields. Direct NRI Desk: +91 77440 09295.
 """
     with open(synd_path, "w", encoding="utf-8") as fp:
         fp.write(synd_content)
+
+    # 3B. Ready-to-Paste Backlink & Directory Embeds HTML/Markdown Pack
+    embeds_path = os.path.join(OUT_DIR, "backlink_embeds.html")
+    embeds_html = f"""<!-- Pride World City Charholi — Verified Off-Page Anchor & Citation Snippets (123 Pages) -->
+<section>
+  <h2>Pride World City, Charholi Budruk, Pune (412105) — Official Resources</h2>
+  <ul>
+    <li><a href="{BASE_URL}/">Pride World City Charholi 400-Acre Integrated Township</a></li>
+    <li><a href="{BASE_URL}/pride-world-city-valencia-charholi-pune">Pride World City Valencia (New Launch 2 &amp; 3 BHK from ₹92.49L*)</a></li>
+    <li><a href="{BASE_URL}/pride-world-city-wellington-charholi-pune">Pride World City Wellington (7-Acre Lakefront 2 &amp; 3 BHK)</a></li>
+    <li><a href="{BASE_URL}/pride-world-city-miami-charholi-pune">Pride World City Miami (Waterfront Art Deco 2, 3 &amp; 4.5 BHK)</a></li>
+    <li><a href="{BASE_URL}/pride-world-city-montreal-charholi-pune">Pride World City Montreal (Smart Homes &amp; 4 BHK Duplexes)</a></li>
+    <li><a href="{BASE_URL}/pride-world-city-boston-charholi-pune">Pride World City Boston Central (Smart 1 &amp; 2 BHK)</a></li>
+    <li><a href="{BASE_URL}/pride-world-city-charholi-1-bhk-2-bhk-3-bhk-4-bhk-carpet-area-price">1, 2, 3 &amp; 4 BHK RERA Carpet Area &amp; Price List [2026]</a></li>
+    <li><a href="{BASE_URL}/pride-world-city-charholi-nri-dubai-usa-uk-singapore-investment">Global NRI Investment Guide (Dubai, USA, UK, Europe &amp; Singapore)</a></li>
+    <li><a href="{BASE_URL}/pride-world-city-viman-nagar-lohegaon-2-3-4-bhk-duplex">Viman Nagar &amp; Lohegaon 2, 3, 4 BHK &amp; Duplex Guide</a></li>
+    <li><a href="{BASE_URL}/pride-world-city-charholi-contact-number-office-address-site-visit">Sales Office, Coordinates (18.6226969, 73.9159102) &amp; Helpline +91 77440 09295</a></li>
+  </ul>
+</section>
+"""
+    with open(embeds_path, "w", encoding="utf-8") as fp:
+        fp.write(embeds_html)
 
     # 4. YouTube Vlog Scripts & VideoObject Metadata Pack
     vlog_path = os.path.join(OUT_DIR, "youtube_vlog_scripts.md")
@@ -248,6 +276,47 @@ def ping():
     return 0
 
 
+def syndicate():
+    generate()
+    ping()
+    ctx = ssl._create_unverified_context()
+
+    # 3. Ping Cloudflare Edge /api/indexing dispatcher
+    try:
+        cf_req = urllib.request.Request(
+            f"{BASE_URL}/api/indexing",
+            data=b"{}",
+            headers={"Content-Type": "application/json", "Origin": BASE_URL},
+            method="POST",
+        )
+        with urllib.request.urlopen(cf_req, context=ctx, timeout=15) as r:
+            print(f"Cloudflare /api/indexing -> HTTP {r.status}: {r.read().decode()[:160]}")
+    except Exception as e:
+        print(f"Cloudflare /api/indexing skipped: {e}")
+
+    # 4. Ping-O-Matic XML-RPC RSS Syndication Ping
+    xmlrpc = (
+        '<?xml version="1.0"?>'
+        "<methodCall><methodName>weblogUpdates.extendedPing</methodName><params>"
+        "<param><value>Pride World City Charholi Pune</value></param>"
+        f"<param><value>{BASE_URL}/</value></param>"
+        f"<param><value>{BASE_URL}/feed.xml</value></param>"
+        "</params></methodCall>"
+    ).encode("utf-8")
+    try:
+        p_req = urllib.request.Request(
+            "https://rpc.pingomatic.com/",
+            data=xmlrpc,
+            headers={"Content-Type": "text/xml"},
+            method="POST",
+        )
+        with urllib.request.urlopen(p_req, context=ctx, timeout=15) as r:
+            print(f"Ping-O-Matic XML-RPC -> HTTP {r.status}")
+    except Exception as e:
+        print(f"Ping-O-Matic skipped: {e}")
+    return 0
+
+
 def audit():
     ctx = ssl._create_unverified_context()
     endpoints = [
@@ -286,6 +355,8 @@ if __name__ == "__main__":
         sys.exit(ping())
     elif cmd == "audit":
         sys.exit(audit())
+    elif cmd == "syndicate":
+        sys.exit(syndicate())
     else:
-        print("Usage: python3 scripts/offpage_ai_engine.py [generate|ping|audit]")
+        print("Usage: python3 scripts/offpage_ai_engine.py [generate|ping|audit|syndicate]")
         sys.exit(2)
