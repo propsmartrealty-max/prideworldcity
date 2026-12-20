@@ -52,7 +52,9 @@ jobs:
 
       - name: Ping IndexNow (All Sitemap URLs) & WebSub RSS Hub (feed.xml)
         if: success()
-        run: python3 scripts/offpage_ai_engine.py ping
+        env:
+          INDEXING_SECRET: ${{ secrets.INDEXING_SECRET }}
+        run: python3 scripts/offpage_ai_engine.py syndicate
 
       - name: Google Search Console Sitemaps & Indexing API Sync
         if: success()

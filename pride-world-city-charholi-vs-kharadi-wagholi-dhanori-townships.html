@@ -256,6 +256,31 @@
 
     </div>
   </section>
+  
+  <section class="section" style="padding-top: 0;">
+    <div class="container" style="max-width: 960px;">
+      <div id="pwcGeminiAdvisor" style="background: var(--bg-card, #fff); border: 1px solid rgba(184, 134, 11, 0.3); border-radius: 14px; padding: 1.5rem;">
+        <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.5rem;">
+          <i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true" style="color: var(--accent-gold);"></i>
+          <h2 style="margin: 0; font-size: 1.2rem; color: var(--text-main);">Ask Pride World City AI Advisor (Powered by Gemini)</h2>
+        </div>
+        <p style="margin: 0 0 1rem; font-size: 0.9rem; color: var(--text-muted);">
+          Get instant, MahaRERA-grounded answers on 1–4 BHK pricing, Valencia/Wellington/Miami/Montreal/Boston clusters, Viman Nagar/Airport commute, or NRI buying.
+        </p>
+        <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.85rem;">
+          <button type="button" class="silo-link-chip pwc-gemini-chip" data-question="What is the starting price and MahaRERA ID of Valencia?">Valencia Price &amp; RERA</button>
+          <button type="button" class="silo-link-chip pwc-gemini-chip" data-question="Compare 2 BHK vs 3 BHK prices across Pride World City Charholi">2 BHK vs 3 BHK</button>
+          <button type="button" class="silo-link-chip pwc-gemini-chip" data-question="How can NRIs from Dubai, USA, UK or Singapore buy in Pride World City?">NRI Buying Process</button>
+        </div>
+        <form id="pwcGeminiForm" style="display: flex; gap: 0.65rem; flex-wrap: wrap;">
+          <label for="pwcGeminiInput" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);">Ask a question about Pride World City Charholi</label>
+          <input id="pwcGeminiInput" type="text" maxlength="500" placeholder="Ask about prices, floor plans, possession dates, or connectivity…" style="flex: 1 1 240px; padding: 0.75rem 1rem; border-radius: 8px; border: 1px solid var(--border-subtle, #cbd5e1); font-size: 0.92rem;" />
+          <button type="submit" id="pwcGeminiSubmit" class="btn btn-gold" style="padding: 0.75rem 1.35rem;">Ask Gemini AI</button>
+        </form>
+        <div id="pwcGeminiAnswer" role="status" aria-live="polite" style="margin-top: 0.9rem; font-size: 0.9rem; line-height: 1.65; color: var(--text-muted); white-space: pre-line;"></div>
+      </div>
+    </div>
+  </section>
   </main>
   <footer class="site-footer" style="border-top: 1px solid var(--border-subtle); padding: 2.5rem 0; background: var(--bg-secondary);">
     <div class="container">
@@ -278,5 +303,6 @@
     </div>
   </footer>
   <script src="/js/analytics.min.js?v=20261203a" defer></script>
+  <script src="/js/gemini-advisor.min.js?v=20261220a" defer></script>
 </body>
 </html>

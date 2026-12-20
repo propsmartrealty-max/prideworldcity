@@ -283,10 +283,14 @@ def syndicate():
 
     # 3. Ping Cloudflare Edge /api/indexing dispatcher
     try:
+        cf_headers = {"Content-Type": "application/json", "Origin": BASE_URL}
+        idx_secret = os.environ.get("INDEXING_SECRET", "").strip()
+        if idx_secret:
+            cf_headers["Authorization"] = f"Bearer {idx_secret}"
         cf_req = urllib.request.Request(
             f"{BASE_URL}/api/indexing",
             data=b"{}",
-            headers={"Content-Type": "application/json", "Origin": BASE_URL},
+            headers=cf_headers,
             method="POST",
         )
         with urllib.request.urlopen(cf_req, context=ctx, timeout=15) as r:
