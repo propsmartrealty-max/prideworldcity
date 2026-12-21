@@ -4,12 +4,15 @@
  * and network-only bypass for /api/ and /cdn-cgi/ endpoints.
  */
 
-const CACHE_NAME = "pwc-shell-v20261213";
+const CACHE_NAME = "pwc-shell-v20261221";
 const CORE_SHELL = [
   "/",
+  "/articles",
+  "/faq",
   "/css/style.min.css",
   "/css/masterplan.min.css",
   "/js/analytics.min.js",
+  "/js/gemini-advisor.min.js",
   "/site.webmanifest",
   "/404.html"
 ];
