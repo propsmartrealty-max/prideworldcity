@@ -130,6 +130,19 @@ def fetch_gsc_top_queries(limit: int = 10) -> list[dict]:
         return []
 
 
+def check_edge_endpoints() -> dict:
+    ctx = ssl._create_unverified_context()
+    out = {}
+    for ep in ("https://prideworld.city/api/health", "https://prideworld.city/api/ask"):
+        try:
+            req = urllib.request.Request(ep, headers={"User-Agent": "PWC-CI-HealthCheck/1.0"})
+            with urllib.request.urlopen(req, context=ctx, timeout=15) as r:
+                out[ep] = json.loads(r.read().decode("utf-8"))
+        except Exception as e:
+            out[ep] = {"ok": False, "error": str(e)}
+    return out
+
+
 def main() -> int:
     pages = [
         extract_page_summary(p)
@@ -149,6 +162,7 @@ def main() -> int:
         print("GEMINI_API_KEY not set; skipping Gemini API SEO review.")
         return 0
 
+    edge_status = check_edge_endpoints()
     gsc_rows = fetch_gsc_top_queries(10)
     sample = flagged[:5] if flagged else pages[:5]
     prompt = (
@@ -156,10 +170,17 @@ def main() -> int:
         f"We scanned all {len(pages)} HTML5 pages on https://prideworld.city/ (flagged={len(flagged)}, gsc_rows={len(gsc_rows)}). "
         f"Audit these pages (and any GSC query/CTR rows) for Pride World City keyword dominance (Valencia, Wellington, Miami, Montreal, Boston, Kingsbury, Brooklyn, Manhattan, Atlantic, SOHO, 1-4 BHK, Duplex, Viman Nagar, Lohegaon Airport, Kharadi EON IT Park, NRI Dubai/USA/UK/SG) "
         f"and give 5 concise bullet points on Google SERP #1 readiness, E-E-A-T, and CTR optimization:\n"
-        + json.dumps({"pages": sample, "gsc_top_queries": gsc_rows}, indent=2)
+        + json.dumps({"pages": sample, "gsc_top_queries": gsc_rows, "edge_health": edge_status}, indent=2)
     )
     model, report = call_gemini(api_key, prompt)
-    output = f"### Gemini SEO & Indexing Audit (`{model}`)\n- Scanned: **{len(pages)}** HTML5 pages (`flagged={len(flagged)}`)\n\n{report}\n"
+    health_ok = edge_status.get("https://prideworld.city/api/health", {}).get("ok")
+    ask_ok = edge_status.get("https://prideworld.city/api/ask", {}).get("configured")
+    output = (
+        f"### Gemini SEO & Indexing Audit (`{model}`)\n"
+        f"- Scanned: **{len(pages)}** HTML5 pages (`flagged={len(flagged)}`)\n"
+        f"- Cloudflare Edge `/api/health`: `ok={health_ok}` | Gemini `/api/ask`: `configured={ask_ok}`\n\n"
+        f"{report}\n"
+    )
     print(output)
 
     summary_path = os.environ.get("GITHUB_STEP_SUMMARY", "").strip()
