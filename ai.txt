@@ -6,6 +6,7 @@ Allow: /llms.txt
 Allow: /llms-full.txt
 Allow: /ai-facts.json
 Allow: /api/facts
+Allow: /api/ask
 Allow: /openapi.json
 Allow: /.well-known/ai-plugin.json
 Allow: /feed.xml
