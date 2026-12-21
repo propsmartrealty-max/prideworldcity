@@ -339,6 +339,7 @@ def audit():
         f"{BASE_URL}/ai-facts.json",
         f"{BASE_URL}/api/facts",
         f"{BASE_URL}/api/indexing",
+        f"{BASE_URL}/api/health",
         f"{BASE_URL}/llms.txt",
         f"{BASE_URL}/llms-full.txt",
         f"{BASE_URL}/ai.txt",
