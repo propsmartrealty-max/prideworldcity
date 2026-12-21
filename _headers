@@ -232,3 +232,10 @@
   Cache-Control: public, max-age=1800, stale-while-revalidate=3600
   X-Robots-Tag: noindex, follow
   Access-Control-Allow-Origin: *
+
+# Video Sitemap
+/video-sitemap.xml
+  Content-Type: application/xml; charset=UTF-8
+  Cache-Control: public, max-age=86400, stale-while-revalidate=3600
+  X-Robots-Tag: noindex, follow
+  Access-Control-Allow-Origin: *

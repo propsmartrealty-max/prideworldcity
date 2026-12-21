@@ -333,6 +333,7 @@ def audit():
         f"{BASE_URL}/sitemap.xml",
         f"{BASE_URL}/image-sitemap.xml",
         f"{BASE_URL}/news-sitemap.xml",
+        f"{BASE_URL}/video-sitemap.xml",
         f"{BASE_URL}/google-shopping-feed.xml",
         f"{BASE_URL}/pride-world-city-locations.kml",
         f"{BASE_URL}/ai-facts.json",

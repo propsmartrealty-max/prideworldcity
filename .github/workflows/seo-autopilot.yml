@@ -46,7 +46,7 @@ jobs:
         run: |
           python3 -c '
           import json, pathlib, xml.etree.ElementTree as ET
-          for xf in ["sitemap.xml", "sitemap_index.xml", "news-sitemap.xml", "image-sitemap.xml", "feed.xml", "google-shopping-feed.xml"]:
+          for xf in ["sitemap.xml", "sitemap_index.xml", "news-sitemap.xml", "image-sitemap.xml", "video-sitemap.xml", "feed.xml", "google-shopping-feed.xml"]:
               ET.parse(xf)
           for jf in ["feed.json", "ai-facts.json", "site.webmanifest", "speculation.json"]:
               json.loads(pathlib.Path(jf).read_text(encoding="utf-8"))

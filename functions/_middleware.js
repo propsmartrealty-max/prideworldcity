@@ -194,6 +194,7 @@ export async function onRequest(context) {
       url.pathname === "/sitemap_index.xml" ||
       url.pathname === "/news-sitemap.xml" ||
       url.pathname === "/image-sitemap.xml" ||
+      url.pathname === "/video-sitemap.xml" ||
       url.pathname === "/llms.txt" ||
       url.pathname === "/llms-full.txt" ||
       url.pathname === "/ai-facts.json")

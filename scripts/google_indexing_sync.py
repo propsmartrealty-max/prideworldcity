@@ -31,6 +31,7 @@ SITEMAPS = [
     "https://prideworld.city/sitemap.xml",
     "https://prideworld.city/image-sitemap.xml",
     "https://prideworld.city/news-sitemap.xml",
+    "https://prideworld.city/video-sitemap.xml",
     "https://prideworld.city/feed.xml",
 ]
 SM_NS = "{http://www.sitemaps.org/schemas/sitemap/0.9}"

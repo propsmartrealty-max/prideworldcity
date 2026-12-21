@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
+  <url>
+    <loc>https://prideworld.city/pride-world-city-sample-flat-virtual-tour</loc>
+    <video:video>
+      <video:thumbnail_loc>https://prideworld.city/assets/images/Scene_01_aerial-view.webp</video:thumbnail_loc>
+      <video:title>Pride World City Charholi Pune — 400-Acre Township &amp; Sample Flat Virtual Walkthrough [2026]</video:title>
+      <video:description>Interactive 360-degree virtual walkthrough covering Pride Valencia, Miami, Wellington, Montreal 4 BHK Duplexes, Club Royale, and the 7-acre central lake at Pride World City, Charholi Budruk, Pune.</video:description>
+      <video:player_loc>https://prideworld.city/pride-world-city-sample-flat-virtual-tour</video:player_loc>
+      <video:duration>270</video:duration>
+      <video:publication_date>2026-12-04T18:00:00+05:30</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:live>no</video:live>
+    </video:video>
+  </url>
+</urlset>
