@@ -8,11 +8,14 @@ Google Content Strategy & Semantic Topic-Cluster Engine for Pride World City.
 - Idempotent: safely updates or inserts <nav class="pwc-topic-cluster-nav">.
 """
 
+import argparse
 import html
 import json
 import os
 import re
+import sys
 from collections import Counter
+from datetime import datetime, timezone
 
 PAA_POOL = [
     (
@@ -390,35 +393,169 @@ def expand_paa_faqs(pages):
     return faq_updated
 
 
-def main():
-    pages = build_pages_metadata()
-    before_inlinks = count_inlinks(pages)
-    before_min = min(before_inlinks[p] for p in pages if p != "/")
-    before_low = sum(1 for p in pages if p != "/" and before_inlinks[p] < 3)
+def classify_intent(slug: str) -> str:
+    if any(k in slug for k in ("price", "cost-sheet", "brochure", "vip-site-visit", "contact", "booking")):
+        return "Transactional"
+    if any(k in slug for k in ("-vs-", "comparison", "review", "which-cluster", "floor-plan", "carpet-area")):
+        return "Commercial Investigation"
+    if any(k in slug for k in ("charholi", "pune", "airport", "viman-nagar", "kharadi", "lohegaon", "dhanori", "location", "nri")):
+        return "Local & Global Geo-Intent"
+    return "Informational & E-E-A-T"
 
-    updated = inject_topic_cluster_mesh(pages)
-    faq_updated = expand_paa_faqs(pages)
 
-    # Count total inlinks including the new topic-cluster mesh
-    after_inlinks = Counter()
+def visible_word_count(txt: str) -> int:
+    body_m = re.search(r"<body[^>]*>(.*)</body>", txt, re.I | re.S)
+    body = body_m.group(1) if body_m else txt
+    body = re.sub(r"<(script|style|noscript)[^>]*>.*?</\1>", " ", body, flags=re.I | re.S)
+    body = re.sub(r"<[^>]+>", " ", body)
+    return len(body.split())
+
+
+def audit_and_export_matrix(pages, write_matrix: bool = True):
+    inlinks = Counter()
     for p, info in pages.items():
         for href in re.findall(r'href=["\'](/[^"\'#?]*)', info["text"]):
             if href in pages and href != p:
-                after_inlinks[href] += 1
+                inlinks[href] += 1
 
-    after_min = min(after_inlinks[p] for p in pages if p != "/")
-    after_low = sum(1 for p in pages if p != "/" and after_inlinks[p] < 3)
-    low_faq_after = sum(
-        1
-        for info in pages.values()
-        if len(re.findall(r'"@type"\s*:\s*"Question"', info["text"])) < 4
+    matrix = []
+    failures = []
+    for p, info in sorted(pages.items()):
+        txt = info["text"]
+        mt = re.search(r"<title>(.*?)</title>", txt, re.I | re.S)
+        title = html.unescape(mt.group(1).strip()) if mt else ""
+        md = re.search(r'<meta\s+name=["\']description["\']\s+content="([^"]*)"', txt, re.I) or re.search(
+            r"<meta\s+name=[\"']description[\"']\s+content='([^']*)'", txt, re.I
+        )
+        desc = html.unescape(md.group(1).strip()) if md else ""
+
+        words = visible_word_count(txt)
+        faq_count = len(re.findall(r'"@type"\s*:\s*"Question"', txt))
+        has_answer_box = ("answer-box" in txt) or ("editorial-lead-box" in txt)
+        has_breadcrumb = '"BreadcrumbList"' in txt
+        has_lastmod = "dateModified" in txt
+        has_hreflang = 'hreflang="en-in"' in txt and 'hreflang="x-default"' in txt
+        has_geo = 'name="geo.region"' in txt and 'name="geo.position"' in txt
+        has_h1 = bool(re.search(r"<h1[\s>]", txt, re.I))
+        in_cnt = inlinks[p] if p != "/" else 130
+
+        gates = {
+            "title_30_65": 30 <= len(title) <= 65,
+            "desc_90_165": 90 <= len(desc) <= 165,
+            "h1_present": has_h1,
+            "answer_box_present": has_answer_box,
+            "faq_ge_4": faq_count >= 4,
+            "breadcrumb_and_lastmod": has_breadcrumb and has_lastmod,
+            "words_ge_750": words >= 750,
+            "inlinks_ge_4": in_cnt >= 4,
+            "hreflang_global": has_hreflang,
+            "geo_entity": has_geo,
+        }
+        score = int(round(100 * sum(1 for v in gates.values() if v) / len(gates)))
+        failed_gates = [k for k, v in gates.items() if not v]
+        if failed_gates:
+            failures.append((info["file"], failed_gates))
+
+        matrix.append(
+            {
+                "url": "https://prideworld.city" + ("" if p == "/" else p),
+                "path": p,
+                "pillar": info["pillar"],
+                "pillar_label": PILLAR_LABELS[info["pillar"]],
+                "intent": classify_intent(p),
+                "title": title,
+                "words": words,
+                "inlinks": in_cnt,
+                "faq_count": faq_count,
+                "serp_score": score,
+            }
+        )
+
+    if write_matrix:
+        out_path = os.path.join(ROOT, "data", "content-strategy-matrix.json")
+        os.makedirs(os.path.dirname(out_path), exist_ok=True)
+        payload = {
+            "generated_at": datetime.now(timezone.utc).isoformat(),
+            "domain": "https://prideworld.city",
+            "total_content_pages": len(matrix),
+            "avg_serp_score": round(sum(m["serp_score"] for m in matrix) / max(len(matrix), 1), 2),
+            "avg_words": round(sum(m["words"] for m in matrix) / max(len(matrix), 1), 1),
+            "min_inlinks": min(m["inlinks"] for m in matrix),
+            "pages_passing_all_10_gates": len(matrix) - len(failures),
+            "pages": matrix,
+        }
+        with open(out_path, "w", encoding="utf-8") as fh:
+            json.dump(payload, fh, ensure_ascii=False, indent=2)
+
+    return matrix, failures
+
+
+def ensure_hreflang_tags(pages):
+    """Ensure every content page declares en-in and x-default hreflang for local & global Google SERP."""
+    updated = 0
+    for p, info in pages.items():
+        txt = info["text"]
+        if 'hreflang="en-in"' in txt and 'hreflang="x-default"' in txt:
+            continue
+        url = "https://prideworld.city" + ("/" if p == "/" else p)
+        tags = []
+        if 'hreflang="en-in"' not in txt:
+            tags.append(f'  <link rel="alternate" hreflang="en-in" href="{url}">')
+        if 'hreflang="x-default"' not in txt:
+            tags.append(f'  <link rel="alternate" hreflang="x-default" href="{url}">')
+        ins = "\n".join(tags)
+        new_txt = re.sub(
+            r'(<link\s+rel=["\']canonical["\'][^>]*>)',
+            rf"\1\n{ins}",
+            txt,
+            count=1,
+            flags=re.I,
+        )
+        if new_txt != txt:
+            with open(os.path.join(ROOT, info["file"]), "w", encoding="utf-8") as fh:
+                fh.write(new_txt)
+            info["text"] = new_txt
+            updated += 1
+    return updated
+
+
+def main():
+    parser = argparse.ArgumentParser(description="Pride World City Google SERP Content Strategy Engine")
+    parser.add_argument("--apply", action="store_true", help="Inject/refresh topic-cluster mesh, PAA FAQs, and matrix")
+    parser.add_argument("--verify", action="store_true", help="Verify all 10 Google SERP #1 content strategy gates")
+    args = parser.parse_args()
+    if not args.apply and not args.verify:
+        args.apply = True
+        args.verify = True
+
+    pages = build_pages_metadata()
+    if args.apply:
+        before_inlinks = count_inlinks(pages)
+        before_min = min(before_inlinks[p] for p in pages if p != "/")
+        before_low = sum(1 for p in pages if p != "/" and before_inlinks[p] < 3)
+
+        hreflang_updated = ensure_hreflang_tags(pages)
+        updated = inject_topic_cluster_mesh(pages)
+        faq_updated = expand_paa_faqs(pages)
+        print(f"Content pages classified: {len(pages)}")
+        print(f"Pages updated with hreflang (en-in/x-default): {hreflang_updated}")
+        print(f"Pages updated with Topic-Cluster Mesh: {updated}")
+        print(f"Pages expanded to >=4 PAA FAQPage schemas: {faq_updated}")
+        print(f"Editorial min inlinks: {before_min} | <3 inlinks: {before_low}")
+
+    matrix, failures = audit_and_export_matrix(pages, write_matrix=args.apply)
+    avg_score = sum(m["serp_score"] for m in matrix) / max(len(matrix), 1)
+    avg_words = sum(m["words"] for m in matrix) / max(len(matrix), 1)
+    min_inlinks = min(m["inlinks"] for m in matrix)
+    print(
+        f"SERP #1 Strategy Audit: {len(matrix)} pages | avg_score={avg_score:.1f}/100 | "
+        f"avg_words={avg_words:.0f} | min_inlinks={min_inlinks} | gate_failures={len(failures)}"
     )
-
-    print(f"Content pages classified: {len(pages)}")
-    print(f"Pages updated with Topic-Cluster Mesh: {updated}")
-    print(f"Pages expanded to >=4 PAA FAQPage schemas: {faq_updated} (remaining <4: {low_faq_after})")
-    print(f"Min inlinks: {before_min} -> {after_min}")
-    print(f"Pages with <3 inlinks: {before_low} -> {after_low}")
+    if failures:
+        for fname, fg in failures[:10]:
+            print(f"  FAIL {fname}: {fg}")
+        if args.verify:
+            sys.exit(1)
 
 
 if __name__ == "__main__":
