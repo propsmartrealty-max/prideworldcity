@@ -243,3 +243,10 @@
   Cache-Control: public, max-age=86400, stale-while-revalidate=3600
   X-Robots-Tag: noindex, follow
   Access-Control-Allow-Origin: *
+
+# 404 Error Page — Prevent Indexing
+/404
+  X-Robots-Tag: noindex, nofollow
+
+/404.html
+  X-Robots-Tag: noindex, nofollow

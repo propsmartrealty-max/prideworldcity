@@ -57,10 +57,16 @@ Allow: /speculation.json
 Allow: /sw.js
 Allow: /google9xKf_BSnoDkWuk8Z7DlA5KdU0-tidOeoI4TO_zasd2s.html
 Disallow: /scratch/
+Disallow: /scripts/
+Disallow: /functions/
 Disallow: /*.py$
 Disallow: /private/
+Disallow: /404
 Disallow: /api/lead
 Disallow: /api/geo
+Disallow: /api/ask
+Disallow: /api/indexing
+Disallow: /api/health
 
 # ── 2. Google AI, Extended & Structured Data Crawlers ───────────────────────
 User-agent: Google-Extended
@@ -85,10 +91,16 @@ Allow: /news-sitemap.xml
 Allow: /video-sitemap.xml
 Allow: /api/facts
 Disallow: /scratch/
+Disallow: /scripts/
+Disallow: /functions/
 Disallow: /*.py$
 Disallow: /private/
+Disallow: /404
 Disallow: /api/lead
 Disallow: /api/geo
+Disallow: /api/ask
+Disallow: /api/indexing
+Disallow: /api/health
 
 # ── 3. Bing & Microsoft Crawlers ────────────────────────────────────────────
 User-agent: Bingbot
@@ -254,10 +266,16 @@ Allow: /ai-facts.json
 Allow: /google-shopping-feed.xml
 Allow: /api/facts
 Disallow: /scratch/
+Disallow: /scripts/
+Disallow: /functions/
 Disallow: /*.py$
 Disallow: /private/
+Disallow: /404
 Disallow: /api/lead
 Disallow: /api/geo
+Disallow: /api/ask
+Disallow: /api/indexing
+Disallow: /api/health
 
 # ── Sitemap Declarations ─────────────────────────────────────────────────────
 Sitemap: https://prideworld.city/sitemap_index.xml

@@ -25,6 +25,12 @@ export async function onRequest(context) {
     let needsRedirect = isWww || url.protocol !== "https:";
     let pathname = url.pathname;
 
+    // Collapse duplicate slashes (e.g., //valencia -> /valencia)
+    if (pathname.includes("//")) {
+      pathname = pathname.replace(/\/{2,}/g, "/");
+      needsRedirect = true;
+    }
+
     // Normalize non-root trailing slashes (skip /api/* and /.well-known/*)
     if (
       pathname.length > 1 &&
@@ -36,12 +42,35 @@ export async function onRequest(context) {
       needsRedirect = true;
     }
 
-    // Normalize /index, /index.html, and .html to clean canonical URLs in a single 301 hop
-    if (pathname === "/index" || pathname === "/index.html") {
+    // Normalize /index, /index.html, /index.php, /default.html, /home, and .html to clean canonical URLs in a single 301 hop
+    const lowerPath = pathname.toLowerCase();
+    if (
+      lowerPath === "/index" ||
+      lowerPath === "/index.html" ||
+      lowerPath === "/index.htm" ||
+      lowerPath === "/index.php" ||
+      lowerPath === "/default.html" ||
+      lowerPath === "/default.htm" ||
+      lowerPath === "/home"
+    ) {
       pathname = "/";
       needsRedirect = true;
     } else if (pathname.endsWith(".html") && pathname !== VERIFICATION_HTML) {
       pathname = pathname.slice(0, -5);
+      needsRedirect = true;
+    }
+
+    // Normalize uppercase characters on extensionless page routes (preserve static assets, APIs, .well-known, and verification file)
+    const isStaticOrApi =
+      pathname.startsWith("/assets/") ||
+      pathname.startsWith("/css/") ||
+      pathname.startsWith("/js/") ||
+      pathname.startsWith("/data/") ||
+      pathname.startsWith("/api/") ||
+      pathname.startsWith("/.well-known/") ||
+      pathname === VERIFICATION_HTML;
+    if (!isStaticOrApi && /[A-Z]/.test(pathname)) {
+      pathname = pathname.toLowerCase();
       needsRedirect = true;
     }
 
@@ -105,7 +134,9 @@ export async function onRequest(context) {
     newHeaders.set("Server-Timing", 'pwc-edge;desc="Cloudflare Edge HTMLRewriter";dur=1');
     newHeaders.set(
       "X-Robots-Tag",
-      "all, index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1"
+      cleanPath === "/404"
+        ? "noindex, nofollow"
+        : "all, index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1"
     );
     newHeaders.set("X-Content-Type-Options", "nosniff");
     newHeaders.set("Referrer-Policy", "strict-origin-when-cross-origin");
