@@ -42,6 +42,9 @@ jobs:
       - name: Run Google SERP #1 Content Strategy Verification (10 Gates)
         run: python3 scripts/content_strategy_engine.py --verify
 
+      - name: Run Edge Middleware Unit Tests
+        run: node --test tests/middleware.test.mjs
+
       - name: Run 10-Year Google Anti-Spam, E-E-A-T & CWV Policy Guard
         run: python3 scripts/google_policy_guard.py --psi
 

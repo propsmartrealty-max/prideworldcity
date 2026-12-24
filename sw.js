@@ -4,15 +4,15 @@
  * and network-only bypass for /api/ and /cdn-cgi/ endpoints.
  */
 
-const CACHE_NAME = "pwc-shell-v20261221";
+const CACHE_NAME = "pwc-shell-v20261224";
 const CORE_SHELL = [
   "/",
   "/articles",
   "/faq",
-  "/css/style.min.css",
-  "/css/masterplan.min.css",
-  "/js/analytics.min.js",
-  "/js/gemini-advisor.min.js",
+  "/css/style.min.css?v=20261202f",
+  "/css/masterplan.min.css?v=20261202f",
+  "/js/analytics.min.js?v=20261203a",
+  "/js/gemini-advisor.min.js?v=20261220a",
   "/site.webmanifest",
   "/404.html"
 ];
@@ -68,7 +68,7 @@ self.addEventListener("fetch", (event) => {
   // Stale-while-revalidate for static assets
   if (/\.(?:css|js|webp|jpe?g|png|svg|woff2|ico|json)$/i.test(url.pathname)) {
     event.respondWith(
-      caches.match(request).then((cached) => {
+      caches.match(request, { ignoreSearch: true }).then((cached) => {
         const networkFetch = fetch(request)
           .then((response) => {
             if (response && response.ok) {
