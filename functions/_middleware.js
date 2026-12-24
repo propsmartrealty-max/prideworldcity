@@ -116,18 +116,21 @@ export async function onRequest(context) {
     const cleanPath = url.pathname === "/index.html" ? "/" : url.pathname;
     const newHeaders = new Headers(response.headers);
 
-    // Authoritative HTTP Link canonical, feeds, sitemaps, AI grounding & Early Hints preload
-    newHeaders.append("Link", `<https://prideworld.city${cleanPath}>; rel="canonical"`);
-    newHeaders.append("Link", `</sitemap_index.xml>; rel="sitemap"; type="application/xml"`);
-    newHeaders.append("Link", `</feed.xml>; rel="alternate"; type="application/rss+xml"`);
-    newHeaders.append("Link", `</feed.json>; rel="alternate"; type="application/feed+json"`);
-    newHeaders.append("Link", `</llms.txt>; rel="alternate"; type="text/plain"`);
-    newHeaders.append("Link", `</ai-facts.json>; rel="alternate"; type="application/json"`);
-    newHeaders.append("Link", `</css/style.min.css?v=20261202f>; rel=preload; as=style`);
-    newHeaders.append("Link", `</js/analytics.min.js?v=20261203a>; rel=preload; as=script`);
-    if (cleanPath === "/") {
-      newHeaders.append("Link", `</css/masterplan.min.css?v=20261202f>; rel=preload; as=style`);
-    }
+    // Authoritative HTTP Link canonical, feeds, sitemaps, AI grounding & Early Hints preload (set replaces _headers to avoid duplicates)
+    newHeaders.set(
+      "Link",
+      [
+        `<https://prideworld.city${cleanPath}>; rel="canonical"`,
+        `</sitemap_index.xml>; rel="sitemap"; type="application/xml"`,
+        `</feed.xml>; rel="alternate"; type="application/rss+xml"`,
+        `</feed.json>; rel="alternate"; type="application/feed+json"`,
+        `</llms.txt>; rel="alternate"; type="text/plain"`,
+        `</ai-facts.json>; rel="alternate"; type="application/json"`,
+        `</css/style.min.css?v=20261202f>; rel=preload; as=style`,
+        `</js/analytics.min.js?v=20261203a>; rel=preload; as=script`,
+        ...(cleanPath === "/" ? [`</css/masterplan.min.css?v=20261202f>; rel=preload; as=style`] : [])
+      ].join(", ")
+    );
     newHeaders.set("Speculation-Rules", '"/speculation.json"');
     newHeaders.set("Accept-CH", "DPR, Viewport-Width, Width");
     newHeaders.set("Vary", "Accept-Encoding");
@@ -212,6 +215,17 @@ export async function onRequest(context) {
       );
 
     return transformed;
+  }
+
+  // Enforce single clean X-Robots-Tag on robots.txt and API endpoints (prevent duplicate _headers)
+  if (isApex && (url.pathname === "/robots.txt" || url.pathname.startsWith("/api/"))) {
+    const cleanHeaders = new Headers(response.headers);
+    cleanHeaders.set("X-Robots-Tag", url.pathname === "/api/facts" ? "all, index, follow" : "noindex, nofollow");
+    return new Response(response.body, {
+      status: response.status,
+      statusText: response.statusText,
+      headers: cleanHeaders
+    });
   }
 
   // Edge-hardened headers for Googlebot / AI Fetcher Feeds & Sitemaps

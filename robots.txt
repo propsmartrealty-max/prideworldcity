@@ -61,12 +61,6 @@ Disallow: /scripts/
 Disallow: /functions/
 Disallow: /*.py$
 Disallow: /private/
-Disallow: /404
-Disallow: /api/lead
-Disallow: /api/geo
-Disallow: /api/ask
-Disallow: /api/indexing
-Disallow: /api/health
 
 # ── 2. Google AI, Extended & Structured Data Crawlers ───────────────────────
 User-agent: Google-Extended
@@ -95,12 +89,6 @@ Disallow: /scripts/
 Disallow: /functions/
 Disallow: /*.py$
 Disallow: /private/
-Disallow: /404
-Disallow: /api/lead
-Disallow: /api/geo
-Disallow: /api/ask
-Disallow: /api/indexing
-Disallow: /api/health
 
 # ── 3. Bing & Microsoft Crawlers ────────────────────────────────────────────
 User-agent: Bingbot
@@ -249,7 +237,6 @@ Allow: /
 
 # ── 10. All Other Bots — Default Allow (Google Standards Compliant) ─────────
 User-agent: *
-Content-Signal: ai-train=yes, search=yes, ai-input=yes
 Allow: /
 Allow: /assets/
 Allow: /css/
@@ -270,12 +257,6 @@ Disallow: /scripts/
 Disallow: /functions/
 Disallow: /*.py$
 Disallow: /private/
-Disallow: /404
-Disallow: /api/lead
-Disallow: /api/geo
-Disallow: /api/ask
-Disallow: /api/indexing
-Disallow: /api/health
 
 # ── Sitemap Declarations ─────────────────────────────────────────────────────
 Sitemap: https://prideworld.city/sitemap_index.xml
