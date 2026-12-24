@@ -90,4 +90,8 @@ test("Sets authoritative Link canonical without duplicates on 200 HTML", async (
     res.headers.get("x-robots-tag"),
     "all, index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1"
   );
+  assert.equal(
+    res.headers.get("cdn-cache-control"),
+    "public, max-age=300, stale-while-revalidate=3600"
+  );
 });

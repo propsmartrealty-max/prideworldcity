@@ -134,6 +134,8 @@ export async function onRequest(context) {
     newHeaders.set("Speculation-Rules", '"/speculation.json"');
     newHeaders.set("Accept-CH", "DPR, Viewport-Width, Width");
     newHeaders.set("Vary", "Accept-Encoding");
+    newHeaders.set("CDN-Cache-Control", "public, max-age=300, stale-while-revalidate=3600");
+    newHeaders.set("Cloudflare-CDN-Cache-Control", "public, max-age=300, stale-while-revalidate=3600");
     newHeaders.set("Server-Timing", 'pwc-edge;desc="Cloudflare Edge HTMLRewriter";dur=1');
     newHeaders.set(
       "X-Robots-Tag",
