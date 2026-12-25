@@ -581,6 +581,65 @@ def inject_infra_master_matrix(pages):
     return updated
 
 
+def inject_editorial_keyword_matrix(pages):
+    """Inject a strategic Pride World City, Charholi cluster & keyword matrix across non-infra article/guide/cluster pages."""
+    editorial_block = (
+        '\n  <section class="pwc-strategic-keyword-hub" aria-label="Pride World City Charholi Complete Ecosystem" '
+        'style="max-width:960px;margin:0 auto 1.5rem;padding:1.35rem 1.5rem;background:#fff;border:1px solid #e2e8f0;border-radius:12px;">\n'
+        '    <div style="font-size:0.78rem;text-transform:uppercase;letter-spacing:0.06em;color:#b45309;font-weight:700;margin-bottom:0.3rem;">Pride World City, Charholi &bull; Complete Township Guide</div>\n'
+        '    <h2 style="font-size:1.2rem;margin:0 0 0.75rem;color:#0f172a;">Pride World City Pune: Clusters, 1–4.5 BHK Homes &amp; Micro-Market Matrix [2026]</h2>\n'
+        '    <p style="margin:0 0 1rem;color:#475569;font-size:0.93rem;line-height:1.65;">Spanning 400 acres in <strong>Charholi Budruk (Charoli), Pune 412105</strong> by Pride Purple Group, <strong>Pride World City</strong> serves homebuyers and NRI investors seeking 1 BHK, 2 BHK, 3 BHK, 4 BHK duplexes, and 4.5 BHK sky villas near <strong>Pune Airport, Viman Nagar, Lohegaon, and Kharadi EON IT Park</strong>.</p>\n'
+        '    <div style="overflow-x:auto;margin-bottom:1rem;">\n'
+        '      <table style="width:100%;border-collapse:collapse;font-size:0.88rem;text-align:left;">\n'
+        '        <thead><tr style="background:#0f172a;color:#fff;"><th style="padding:10px 12px;">Buyer Segment / Search Intent</th><th style="padding:10px 12px;">Recommended Pride World City Clusters</th><th style="padding:10px 12px;">Key Configurations &amp; Positioning</th></tr></thead>\n'
+        '        <tbody>\n'
+        '          <tr style="border-bottom:1px solid #e2e8f0;"><td style="padding:10px 12px;font-weight:600;">Flagship New Launch &amp; Lakefront</td><td style="padding:10px 12px;"><a href="/valencia" style="color:#0f172a;font-weight:600;">Valencia</a> &bull; <a href="/wellington" style="color:#0f172a;font-weight:600;">Wellington</a> &bull; <a href="/miami" style="color:#0f172a;font-weight:600;">Miami</a></td><td style="padding:10px 12px;">2 BHK, 3 BHK &amp; 4.5 BHK Sky Villas facing 7-Acre Lake &amp; Club Royale</td></tr>\n'
+        '          <tr style="border-bottom:1px solid #e2e8f0;"><td style="padding:10px 12px;font-weight:600;">Duplexes &amp; Luxury Sky Villas</td><td style="padding:10px 12px;"><a href="/montreal" style="color:#0f172a;font-weight:600;">Montreal</a> &bull; <a href="/long-island" style="color:#0f172a;font-weight:600;">Long Island</a> &bull; <a href="/notting-hill" style="color:#0f172a;font-weight:600;">Notting Hill</a></td><td style="padding:10px 12px;">3 BHK &amp; 4 BHK Duplexes, smart homes &amp; low-density residences</td></tr>\n'
+        '          <tr style="border-bottom:1px solid #e2e8f0;"><td style="padding:10px 12px;font-weight:600;">Value 2 BHK &amp; Valley-View</td><td style="padding:10px 12px;"><a href="/boston" style="color:#0f172a;font-weight:600;">Boston Central</a> &bull; <a href="/atlantic" style="color:#0f172a;font-weight:600;">Atlantic</a></td><td style="padding:10px 12px;">2 BHK from ₹68L* (2 balconies, 2 clubhouses) &amp; 2/3 BHK valley views</td></tr>\n'
+        '          <tr style="border-bottom:1px solid #e2e8f0;"><td style="padding:10px 12px;font-weight:600;">Ready Possession &amp; 0% GST OC</td><td style="padding:10px 12px;"><a href="/kingsbury" style="color:#0f172a;font-weight:600;">Kingsbury</a> &bull; <a href="/brooklyn" style="color:#0f172a;font-weight:600;">Brooklyn</a> &bull; <a href="/manhattan" style="color:#0f172a;font-weight:600;">Manhattan</a></td><td style="padding:10px 12px;">Delivered 1, 2 &amp; 3 BHK flats near Town Plaza &amp; GIIS School</td></tr>\n'
+        '          <tr><td style="padding:10px 12px;font-weight:600;">Hybrid Studios &amp; Commercial</td><td style="padding:10px 12px;"><a href="/soho" style="color:#0f172a;font-weight:600;">SoHo</a> &bull; <a href="/pride-tech-park" style="color:#0f172a;font-weight:600;">Pride Tech Park</a></td><td style="padding:10px 12px;">2 &amp; 2.5 BHK live-work studios, retail &amp; IT office spaces in Charholi</td></tr>\n'
+        '        </tbody>\n'
+        '      </table>\n'
+        '    </div>\n'
+        '    <p style="margin:0;color:#475569;font-size:0.86rem;line-height:1.6;">Explore <a href="/pride-world-city-price-list-cost-sheet-guide" style="color:#b45309;font-weight:600;">2026 All-Inclusive Cost Sheets</a>, <a href="/pride-world-city-maharera-possession-status" style="color:#b45309;font-weight:600;">MahaRERA &amp; OC Tracker</a>, <a href="/pride-world-city-charholi-nri-dubai-usa-uk-singapore-investment" style="color:#b45309;font-weight:600;">NRI Investment (Dubai, USA, UK, Singapore)</a>, and <a href="/pride-world-city-vs-pune-townships" style="color:#b45309;font-weight:600;">Pune Township Comparisons</a>.</p>\n'
+        '  </section>'
+    )
+
+    updated = 0
+    for p, info in pages.items():
+        if p in ("/", "/articles") or info["pillar"] == "location_infra":
+            continue
+        txt = info["text"]
+        cleaned = re.sub(
+            r'\n?\s*<section class="pwc-strategic-keyword-hub"[\s\S]*?</section>',
+            "",
+            txt,
+        )
+        if '<section class="pwc-paa-extension"' in cleaned:
+            new_txt = cleaned.replace(
+                '<section class="pwc-paa-extension"',
+                f'{editorial_block}\n  <section class="pwc-paa-extension"',
+                1,
+            )
+        elif '<nav class="pwc-topic-cluster-nav"' in cleaned:
+            new_txt = cleaned.replace(
+                '<nav class="pwc-topic-cluster-nav"',
+                f'{editorial_block}\n  <nav class="pwc-topic-cluster-nav"',
+                1,
+            )
+        elif "</main>" in cleaned:
+            new_txt = cleaned.replace("</main>", f"{editorial_block}\n  </main>", 1)
+        else:
+            continue
+
+        if new_txt != txt:
+            with open(os.path.join(ROOT, info["file"]), "w", encoding="utf-8") as fh:
+                fh.write(new_txt)
+            info["text"] = new_txt
+            updated += 1
+    return updated
+
+
 def main():
     parser = argparse.ArgumentParser(description="Pride World City Google SERP Content Strategy Engine")
     parser.add_argument("--apply", action="store_true", help="Inject/refresh topic-cluster mesh, PAA FAQs, and matrix")
@@ -598,11 +657,13 @@ def main():
 
         hreflang_updated = ensure_hreflang_tags(pages)
         infra_updated = inject_infra_master_matrix(pages)
+        editorial_updated = inject_editorial_keyword_matrix(pages)
         updated = inject_topic_cluster_mesh(pages)
         faq_updated = expand_paa_faqs(pages)
         print(f"Content pages classified: {len(pages)}")
         print(f"Pages updated with hreflang (en-in/x-default): {hreflang_updated}")
         print(f"Infra pages enhanced with Charholi Masterplan Matrix: {infra_updated}")
+        print(f"Article/guide/cluster pages enhanced with Strategic Keyword Hub: {editorial_updated}")
         print(f"Pages updated with Topic-Cluster Mesh: {updated}")
         print(f"Pages expanded to >=4 PAA FAQPage schemas: {faq_updated}")
         print(f"Editorial min inlinks: {before_min} | <3 inlinks: {before_low}")

@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-25T12:33:48.551869+00:00",
+  "generated_at": "2026-12-25T12:45:32.666351+00:00",
   "domain": "https://prideworld.city",
   "total_content_pages": 132,
   "avg_serp_score": 100.0,
-  "avg_words": 1125.8,
+  "avg_words": 1296.6,
   "min_inlinks": 4,
   "pages_passing_all_10_gates": 132,
   "pages": [
@@ -26,7 +26,7 @@
       "pillar_label": "Floor Plans, Carpet Area & Pricing",
       "intent": "Local & Global Geo-Intent",
       "title": "1 BHK Flats Charholi ₹54L* [2026] | 6% Rental Yield",
-      "words": 826,
+      "words": 1047,
       "inlinks": 113,
       "faq_count": 4,
       "serp_score": 100
@@ -38,7 +38,7 @@
       "pillar_label": "Floor Plans, Carpet Area & Pricing",
       "intent": "Local & Global Geo-Intent",
       "title": "2 BHK Flats in Charholi Pune | 690–845 sq.ft. [2026]",
-      "words": 911,
+      "words": 1132,
       "inlinks": 165,
       "faq_count": 4,
       "serp_score": 100
@@ -50,7 +50,7 @@
       "pillar_label": "MahaRERA, Loans, NRI & ROI Guides",
       "intent": "Local & Global Geo-Intent",
       "title": "2 BHK Flats Under ₹80L Pune [2026] | Pride World City",
-      "words": 893,
+      "words": 1114,
       "inlinks": 23,
       "faq_count": 4,
       "serp_score": 100
@@ -62,7 +62,7 @@
       "pillar_label": "Floor Plans, Carpet Area & Pricing",
       "intent": "Local & Global Geo-Intent",
       "title": "3 BHK Flats Charholi ₹98L* [2026] | Pride World City",
-      "words": 901,
+      "words": 1122,
       "inlinks": 158,
       "faq_count": 4,
       "serp_score": 100
@@ -98,8 +98,8 @@
       "pillar_label": "Residential & Commercial Clusters",
       "intent": "Informational & E-E-A-T",
       "title": "Pride Atlantic Charholi [2026] | 2 & 3 BHK From ₹72L*",
-      "words": 1012,
-      "inlinks": 176,
+      "words": 1233,
+      "inlinks": 277,
       "faq_count": 4,
       "serp_score": 100
     },
@@ -110,8 +110,8 @@
       "pillar_label": "Residential & Commercial Clusters",
       "intent": "Informational & E-E-A-T",
       "title": "Pride Boston Charholi [2026] | 2 BHK Homes From ₹68L*",
-      "words": 1100,
-      "inlinks": 230,
+      "words": 1321,
+      "inlinks": 331,
       "faq_count": 4,
       "serp_score": 100
     },
@@ -122,8 +122,8 @@
       "pillar_label": "Residential & Commercial Clusters",
       "intent": "Informational & E-E-A-T",
       "title": "Pride Brooklyn Charholi [2026] | 1 & 2 BHK From ₹54L*",
-      "words": 1048,
-      "inlinks": 181,
+      "words": 1269,
+      "inlinks": 282,
       "faq_count": 4,
       "serp_score": 100
     },
@@ -158,7 +158,7 @@
       "pillar_label": "Master Guides, Reviews & Buyer FAQs",
       "intent": "Local & Global Geo-Intent",
       "title": "Charholi Property FAQs 2026 | Water, Roads, Schools & Infra",
-      "words": 1095,
+      "words": 1316,
       "inlinks": 30,
       "faq_count": 6,
       "serp_score": 100
@@ -170,7 +170,7 @@
       "pillar_label": "Master Guides, Reviews & Buyer FAQs",
       "intent": "Local & Global Geo-Intent",
       "title": "Charholi Budruk Real Estate 2026 | Rates, RERA & Growth",
-      "words": 1092,
+      "words": 1313,
       "inlinks": 209,
       "faq_count": 4,
       "serp_score": 100
@@ -182,7 +182,7 @@
       "pillar_label": "MahaRERA, Loans, NRI & ROI Guides",
       "intent": "Transactional",
       "title": "Charholi Price Trends & RR Rate [2026] | From ₹85L*",
-      "words": 908,
+      "words": 1129,
       "inlinks": 26,
       "faq_count": 4,
       "serp_score": 100
@@ -194,7 +194,7 @@
       "pillar_label": "Cluster & Micro-Market Comparisons",
       "intent": "Commercial Investigation",
       "title": "Charholi vs Dhanori vs Lohegaon | Price & ROI Comparison",
-      "words": 857,
+      "words": 1078,
       "inlinks": 25,
       "faq_count": 4,
       "serp_score": 100
@@ -206,7 +206,7 @@
       "pillar_label": "Cluster & Micro-Market Comparisons",
       "intent": "Commercial Investigation",
       "title": "Charholi vs Kharadi, Baner & Hinjawadi | From ₹85L*",
-      "words": 935,
+      "words": 1156,
       "inlinks": 17,
       "faq_count": 4,
       "serp_score": 100
@@ -218,7 +218,7 @@
       "pillar_label": "Cluster & Micro-Market Comparisons",
       "intent": "Commercial Investigation",
       "title": "Charholi vs Moshi & Dudulgaon | From ₹85 Lacs*",
-      "words": 849,
+      "words": 1070,
       "inlinks": 29,
       "faq_count": 4,
       "serp_score": 100
@@ -230,7 +230,7 @@
       "pillar_label": "Cluster & Micro-Market Comparisons",
       "intent": "Commercial Investigation",
       "title": "Charholi vs Wagholi Investment | Traffic, Water & ROI",
-      "words": 907,
+      "words": 1128,
       "inlinks": 24,
       "faq_count": 4,
       "serp_score": 100
@@ -254,7 +254,7 @@
       "pillar_label": "Cluster & Micro-Market Comparisons",
       "intent": "Commercial Investigation",
       "title": "Dhanori vs Lohegaon vs Charholi 2026 | Pune Airport Corridor",
-      "words": 1074,
+      "words": 1295,
       "inlinks": 29,
       "faq_count": 5,
       "serp_score": 100
@@ -266,7 +266,7 @@
       "pillar_label": "Floor Plans, Carpet Area & Pricing",
       "intent": "Local & Global Geo-Intent",
       "title": "4 BHK Duplex Sky Villas Pune [2026] | From ₹1.65 Cr*",
-      "words": 843,
+      "words": 1064,
       "inlinks": 125,
       "faq_count": 4,
       "serp_score": 100
@@ -290,7 +290,7 @@
       "pillar_label": "Cluster & Micro-Market Comparisons",
       "intent": "Commercial Investigation",
       "title": "East vs West Facing Flat & Vastu Pune | From ₹85L*",
-      "words": 815,
+      "words": 1036,
       "inlinks": 29,
       "faq_count": 4,
       "serp_score": 100
@@ -302,7 +302,7 @@
       "pillar_label": "Master Guides, Reviews & Buyer FAQs",
       "intent": "Informational & E-E-A-T",
       "title": "Pride World City FAQs [2026 — 37 Answers] | From ₹85L*",
-      "words": 2177,
+      "words": 2398,
       "inlinks": 303,
       "faq_count": 37,
       "serp_score": 100
@@ -314,7 +314,7 @@
       "pillar_label": "MahaRERA, Loans, NRI & ROI Guides",
       "intent": "Local & Global Geo-Intent",
       "title": "Pune Homebuyer & MahaRERA Checklist | From ₹85L*",
-      "words": 905,
+      "words": 1126,
       "inlinks": 25,
       "faq_count": 4,
       "serp_score": 100
@@ -434,8 +434,8 @@
       "pillar_label": "Residential & Commercial Clusters",
       "intent": "Informational & E-E-A-T",
       "title": "Pride Kingsbury [2026] | Ready 2 & 3 BHK From ₹78L*",
-      "words": 1050,
-      "inlinks": 198,
+      "words": 1271,
+      "inlinks": 299,
       "faq_count": 4,
       "serp_score": 100
     },
@@ -458,8 +458,8 @@
       "pillar_label": "Residential & Commercial Clusters",
       "intent": "Informational & E-E-A-T",
       "title": "Pride Long Island [2026] | 4 BHK Sky Villas ₹2.15Cr*",
-      "words": 1021,
-      "inlinks": 130,
+      "words": 1242,
+      "inlinks": 231,
       "faq_count": 4,
       "serp_score": 100
     },
@@ -470,7 +470,7 @@
       "pillar_label": "Floor Plans, Carpet Area & Pricing",
       "intent": "Commercial Investigation",
       "title": "MahaRERA Carpet Area & Loading % | Pride World City Pune",
-      "words": 956,
+      "words": 1177,
       "inlinks": 8,
       "faq_count": 4,
       "serp_score": 100
@@ -482,8 +482,8 @@
       "pillar_label": "Residential & Commercial Clusters",
       "intent": "Informational & E-E-A-T",
       "title": "Pride Manhattan Pune [2026] | Ready 2 & 3 BHK ₹68L*",
-      "words": 1024,
-      "inlinks": 182,
+      "words": 1245,
+      "inlinks": 283,
       "faq_count": 4,
       "serp_score": 100
     },
@@ -494,8 +494,8 @@
       "pillar_label": "Residential & Commercial Clusters",
       "intent": "Informational & E-E-A-T",
       "title": "Pride Miami Charholi [2026] | 2–4.5 BHK From ₹92L*",
-      "words": 1152,
-      "inlinks": 259,
+      "words": 1373,
+      "inlinks": 360,
       "faq_count": 4,
       "serp_score": 100
     },
@@ -506,8 +506,8 @@
       "pillar_label": "Residential & Commercial Clusters",
       "intent": "Informational & E-E-A-T",
       "title": "Pride Montreal Pune [2026] | 2–4 BHK Duplex ₹74L*",
-      "words": 1450,
-      "inlinks": 243,
+      "words": 1671,
+      "inlinks": 344,
       "faq_count": 4,
       "serp_score": 100
     },
@@ -518,8 +518,8 @@
       "pillar_label": "Residential & Commercial Clusters",
       "intent": "Informational & E-E-A-T",
       "title": "Pride Notting Hill [2026] | Pool Duplexes ₹1.68Cr*",
-      "words": 969,
-      "inlinks": 131,
+      "words": 1190,
+      "inlinks": 232,
       "faq_count": 4,
       "serp_score": 100
     },
@@ -530,7 +530,7 @@
       "pillar_label": "MahaRERA, Loans, NRI & ROI Guides",
       "intent": "Local & Global Geo-Intent",
       "title": "NRI Property Investment Pune | From ₹85 Lacs*",
-      "words": 949,
+      "words": 1170,
       "inlinks": 119,
       "faq_count": 4,
       "serp_score": 100
@@ -542,7 +542,7 @@
       "pillar_label": "Master Guides, Reviews & Buyer FAQs",
       "intent": "Local & Global Geo-Intent",
       "title": "Pet-Friendly Township & Park Pune | From ₹85 Lacs*",
-      "words": 868,
+      "words": 1089,
       "inlinks": 12,
       "faq_count": 4,
       "serp_score": 100
@@ -554,7 +554,7 @@
       "pillar_label": "Floor Plans, Carpet Area & Pricing",
       "intent": "Transactional",
       "title": "Atlantic 2 & 3 BHK Floor Plans & Cost Sheet [2026]",
-      "words": 840,
+      "words": 1061,
       "inlinks": 6,
       "faq_count": 4,
       "serp_score": 100
@@ -566,7 +566,7 @@
       "pillar_label": "Residential & Commercial Clusters",
       "intent": "Commercial Investigation",
       "title": "Pride Boston Central Review | 2X Advantage, Pros & Cons",
-      "words": 1047,
+      "words": 1268,
       "inlinks": 31,
       "faq_count": 5,
       "serp_score": 100
@@ -578,7 +578,7 @@
       "pillar_label": "MahaRERA, Loans, NRI & ROI Guides",
       "intent": "Commercial Investigation",
       "title": "Pride Brooklyn Charholi Ready Possession, OC & Review [2026]",
-      "words": 825,
+      "words": 1046,
       "inlinks": 6,
       "faq_count": 4,
       "serp_score": 100
@@ -590,7 +590,7 @@
       "pillar_label": "MahaRERA, Loans, NRI & ROI Guides",
       "intent": "Transactional",
       "title": "Pride Kingsbury Charholi Ready Flats, Resale & Review [2026]",
-      "words": 835,
+      "words": 1056,
       "inlinks": 5,
       "faq_count": 4,
       "serp_score": 100
@@ -602,7 +602,7 @@
       "pillar_label": "Floor Plans, Carpet Area & Pricing",
       "intent": "Local & Global Geo-Intent",
       "title": "Long Island 3 & 4 BHK Layouts, Carpet Area & Cost Sheet",
-      "words": 847,
+      "words": 1068,
       "inlinks": 9,
       "faq_count": 4,
       "serp_score": 100
@@ -614,7 +614,7 @@
       "pillar_label": "MahaRERA, Loans, NRI & ROI Guides",
       "intent": "Local & Global Geo-Intent",
       "title": "Pride Manhattan Charholi Ready Flats, Resale & Rent [2026]",
-      "words": 831,
+      "words": 1052,
       "inlinks": 5,
       "faq_count": 4,
       "serp_score": 100
@@ -638,7 +638,7 @@
       "pillar_label": "Floor Plans, Carpet Area & Pricing",
       "intent": "Informational & E-E-A-T",
       "title": "Pride Montreal 4 BHK Duplex Guide 2026 | From ₹74 Lacs*",
-      "words": 1031,
+      "words": 1252,
       "inlinks": 33,
       "faq_count": 5,
       "serp_score": 100
@@ -650,7 +650,7 @@
       "pillar_label": "Floor Plans, Carpet Area & Pricing",
       "intent": "Commercial Investigation",
       "title": "Pride Notting Hill Charholi Duplexes & Villas Review [2026]",
-      "words": 843,
+      "words": 1064,
       "inlinks": 7,
       "faq_count": 4,
       "serp_score": 100
@@ -662,7 +662,7 @@
       "pillar_label": "MahaRERA, Loans, NRI & ROI Guides",
       "intent": "Local & Global Geo-Intent",
       "title": "Pride SOHO Charholi Live-Work Studios & Retail ROI [2026]",
-      "words": 829,
+      "words": 1050,
       "inlinks": 5,
       "faq_count": 4,
       "serp_score": 100
@@ -674,8 +674,8 @@
       "pillar_label": "Residential & Commercial Clusters",
       "intent": "Informational & E-E-A-T",
       "title": "Pride Tech Park Charholi [2026] | Offices & Retail",
-      "words": 1009,
-      "inlinks": 126,
+      "words": 1230,
+      "inlinks": 227,
       "faq_count": 4,
       "serp_score": 100
     },
@@ -686,7 +686,7 @@
       "pillar_label": "Residential & Commercial Clusters",
       "intent": "Local & Global Geo-Intent",
       "title": "Pride Tech Park Charholi IT Office Investment & ROI [2026]",
-      "words": 831,
+      "words": 1052,
       "inlinks": 10,
       "faq_count": 4,
       "serp_score": 100
@@ -698,7 +698,7 @@
       "pillar_label": "MahaRERA, Loans, NRI & ROI Guides",
       "intent": "Transactional",
       "title": "Pride Valencia Charholi Floor Plan, Price & Review [2026]",
-      "words": 837,
+      "words": 1058,
       "inlinks": 9,
       "faq_count": 4,
       "serp_score": 100
@@ -722,7 +722,7 @@
       "pillar_label": "Cluster & Micro-Market Comparisons",
       "intent": "Transactional",
       "title": "2 BHK vs 3 BHK Cost Sheet Pune | From ₹85 Lacs*",
-      "words": 865,
+      "words": 1086,
       "inlinks": 26,
       "faq_count": 4,
       "serp_score": 100
@@ -734,7 +734,7 @@
       "pillar_label": "Residential & Commercial Clusters",
       "intent": "Local & Global Geo-Intent",
       "title": "Pride World City Atlantic | MahaRERA P52100021650 & Specs",
-      "words": 1090,
+      "words": 1311,
       "inlinks": 5,
       "faq_count": 4,
       "serp_score": 100
@@ -746,7 +746,7 @@
       "pillar_label": "Residential & Commercial Clusters",
       "intent": "Local & Global Geo-Intent",
       "title": "Pride World City Boston | 2 BHK ₹68L* & MahaRERA",
-      "words": 1113,
+      "words": 1334,
       "inlinks": 5,
       "faq_count": 4,
       "serp_score": 100
@@ -758,7 +758,7 @@
       "pillar_label": "Residential & Commercial Clusters",
       "intent": "Local & Global Geo-Intent",
       "title": "Pride World City Brooklyn Charholi Pune [2026 Price & Plans]",
-      "words": 1092,
+      "words": 1313,
       "inlinks": 5,
       "faq_count": 4,
       "serp_score": 100
@@ -770,7 +770,7 @@
       "pillar_label": "Floor Plans, Carpet Area & Pricing",
       "intent": "Transactional",
       "title": "Pride World City 1, 2, 3 & 4 BHK Carpet Area & Price [2026]",
-      "words": 1208,
+      "words": 1429,
       "inlinks": 5,
       "faq_count": 4,
       "serp_score": 100
@@ -782,7 +782,7 @@
       "pillar_label": "Master Guides, Reviews & Buyer FAQs",
       "intent": "Local & Global Geo-Intent",
       "title": "Pride World City Charholi Blog: 2026 Appreciation & ROI",
-      "words": 873,
+      "words": 1094,
       "inlinks": 4,
       "faq_count": 4,
       "serp_score": 100
@@ -794,7 +794,7 @@
       "pillar_label": "Cluster & Micro-Market Comparisons",
       "intent": "Commercial Investigation",
       "title": "Pride World City Boston vs Atlantic vs Notting Hill [2026]",
-      "words": 1164,
+      "words": 1385,
       "inlinks": 9,
       "faq_count": 4,
       "serp_score": 100
@@ -806,7 +806,7 @@
       "pillar_label": "Floor Plans, Carpet Area & Pricing",
       "intent": "Transactional",
       "title": "Pride World City Brochure & Floor Plans PDF [2026]",
-      "words": 1446,
+      "words": 1667,
       "inlinks": 252,
       "faq_count": 4,
       "serp_score": 100
@@ -830,7 +830,7 @@
       "pillar_label": "Master Guides, Reviews & Buyer FAQs",
       "intent": "Local & Global Geo-Intent",
       "title": "Pride World City Deep-Dive Buyer FAQs [2026–2027]",
-      "words": 871,
+      "words": 1092,
       "inlinks": 252,
       "faq_count": 4,
       "serp_score": 100
@@ -842,7 +842,7 @@
       "pillar_label": "Master Guides, Reviews & Buyer FAQs",
       "intent": "Transactional",
       "title": "Pride World City Contact Number +91 77440 09295 & Office",
-      "words": 1283,
+      "words": 1504,
       "inlinks": 135,
       "faq_count": 4,
       "serp_score": 100
@@ -866,7 +866,7 @@
       "pillar_label": "Master Guides, Reviews & Buyer FAQs",
       "intent": "Local & Global Geo-Intent",
       "title": "Pride World City All 12 Internal Projects Complete FAQ [2026]",
-      "words": 866,
+      "words": 1087,
       "inlinks": 5,
       "faq_count": 4,
       "serp_score": 100
@@ -878,7 +878,7 @@
       "pillar_label": "Cluster & Micro-Market Comparisons",
       "intent": "Commercial Investigation",
       "title": "Kingsbury vs Brooklyn vs Manhattan [2026 Ready 0% GST]",
-      "words": 1326,
+      "words": 1547,
       "inlinks": 99,
       "faq_count": 4,
       "serp_score": 100
@@ -902,7 +902,7 @@
       "pillar_label": "Master Guides, Reviews & Buyer FAQs",
       "intent": "Local & Global Geo-Intent",
       "title": "Pride World City Maintenance & Water [2026 Charholi]",
-      "words": 1377,
+      "words": 1598,
       "inlinks": 100,
       "faq_count": 4,
       "serp_score": 100
@@ -914,7 +914,7 @@
       "pillar_label": "Master Guides, Reviews & Buyer FAQs",
       "intent": "Local & Global Geo-Intent",
       "title": "Pride World City New Launch 2026–2027 | Charholi Pune",
-      "words": 1407,
+      "words": 1628,
       "inlinks": 96,
       "faq_count": 4,
       "serp_score": 100
@@ -926,8 +926,8 @@
       "pillar_label": "MahaRERA, Loans, NRI & ROI Guides",
       "intent": "Local & Global Geo-Intent",
       "title": "NRI Investment Pride World City [Dubai, USA, UK, SG 2026]",
-      "words": 1217,
-      "inlinks": 106,
+      "words": 1438,
+      "inlinks": 207,
       "faq_count": 4,
       "serp_score": 100
     },
@@ -938,7 +938,7 @@
       "pillar_label": "MahaRERA, Loans, NRI & ROI Guides",
       "intent": "Local & Global Geo-Intent",
       "title": "Pride World City Banks, Home Loan & NRI [2026]",
-      "words": 1466,
+      "words": 1687,
       "inlinks": 96,
       "faq_count": 4,
       "serp_score": 100
@@ -950,7 +950,7 @@
       "pillar_label": "MahaRERA, Loans, NRI & ROI Guides",
       "intent": "Local & Global Geo-Intent",
       "title": "Pride World City Possession Dates & OC Status [2026–2029]",
-      "words": 1222,
+      "words": 1443,
       "inlinks": 103,
       "faq_count": 4,
       "serp_score": 100
@@ -962,7 +962,7 @@
       "pillar_label": "Cluster & Micro-Market Comparisons",
       "intent": "Commercial Investigation",
       "title": "Pride World City Ready vs Under-Construction [2026–2029]",
-      "words": 1176,
+      "words": 1397,
       "inlinks": 5,
       "faq_count": 4,
       "serp_score": 100
@@ -986,7 +986,7 @@
       "pillar_label": "Cluster & Micro-Market Comparisons",
       "intent": "Commercial Investigation",
       "title": "SoHo vs Pride Tech Park | Commercial Charholi [2026]",
-      "words": 1263,
+      "words": 1484,
       "inlinks": 99,
       "faq_count": 4,
       "serp_score": 100
@@ -998,7 +998,7 @@
       "pillar_label": "MahaRERA, Loans, NRI & ROI Guides",
       "intent": "Local & Global Geo-Intent",
       "title": "Pride World City Stamp Duty, Registration & GST [2026]",
-      "words": 1416,
+      "words": 1637,
       "inlinks": 96,
       "faq_count": 4,
       "serp_score": 100
@@ -1010,7 +1010,7 @@
       "pillar_label": "Cluster & Micro-Market Comparisons",
       "intent": "Commercial Investigation",
       "title": "Pride World City vs Kharadi, Wagholi & Dhanori [2026]",
-      "words": 1170,
+      "words": 1391,
       "inlinks": 7,
       "faq_count": 4,
       "serp_score": 100
@@ -1022,7 +1022,7 @@
       "pillar_label": "Cluster & Micro-Market Comparisons",
       "intent": "Commercial Investigation",
       "title": "Pride World City vs Life Republic & Blue Ridge [2026]",
-      "words": 1239,
+      "words": 1460,
       "inlinks": 106,
       "faq_count": 4,
       "serp_score": 100
@@ -1034,7 +1034,7 @@
       "pillar_label": "Cluster & Micro-Market Comparisons",
       "intent": "Commercial Investigation",
       "title": "Pride World City vs Wagholi & Moshi Townships [2026]",
-      "words": 1431,
+      "words": 1652,
       "inlinks": 95,
       "faq_count": 4,
       "serp_score": 100
@@ -1046,7 +1046,7 @@
       "pillar_label": "Cluster & Micro-Market Comparisons",
       "intent": "Commercial Investigation",
       "title": "Wellington vs Miami vs Long Island Charholi [2026]",
-      "words": 1258,
+      "words": 1479,
       "inlinks": 99,
       "faq_count": 4,
       "serp_score": 100
@@ -1058,7 +1058,7 @@
       "pillar_label": "Master Guides, Reviews & Buyer FAQs",
       "intent": "Local & Global Geo-Intent",
       "title": "Pride World City Charoli (Charholi) Pune Official Guide",
-      "words": 1174,
+      "words": 1395,
       "inlinks": 32,
       "faq_count": 4,
       "serp_score": 100
@@ -1094,7 +1094,7 @@
       "pillar_label": "Master Guides, Reviews & Buyer FAQs",
       "intent": "Commercial Investigation",
       "title": "Pride World City Community Review 2026 | 10,000+ Families",
-      "words": 1072,
+      "words": 1293,
       "inlinks": 33,
       "faq_count": 5,
       "serp_score": 100
@@ -1118,7 +1118,7 @@
       "pillar_label": "MahaRERA, Loans, NRI & ROI Guides",
       "intent": "Informational & E-E-A-T",
       "title": "Pride World City Possession Status | From ₹85 Lacs*",
-      "words": 786,
+      "words": 1007,
       "inlinks": 13,
       "faq_count": 4,
       "serp_score": 100
@@ -1130,7 +1130,7 @@
       "pillar_label": "MahaRERA, Loans, NRI & ROI Guides",
       "intent": "Informational & E-E-A-T",
       "title": "Pride World City EMI & Stamp Calculator | From ₹85L*",
-      "words": 1034,
+      "words": 1255,
       "inlinks": 159,
       "faq_count": 4,
       "serp_score": 100
@@ -1142,7 +1142,7 @@
       "pillar_label": "Master Guides, Reviews & Buyer FAQs",
       "intent": "Informational & E-E-A-T",
       "title": "Pride World City Buying FAQs 2026 | Booking, AFS & Home Loan",
-      "words": 1207,
+      "words": 1428,
       "inlinks": 33,
       "faq_count": 7,
       "serp_score": 100
@@ -1166,7 +1166,7 @@
       "pillar_label": "Residential & Commercial Clusters",
       "intent": "Local & Global Geo-Intent",
       "title": "Pride World City Kingsbury Charholi Pune [2026 Price & Plans]",
-      "words": 1109,
+      "words": 1330,
       "inlinks": 9,
       "faq_count": 4,
       "serp_score": 100
@@ -1178,7 +1178,7 @@
       "pillar_label": "Residential & Commercial Clusters",
       "intent": "Local & Global Geo-Intent",
       "title": "Pride World City Long Island Charholi Pune [2026 Price & Plans]",
-      "words": 1120,
+      "words": 1341,
       "inlinks": 5,
       "faq_count": 4,
       "serp_score": 100
@@ -1190,8 +1190,8 @@
       "pillar_label": "MahaRERA, Loans, NRI & ROI Guides",
       "intent": "Informational & E-E-A-T",
       "title": "Pride World City MahaRERA List [2026] | From ₹85L*",
-      "words": 950,
-      "inlinks": 312,
+      "words": 1171,
+      "inlinks": 413,
       "faq_count": 4,
       "serp_score": 100
     },
@@ -1202,7 +1202,7 @@
       "pillar_label": "Residential & Commercial Clusters",
       "intent": "Local & Global Geo-Intent",
       "title": "Pride World City Manhattan Charholi Pune [2026 Price & Plans]",
-      "words": 1092,
+      "words": 1313,
       "inlinks": 5,
       "faq_count": 4,
       "serp_score": 100
@@ -1214,7 +1214,7 @@
       "pillar_label": "Floor Plans, Carpet Area & Pricing",
       "intent": "Commercial Investigation",
       "title": "Pride World City Master Plan & Plans | From ₹85L*",
-      "words": 1255,
+      "words": 1476,
       "inlinks": 152,
       "faq_count": 4,
       "serp_score": 100
@@ -1226,7 +1226,7 @@
       "pillar_label": "Residential & Commercial Clusters",
       "intent": "Local & Global Geo-Intent",
       "title": "Pride World City Miami Charholi Pune [2026 Price & Plans]",
-      "words": 1114,
+      "words": 1335,
       "inlinks": 5,
       "faq_count": 4,
       "serp_score": 100
@@ -1238,7 +1238,7 @@
       "pillar_label": "Residential & Commercial Clusters",
       "intent": "Local & Global Geo-Intent",
       "title": "Pride World City Montreal Charholi Pune [2026 Price & Plans]",
-      "words": 1107,
+      "words": 1328,
       "inlinks": 5,
       "faq_count": 4,
       "serp_score": 100
@@ -1250,7 +1250,7 @@
       "pillar_label": "Residential & Commercial Clusters",
       "intent": "Local & Global Geo-Intent",
       "title": "Pride World City Notting Hill Charholi Pune [2026 Price & Plans]",
-      "words": 1121,
+      "words": 1342,
       "inlinks": 8,
       "faq_count": 4,
       "serp_score": 100
@@ -1262,7 +1262,7 @@
       "pillar_label": "Master Guides, Reviews & Buyer FAQs",
       "intent": "Informational & E-E-A-T",
       "title": "Pride World City Photos & 3D Gallery | From ₹85L*",
-      "words": 800,
+      "words": 1021,
       "inlinks": 27,
       "faq_count": 4,
       "serp_score": 100
@@ -1274,8 +1274,8 @@
       "pillar_label": "MahaRERA, Loans, NRI & ROI Guides",
       "intent": "Transactional",
       "title": "Pride World City Price List 2026 | All Clusters Cost Sheet",
-      "words": 1038,
-      "inlinks": 215,
+      "words": 1259,
+      "inlinks": 316,
       "faq_count": 4,
       "serp_score": 100
     },
@@ -1286,7 +1286,7 @@
       "pillar_label": "MahaRERA, Loans, NRI & ROI Guides",
       "intent": "Transactional",
       "title": "Pride World City Rent & Resale Trends | From ₹85L*",
-      "words": 832,
+      "words": 1053,
       "inlinks": 18,
       "faq_count": 4,
       "serp_score": 100
@@ -1298,7 +1298,7 @@
       "pillar_label": "MahaRERA, Loans, NRI & ROI Guides",
       "intent": "Informational & E-E-A-T",
       "title": "Pride World City Resale & 6% Yield | From ₹85 Lacs*",
-      "words": 864,
+      "words": 1085,
       "inlinks": 17,
       "faq_count": 4,
       "serp_score": 100
@@ -1310,7 +1310,7 @@
       "pillar_label": "Master Guides, Reviews & Buyer FAQs",
       "intent": "Commercial Investigation",
       "title": "Pride World City Charholi Reviews | Homes From ₹85L*",
-      "words": 948,
+      "words": 1169,
       "inlinks": 25,
       "faq_count": 4,
       "serp_score": 100
@@ -1322,7 +1322,7 @@
       "pillar_label": "Master Guides, Reviews & Buyer FAQs",
       "intent": "Informational & E-E-A-T",
       "title": "Pride World City Sample Flat Tour | From ₹85 Lacs*",
-      "words": 849,
+      "words": 1070,
       "inlinks": 113,
       "faq_count": 4,
       "serp_score": 100
@@ -1334,7 +1334,7 @@
       "pillar_label": "Residential & Commercial Clusters",
       "intent": "Local & Global Geo-Intent",
       "title": "Pride World City SoHo Charholi Pune [2026 Price & Plans]",
-      "words": 1108,
+      "words": 1329,
       "inlinks": 5,
       "faq_count": 4,
       "serp_score": 100
@@ -1346,7 +1346,7 @@
       "pillar_label": "Residential & Commercial Clusters",
       "intent": "Local & Global Geo-Intent",
       "title": "Pride World City Valencia Charholi Pune [2026 Price & Plans]",
-      "words": 1117,
+      "words": 1338,
       "inlinks": 5,
       "faq_count": 4,
       "serp_score": 100
@@ -1358,7 +1358,7 @@
       "pillar_label": "Cluster & Micro-Market Comparisons",
       "intent": "Commercial Investigation",
       "title": "Valencia vs Boston vs Montreal | Pride World City Pune",
-      "words": 1332,
+      "words": 1553,
       "inlinks": 95,
       "faq_count": 4,
       "serp_score": 100
@@ -1370,7 +1370,7 @@
       "pillar_label": "Cluster & Micro-Market Comparisons",
       "intent": "Commercial Investigation",
       "title": "Valencia vs Miami vs Wellington | Pride World City Pune",
-      "words": 845,
+      "words": 1066,
       "inlinks": 21,
       "faq_count": 4,
       "serp_score": 100
@@ -1382,7 +1382,7 @@
       "pillar_label": "Floor Plans, Carpet Area & Pricing",
       "intent": "Local & Global Geo-Intent",
       "title": "2, 3, 4 BHK & Duplex Near Viman Nagar & Lohegaon [2026]",
-      "words": 1193,
+      "words": 1414,
       "inlinks": 106,
       "faq_count": 4,
       "serp_score": 100
@@ -1394,7 +1394,7 @@
       "pillar_label": "Master Guides, Reviews & Buyer FAQs",
       "intent": "Transactional",
       "title": "Book Pride World City VIP Site Visit | From ₹85L*",
-      "words": 906,
+      "words": 1127,
       "inlinks": 198,
       "faq_count": 4,
       "serp_score": 100
@@ -1406,7 +1406,7 @@
       "pillar_label": "Cluster & Micro-Market Comparisons",
       "intent": "Commercial Investigation",
       "title": "Pride World City vs Amanora & Magarpatta | From ₹85L*",
-      "words": 876,
+      "words": 1097,
       "inlinks": 27,
       "faq_count": 4,
       "serp_score": 100
@@ -1418,8 +1418,8 @@
       "pillar_label": "Cluster & Micro-Market Comparisons",
       "intent": "Commercial Investigation",
       "title": "Pride World City vs Life Republic | From ₹85 Lacs*",
-      "words": 912,
-      "inlinks": 30,
+      "words": 1133,
+      "inlinks": 131,
       "faq_count": 4,
       "serp_score": 100
     },
@@ -1442,7 +1442,7 @@
       "pillar_label": "Residential & Commercial Clusters",
       "intent": "Local & Global Geo-Intent",
       "title": "Pride World City Wellington Charholi Pune [2026 Price & Plans]",
-      "words": 1126,
+      "words": 1347,
       "inlinks": 5,
       "faq_count": 4,
       "serp_score": 100
@@ -1454,7 +1454,7 @@
       "pillar_label": "MahaRERA, Loans, NRI & ROI Guides",
       "intent": "Local & Global Geo-Intent",
       "title": "Pune Home Loan & Stamp Duty Guide | From ₹85 Lacs*",
-      "words": 1002,
+      "words": 1223,
       "inlinks": 10,
       "faq_count": 4,
       "serp_score": 100
@@ -1466,7 +1466,7 @@
       "pillar_label": "Master Guides, Reviews & Buyer FAQs",
       "intent": "Local & Global Geo-Intent",
       "title": "Pune Real Estate FAQs 2026 | GST, RERA, NRI & Charholi Guide",
-      "words": 1221,
+      "words": 1442,
       "inlinks": 20,
       "faq_count": 7,
       "serp_score": 100
@@ -1478,7 +1478,7 @@
       "pillar_label": "Master Guides, Reviews & Buyer FAQs",
       "intent": "Local & Global Geo-Intent",
       "title": "Pune Real Estate Market [2026] | Rates & Top Projects",
-      "words": 1240,
+      "words": 1461,
       "inlinks": 104,
       "faq_count": 4,
       "serp_score": 100
@@ -1490,7 +1490,7 @@
       "pillar_label": "MahaRERA, Loans, NRI & ROI Guides",
       "intent": "Local & Global Geo-Intent",
       "title": "Pune Real Estate Investment ROI | Homes From ₹85L*",
-      "words": 865,
+      "words": 1086,
       "inlinks": 12,
       "faq_count": 4,
       "serp_score": 100
@@ -1502,7 +1502,7 @@
       "pillar_label": "Master Guides, Reviews & Buyer FAQs",
       "intent": "Local & Global Geo-Intent",
       "title": "Ready to Move Flats Charholi Pune | From ₹85 Lacs*",
-      "words": 981,
+      "words": 1202,
       "inlinks": 134,
       "faq_count": 4,
       "serp_score": 100
@@ -1514,7 +1514,7 @@
       "pillar_label": "Master Guides, Reviews & Buyer FAQs",
       "intent": "Local & Global Geo-Intent",
       "title": "Senior Citizen Township Living Pune | From ₹85L*",
-      "words": 863,
+      "words": 1084,
       "inlinks": 8,
       "faq_count": 4,
       "serp_score": 100
@@ -1526,8 +1526,8 @@
       "pillar_label": "Residential & Commercial Clusters",
       "intent": "Informational & E-E-A-T",
       "title": "Pride SoHo World City [2026] | Studio Suites ₹58L*",
-      "words": 1010,
-      "inlinks": 177,
+      "words": 1231,
+      "inlinks": 278,
       "faq_count": 4,
       "serp_score": 100
     },
@@ -1562,8 +1562,8 @@
       "pillar_label": "Residential & Commercial Clusters",
       "intent": "Informational & E-E-A-T",
       "title": "Pride Valencia Charholi | 2 & 3 BHK ₹92.49L* (New Launch)",
-      "words": 1187,
-      "inlinks": 342,
+      "words": 1408,
+      "inlinks": 443,
       "faq_count": 4,
       "serp_score": 100
     },
@@ -1574,8 +1574,8 @@
       "pillar_label": "Residential & Commercial Clusters",
       "intent": "Informational & E-E-A-T",
       "title": "Pride Wellington Pune [2026] | Lakefront Homes ₹86L*",
-      "words": 1107,
-      "inlinks": 267,
+      "words": 1328,
+      "inlinks": 368,
       "faq_count": 4,
       "serp_score": 100
     },
@@ -1586,7 +1586,7 @@
       "pillar_label": "Cluster & Micro-Market Comparisons",
       "intent": "Commercial Investigation",
       "title": "Which Pride World City Cluster to Buy? From ₹85L*",
-      "words": 852,
+      "words": 1073,
       "inlinks": 14,
       "faq_count": 4,
       "serp_score": 100
