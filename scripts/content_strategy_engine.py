@@ -519,6 +519,68 @@ def ensure_hreflang_tags(pages):
     return updated
 
 
+def inject_infra_master_matrix(pages):
+    """Inject a comprehensive Pride World City, Charholi Infrastructure Matrix across all location_infra pages."""
+    infra_block = (
+        '\n  <section class="pwc-infra-deepdive" aria-label="Pride World City Charholi Infrastructure Matrix" '
+        'style="max-width:960px;margin:0 auto 1.5rem;padding:1.35rem 1.5rem;background:#fff;border:1px solid #e2e8f0;border-radius:12px;">\n'
+        '    <div style="font-size:0.78rem;text-transform:uppercase;letter-spacing:0.06em;color:#b45309;font-weight:700;margin-bottom:0.3rem;">Township &amp; Civic Infrastructure &bull; Charholi Budruk (412105)</div>\n'
+        '    <h2 style="font-size:1.2rem;margin:0 0 0.75rem;color:#0f172a;">Pride World City, Charholi: 400-Acre Masterplan Infrastructure &amp; Connectivity Grid</h2>\n'
+        '    <p style="margin:0 0 1rem;color:#475569;font-size:0.93rem;line-height:1.65;">Unlike standalone residential buildings, <strong>Pride World City in Charholi Budruk, Pune</strong> operates as a self-sustained 400-acre civic ecosystem engineered for zero-bottleneck commutes, multi-source water security, and walk-to-school family living.</p>\n'
+        '    <div style="overflow-x:auto;margin-bottom:1rem;">\n'
+        '      <table style="width:100%;border-collapse:collapse;font-size:0.88rem;text-align:left;">\n'
+        '        <thead><tr style="background:#0f172a;color:#fff;"><th style="padding:10px 12px;">Infrastructure Pillar</th><th style="padding:10px 12px;">Pride World City, Charholi Specification</th><th style="padding:10px 12px;">Buyer &amp; ROI Advantage</th></tr></thead>\n'
+        '        <tbody>\n'
+        '          <tr style="border-bottom:1px solid #e2e8f0;"><td style="padding:10px 12px;font-weight:600;">Road &amp; Airport Spine</td><td style="padding:10px 12px;">24m &amp; 30m internal concrete roads; 4.8 km (10 min) signal-free link to Pune International Airport</td><td style="padding:10px 12px;">15 min to Viman Nagar; 18 min to Kharadi EON IT Park</td></tr>\n'
+        '          <tr style="border-bottom:1px solid #e2e8f0;"><td style="padding:10px 12px;font-weight:600;">PMRDA Ring Road &amp; Metro</td><td style="padding:10px 12px;">1.8 km from proposed PMRDA 128 km Ring Road interchange; feeder access to Metro Line 2 (Ramwadi–Wagholi)</td><td style="padding:10px 12px;">Bypasses city congestion to Chakan, Bhosari &amp; Hinjawadi</td></tr>\n'
+        '          <tr style="border-bottom:1px solid #e2e8f0;"><td style="padding:10px 12px;font-weight:600;">Water &amp; Sustainability</td><td style="padding:10px 12px;">7-Acre Central Lake, rainwater harvesting, and decentralized STP water recycling</td><td style="padding:10px 12px;">Year-round water security &amp; 100% recycled landscape irrigation</td></tr>\n'
+        '          <tr style="border-bottom:1px solid #e2e8f0;"><td style="padding:10px 12px;font-weight:600;">Education &amp; Healthcare</td><td style="padding:10px 12px;">Operational GIIS International School on campus; D.Y. Patil Knowledge City (3 min); Town Plaza clinics</td><td style="padding:10px 12px;">Zero school-bus commute &amp; 12–15 min multi-specialty hospital access</td></tr>\n'
+        '          <tr><td style="padding:10px 12px;font-weight:600;">Recreation, Power &amp; Fiber</td><td style="padding:10px 12px;">70% open greens, 50,000 sq.ft. Club Royale, 10-acre sports arena, underground power &amp; dual FTTH fiber</td><td style="padding:10px 12px;">Strong IT rental yields (4.8%–6%) &amp; work-from-home reliability</td></tr>\n'
+        '        </tbody>\n'
+        '      </table>\n'
+        '    </div>\n'
+        '    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:0.75rem;">\n'
+        '      <div style="padding:0.75rem 0.9rem;background:#f8fafc;border-radius:8px;border:1px solid #e2e8f0;"><strong style="color:#0f172a;font-size:0.9rem;">Operational Social Infra</strong><p style="margin:0.25rem 0 0;color:#475569;font-size:0.84rem;line-height:1.5;">GIIS School, Club Royale, 7-Acre Lake, Town Plaza retail &amp; 24x7 gated security are already functioning.</p></div>\n'
+        '      <div style="padding:0.75rem 0.9rem;background:#f8fafc;border-radius:8px;border:1px solid #e2e8f0;"><strong style="color:#0f172a;font-size:0.9rem;">2026–2030 Growth Catalysts</strong><p style="margin:0.25rem 0 0;color:#475569;font-size:0.84rem;line-height:1.5;">Pune Airport T2 expansion, PMRDA Ring Road &amp; Kharadi–Viman Nagar IT spillover drive Charholi appreciation.</p></div>\n'
+        '    </div>\n'
+        '  </section>'
+    )
+
+    updated = 0
+    for p, info in pages.items():
+        if info["pillar"] != "location_infra":
+            continue
+        txt = info["text"]
+        cleaned = re.sub(
+            r'\n?\s*<section class="pwc-infra-deepdive"[\s\S]*?</section>',
+            "",
+            txt,
+        )
+        if '<section class="pwc-paa-extension"' in cleaned:
+            new_txt = cleaned.replace(
+                '<section class="pwc-paa-extension"',
+                f'{infra_block}\n  <section class="pwc-paa-extension"',
+                1,
+            )
+        elif '<nav class="pwc-topic-cluster-nav"' in cleaned:
+            new_txt = cleaned.replace(
+                '<nav class="pwc-topic-cluster-nav"',
+                f'{infra_block}\n  <nav class="pwc-topic-cluster-nav"',
+                1,
+            )
+        elif "</main>" in cleaned:
+            new_txt = cleaned.replace("</main>", f"{infra_block}\n  </main>", 1)
+        else:
+            continue
+
+        if new_txt != txt:
+            with open(os.path.join(ROOT, info["file"]), "w", encoding="utf-8") as fh:
+                fh.write(new_txt)
+            info["text"] = new_txt
+            updated += 1
+    return updated
+
+
 def main():
     parser = argparse.ArgumentParser(description="Pride World City Google SERP Content Strategy Engine")
     parser.add_argument("--apply", action="store_true", help="Inject/refresh topic-cluster mesh, PAA FAQs, and matrix")
@@ -535,10 +597,12 @@ def main():
         before_low = sum(1 for p in pages if p != "/" and before_inlinks[p] < 3)
 
         hreflang_updated = ensure_hreflang_tags(pages)
+        infra_updated = inject_infra_master_matrix(pages)
         updated = inject_topic_cluster_mesh(pages)
         faq_updated = expand_paa_faqs(pages)
         print(f"Content pages classified: {len(pages)}")
         print(f"Pages updated with hreflang (en-in/x-default): {hreflang_updated}")
+        print(f"Infra pages enhanced with Charholi Masterplan Matrix: {infra_updated}")
         print(f"Pages updated with Topic-Cluster Mesh: {updated}")
         print(f"Pages expanded to >=4 PAA FAQPage schemas: {faq_updated}")
         print(f"Editorial min inlinks: {before_min} | <3 inlinks: {before_low}")
