@@ -24,15 +24,17 @@ jobs:
         with:
           python-version: '3.12'
 
-      - name: Programmatic Sitemap & News Freshness Sync (Scheduled/Manual)
+      - name: Programmatic Sitemap, Content Matrix & Off-Page Sync (Scheduled/Manual)
         if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
         run: |
           python3 scripts/seo_suite.py sync
-          if [ -n "$(git status --porcelain sitemap.xml sitemap_index.xml news-sitemap.xml)" ]; then
+          python3 scripts/content_strategy_engine.py --apply --verify
+          python3 scripts/offpage_ai_engine.py generate
+          if [ -n "$(git status --porcelain sitemap.xml sitemap_index.xml news-sitemap.xml data/content-strategy-matrix.json offpage_pack/)" ]; then
             git config user.name "github-actions[bot]"
             git config user.email "github-actions[bot]@users.noreply.github.com"
-            git add sitemap.xml sitemap_index.xml news-sitemap.xml
-            git commit -m "chore(seo): automated programmatic sitemap & news-sitemap sync"
+            git add sitemap.xml sitemap_index.xml news-sitemap.xml data/content-strategy-matrix.json offpage_pack/
+            git commit -m "chore(seo): automated sitemap, SERP matrix & off-page sync"
             git push
           fi
 
@@ -77,9 +79,21 @@ jobs:
             python3 scripts/google_indexing_sync.py --mode=all --limit=200
           fi
 
-      - name: Audit Live Endpoints
+      - name: Audit Live Endpoints & Calibrate Cloudflare Edge Indexing
         if: success()
-        run: python3 scripts/offpage_ai_engine.py audit
+        env:
+          INDEXING_SECRET: ${{ secrets.INDEXING_SECRET }}
+        run: |
+          python3 scripts/offpage_ai_engine.py audit
+          curl -fsS https://prideworld.city/api/health
+          echo ""
+          if [ -n "$INDEXING_SECRET" ]; then
+            curl -fsS -X POST https://prideworld.city/api/indexing \
+              -H "Content-Type: application/json" \
+              -H "Authorization: Bearer $INDEXING_SECRET" \
+              -d '{"mode":"priority","limit":50}'
+            echo ""
+          fi
 
       - name: Gemini API SEO & E-E-A-T Calibration Audit
         if: success()
