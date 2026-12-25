@@ -1,0 +1,461 @@
+#!/usr/bin/env python3
+"""
+Google Programmatic SEO (pSEO) Generator for Pride World City, Charholi.
+Generates genuinely unique, data-rich Project x Location x Real Estate Market
+pages compliant with Google Helpful Content, E-E-A-T, Speakable, and 10-gate
+SERP standards.
+"""
+
+import html
+import json
+import os
+import re
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+NOW_ISO = "2026-12-25T18:30:00+05:30"
+
+PAGES = [
+    {
+        "slug": "pride-world-city-charholi-vs-kharadi-eon-it-park-homes",
+        "title": "Pride World City Charholi vs Kharadi EON IT Homes [2026]",
+        "desc": "Compare Pride World City, Charholi (₹7,200–₹8,800/sq.ft) vs Kharadi EON IT Park (₹10,500–₹13,800/sq.ft). Save ₹40L–₹60L* with an 18-min IT commute.",
+        "h1": "Pride World City, Charholi vs Kharadi EON IT Park Homes [2026]",
+        "kicker": "EAST PUNE IT CORRIDOR &bull; KHARADI VS CHARHOLI",
+        "cat": "compare",
+        "cat_label": "IT Corridor Comparison",
+        "sub": "18-Min Kharadi EON Commute &amp; ₹40L–₹60L* Savings",
+        "answer": "IT professionals working at Kharadi EON IT Park &amp; World Trade Center save ₹40–₹60 Lacs* on 2 &amp; 3 BHK homes by choosing Pride World City, Charholi (₹7,200–₹8,800/sq.ft) over Kharadi (₹10,500–₹13,800/sq.ft), with an 18-minute (11.2 km) commute and a 400-acre township lifestyle.",
+        "rows": [
+            ("Average Rate (₹/sq.ft)", "₹7,200 – ₹8,800 / sq.ft", "₹10,500 – ₹13,800 / sq.ft"),
+            ("2 BHK Entry Budget", "₹68 – ₹99 Lacs* (Boston, Valencia)", "₹1.15 – ₹1.60 Cr+"),
+            ("3 BHK &amp; Duplex Budget", "₹1.10 – ₹1.85 Cr* (Miami, Montreal)", "₹1.75 – ₹2.80 Cr+"),
+            ("Commute to EON IT Park", "18 mins (11.2 km) via Lohegaon–Wagholi", "5 – 12 mins (peak-hour internal traffic)"),
+            ("Township Scale &amp; Open Space", "400 Acres • 70% Open Greens • 7-Acre Lake", "Mostly standalone 2–15 acre gated societies"),
+            ("Gross Rental Yield", "4.8% – 6.0% (low capital base)", "3.5% – 4.3% (high acquisition cost)"),
+        ],
+        "cols": ("Metric", "Pride World City, Charholi", "Kharadi / EON IT Park"),
+        "faqs": [
+            ("How long does it take to commute from Pride World City Charholi to Kharadi EON IT Park?", "The commute from Pride World City Charholi (412105) to Kharadi EON IT Park and World Trade Center is approximately 18 minutes (11.2 km) via the Lohegaon–Wagholi corridor."),
+            ("How much cheaper is Pride World City Charholi compared to Kharadi in 2026?", "Buyers save 30%–38% (roughly ₹40–₹60 Lacs* on a 2 or 3 BHK) at Pride World City (₹7,200–₹8,800/sq.ft) compared to Kharadi EON IT Park (₹10,500–₹13,800/sq.ft)."),
+            ("Which Pride World City clusters are best for Kharadi IT professionals?", "Boston Central (2 BHK from ₹68L*), Valencia (2 & 3 BHK from ₹92.49L*), Miami (2–4.5 BHK from ₹92L*), and ready-to-move Kingsbury/Manhattan are top picks for IT buyers."),
+            ("Does Pride World City have fiber broadband and co-working spaces for hybrid IT work?", "Yes, Pride World City offers dual-ISP FTTH fiber readiness across residential towers and dedicated gigabit co-working lounges in Pride SoHo and Pride Tech Park."),
+        ],
+    },
+    {
+        "slug": "pride-world-city-charholi-vs-viman-nagar-airport-flats",
+        "title": "Pride World City Charholi vs Viman Nagar Airport Flats [2026]",
+        "desc": "Compare Pride World City, Charholi (10 min to PNQ Airport, from ₹68L*) vs Viman Nagar flats (₹12,500–₹19,500/sq.ft). New MahaRERA towers vs older stock.",
+        "h1": "Pride World City, Charholi vs Viman Nagar &amp; Airport Flats [2026]",
+        "kicker": "AVIATION &amp; VIMAN NAGAR CATCHMENT &bull; BUYER COMPARISON",
+        "cat": "compare",
+        "cat_label": "Airport &amp; Viman Nagar",
+        "sub": "10 Min to PNQ Airport at Half Viman Nagar Prices",
+        "answer": "Located just 4.8 km (10 minutes) from Pune International Airport and 15 minutes from Viman Nagar &amp; Phoenix Marketcity, Pride World City, Charholi delivers modern MahaRERA-registered 2–4.5 BHK homes at ₹7,200–₹8,800/sq.ft—roughly half of Viman Nagar's ₹12,500–₹19,500/sq.ft.",
+        "rows": [
+            ("2026 Price per sq.ft", "₹7,200 – ₹8,800 / sq.ft", "₹12,500 – ₹19,500 / sq.ft"),
+            ("Pune Airport (PNQ) Distance", "4.8 km (10 mins signal-free)", "2 – 4 km (5 – 10 mins)"),
+            ("2 BHK Typical Price", "₹68 – ₹99 Lacs* (New MahaRERA)", "₹1.35 – ₹2.20 Cr (mostly 12–20 yr old)"),
+            ("On-Campus School &amp; Clubhouse", "GIIS International School + 50,000 sq.ft Club Royale", "External schools; limited society amenities"),
+            ("Parking &amp; Open Space", "70% open greens, podium parking &amp; 24m roads", "Congested internal lanes; scarce visitor parking"),
+            ("Appreciation Runway (2026–2030)", "High (Airport T2 + PMRDA Ring Road)", "Mature / capped percentage upside"),
+        ],
+        "cols": ("Parameter", "Pride World City, Charholi", "Viman Nagar"),
+        "faqs": [
+            ("How far is Pride World City Charholi from Viman Nagar and Pune Airport?", "Pride World City Charholi is 4.8 km (10 minutes) from Pune International Airport (Lohegaon) and 8.5 km (15 minutes) from Viman Nagar and Phoenix Marketcity."),
+            ("Why are aviation, defence, and NRI buyers shifting from Viman Nagar to Pride World City?", "Viman Nagar has scarce new-build inventory priced at ₹12,500–₹19,500/sq.ft, whereas Pride World City offers new MahaRERA towers, 70% open space, and a 7-acre lake at nearly half the ticket size."),
+            ("Are there ready-to-move 0% GST flats near Viman Nagar at Pride World City?", "Yes, Kingsbury, Brooklyn, and Manhattan clusters at Pride World City offer delivered/resale 1, 2, and 3 BHK flats with 0% GST near Viman Nagar."),
+            ("Does Pride World City provide airport pickup for outstation and NRI site visits?", "Yes, Pride World City offers complimentary private sedan pickup from Pune International Airport (4.8 km) and Pune hotels via +91 77440 09295."),
+        ],
+    },
+    {
+        "slug": "pride-world-city-charholi-vs-wakad-hinjawadi-baner",
+        "title": "Pride World City Charholi vs Wakad, Hinjawadi &amp; Baner [2026]",
+        "desc": "Compare Pride World City, Charholi (North-East Pune, 400 acres) vs West Pune (Wakad, Hinjawadi, Baner) on price, water, traffic &amp; Ring Road ROI.",
+        "h1": "Pride World City, Charholi vs Wakad, Hinjawadi &amp; Baner [2026]",
+        "kicker": "EAST VS WEST PUNE &bull; TOWNSHIP BENCHMARK",
+        "cat": "compare",
+        "cat_label": "East vs West Pune",
+        "sub": "Charholi 400-Acre Township vs Wakad, Baner &amp; Hinjawadi",
+        "answer": "While West Pune (Baner ₹11,000–₹15,000/sq.ft, Hinjawadi/Wakad ₹8,400–₹10,800/sq.ft) faces severe peak-hour congestion and tanker dependency in several pockets, Pride World City, Charholi offers ₹7,200–₹8,800/sq.ft pricing, 7-Acre Lake/STP water security, and 10-minute Pune Airport access.",
+        "rows": [
+            ("2026 Rate Benchmark", "₹7,200 – ₹8,800 / sq.ft", "₹8,400 – ₹15,000 / sq.ft"),
+            ("Water Supply Resilience", "7-Acre Lake + Decentralized STP + Rainwater", "Mixed; summer tanker reliance in several pockets"),
+            ("Airport &amp; East Pune IT", "10 min to PNQ Airport • 18 min to Kharadi", "45–75 min across city to Airport &amp; Kharadi"),
+            ("Ring Road Connectivity", "1.8 km to PMRDA 128 km Ring Road", "Connected on western arc (Hinjawadi–Wakad)"),
+            ("Township Masterplan", "400-acre unified Pride Group masterplan", "Fragmented multi-builder plots (except Blue Ridge/Life Republic)"),
+            ("Entry 2 BHK Ticket", "₹68 – ₹99 Lacs*", "₹85 Lacs – ₹1.65 Cr"),
+        ],
+        "cols": ("Comparison Factor", "Pride World City, Charholi", "Wakad / Hinjawadi / Baner"),
+        "faqs": [
+            ("Is Pride World City Charholi better than Wakad or Hinjawadi for families in 2026?", "For buyers prioritizing lower entry pricing (₹7,200–₹8,800/sq.ft), 10-minute Pune Airport access, operational GIIS school on campus, and STP/lake water security, Pride World City Charholi outperforms congested West Pune pockets."),
+            ("How will the PMRDA Ring Road connect Charholi to Hinjawadi and Wakad?", "Once operational, the 128 km PMRDA Ring Road (1.8 km from Charholi) will link North-East Pune (Charholi) directly with Chakan, Bhosari, and Hinjawadi without crossing central Pune traffic."),
+            ("What duplex and luxury options exist at Pride World City compared to Baner?", "Montreal (4 BHK Duplexes), Long Island (3 & 4 BHK Sky Villas), and Miami (4.5 BHK Sky Penthouses) deliver Baner-grade luxury at 25%–35% lower cost."),
+            ("Can NRI investors earn higher rental yields in Charholi than Baner?", "Because acquisition costs are lower in Charholi while Airport/Kharadi tenant demand remains strong, gross rental yields at Pride World City average 4.8%–6.0% compared to 3.2%–4.0% in Baner."),
+        ],
+    },
+    {
+        "slug": "pride-world-city-charholi-price-per-sqft-appreciation-2026-2030",
+        "title": "Charholi Price per sq.ft &amp; Appreciation 2026–2030 | PWC",
+        "desc": "Pride World City, Charholi price per sq.ft trends (₹7,200–₹8,800/sq.ft), Ready Reckoner rates, 2026–2030 appreciation drivers &amp; rental ROI.",
+        "h1": "Pride World City, Charholi Price per sq.ft &amp; Appreciation Forecast [2026–2030]",
+        "kicker": "CHARHOLI MARKET DATA &bull; PRICE PER SQ.FT &amp; ROI",
+        "cat": "research",
+        "cat_label": "Price Trends &amp; ROI",
+        "sub": "₹7,200–₹8,800/sq.ft Rates &amp; 2026–2030 Forecast",
+        "answer": "In 2026, Pride World City, Charholi (412105) trades at ₹7,200–₹8,800 per sq.ft depending on cluster and lake/valley facing, up from ~₹5,400/sq.ft in 2021. Airport T2 expansion, PMRDA Ring Road, and Kharadi–Viman Nagar spillover position Charholi for strong 2026–2030 capital appreciation.",
+        "rows": [
+            ("2021–2022 Township Avg.", "₹5,200 – ₹5,800 / sq.ft", "Delivered Kingsbury/Brooklyn base phase"),
+            ("2024–2025 Township Avg.", "₹6,400 – ₹7,400 / sq.ft", "GIIS, Club Royale &amp; Town Plaza operational"),
+            ("2026 Current Rate Band", "₹7,200 – ₹8,800 / sq.ft", "Valencia, Wellington, Miami, Montreal, Boston"),
+            ("Luxury Sky Villas / Lakefront", "₹8,800 – ₹10,200 / sq.ft", "Long Island, Miami Sky Penthouses, Wellington XL"),
+            ("Charholi Ready Reckoner Advantage", "Lower stamp duty base vs Viman Nagar", "Saves ₹3–₹6 Lacs in registration &amp; stamp duty"),
+            ("Gross Rental Yield (2026)", "4.8% – 6.0% p.a.", "Driven by Airport, Viman Nagar, Kharadi &amp; MIDC"),
+        ],
+        "cols": ("Timeline / Segment", "Rate / Yield Benchmark", "Key Market Driver"),
+        "faqs": [
+            ("What is the current price per sq.ft at Pride World City, Charholi in 2026?", "Active residential clusters at Pride World City, Charholi range from ₹7,200 to ₹8,800 per sq.ft on RERA carpet/saleable benchmarks, with entry 2 BHKs starting at ₹68 Lacs* (Boston) and flagship Valencia 2 BHKs at ₹92.49 Lacs* all-inclusive."),
+            ("Why has Charholi Budruk outperformed neighbouring micro-markets since 2021?", "Charholi combines 400-acre township execution by Pride Purple Group with 10-minute Pune Airport proximity, PCMC/PMRDA road widening, and significantly lower base prices than Viman Nagar and Kharadi."),
+            ("What are the main appreciation catalysts for Pride World City from 2026 to 2030?", "Pune International Airport terminal expansion, the 128 km PMRDA Ring Road (1.8 km away), Metro feeder links, and Pride Tech Park commercial absorption inside the township."),
+            ("How do stamp duty and Ready Reckoner rates benefit Charholi buyers?", "Charholi Budruk carries a lower government Ready Reckoner valuation than Viman Nagar or Kharadi, reducing absolute stamp duty (6% female / 7% male) and registration outflow."),
+        ],
+    },
+    {
+        "slug": "pride-world-city-charholi-pimpri-chinchwad-pcmc-bhosari-chakan",
+        "title": "Pride World City Charholi for PCMC, Bhosari &amp; Chakan Buyers",
+        "desc": "Why PCMC, Bhosari MIDC, Chakan Auto Hub &amp; Moshi professionals choose Pride World City, Charholi (400-acre township, ₹68L*–₹2.15Cr*).",
+        "h1": "Pride World City, Charholi for PCMC, Bhosari MIDC &amp; Chakan Buyers [2026]",
+        "kicker": "PCMC &amp; INDUSTRIAL BELT &bull; EXECUTIVE HOUSING",
+        "cat": "corridor",
+        "cat_label": "PCMC &amp; MIDC Hub",
+        "sub": "12–22 Min to Bhosari MIDC, Chakan &amp; Moshi",
+        "answer": "Senior engineers, plant heads, and business owners working across Bhosari MIDC (12 min), Moshi (14 min), and Chakan Auto Hub (22 min) choose Pride World City, Charholi for its 400-acre PCMC-border township scale, GIIS international school, and 10-minute Pune Airport access.",
+        "rows": [
+            ("Bhosari MIDC / Spine Road", "12 – 15 mins (8.5 km)", "Direct Alandi–Bhosari arterial access"),
+            ("Moshi &amp; Pune Int'l Exhibition", "14 mins (9.5 km)", "Smooth northern PCMC corridor"),
+            ("Chakan Auto &amp; EV Hub", "22 – 25 mins (18 km)", "Zero city-center bottlenecks"),
+            ("Pune Airport (Lohegaon)", "10 mins (4.8 km)", "Ideal for CXO &amp; vendor travel"),
+            ("Kharadi / Viman Nagar", "15 – 18 mins", "Dual-income IT + Manufacturing families"),
+            ("On-Campus Schooling", "GIIS International School", "Replaces long PCMC school commutes"),
+        ],
+        "cols": ("Hub / Advantage", "Distance / Time from Charholi", "Why PCMC Buyers Upgrade"),
+        "faqs": [
+            ("Is Pride World City Charholi well-connected to Bhosari MIDC and Chakan?", "Yes, Pride World City is 12–15 minutes from Bhosari MIDC, 14 minutes from Moshi, and 22–25 minutes from the Chakan industrial and EV corridor."),
+            ("Why do PCMC families upgrade from Moshi or Chikhali to Pride World City Charholi?", "Pride World City offers an integrated 400-acre gated ecosystem with an operational GIIS school, 50,000 sq.ft. Club Royale, 7-acre lake, and direct 10-minute Pune Airport connectivity."),
+            ("Which Pride World City configurations suit dual-income PCMC + IT couples?", "Valencia (2 & 3 BHK), Wellington (3 BHK XL), and Montreal (4 BHK Duplexes) sit centrally between Bhosari/Chakan MIDC and Viman Nagar/Kharadi IT hubs."),
+            ("Are SBI, HDFC, and ICICI home loans approved for PCMC buyers at Pride World City?", "Yes, all MahaRERA-registered clusters at Pride World City are pre-approved by SBI, HDFC, ICICI, Axis, and Kotak Mahindra Bank."),
+        ],
+    },
+    {
+        "slug": "pride-world-city-charholi-duplex-penthouse-sky-villas-pune",
+        "title": "4 BHK Duplex, Penthouse &amp; Sky Villas at Pride World City",
+        "desc": "Explore luxury 4 BHK Duplexes, 4.5 BHK Sky Penthouses &amp; Villas at Pride World City, Charholi: Montreal, Long Island, Miami &amp; Notting Hill.",
+        "h1": "4 BHK Duplexes, Sky Villas &amp; Penthouses at Pride World City, Charholi [2026]",
+        "kicker": "LUXURY PORTFOLIO &bull; DUPLEXES &amp; SKY VILLAS",
+        "cat": "bhk",
+        "cat_label": "Luxury Duplexes",
+        "sub": "Montreal, Long Island, Miami 4.5 BHK &amp; Notting Hill",
+        "answer": "Pride World City, Charholi features North-East Pune's premier luxury collection: 4 BHK Duplexes in Montreal (up to 1,850 sq.ft.), 3 &amp; 4 BHK Sky Villas in Long Island (from ₹2.15 Cr*), 4.5 BHK Sky Penthouses in Miami (up to 2,240 sq.ft.), and Notting Hill residences.",
+        "rows": [
+            ("Pride Montreal", "3 &amp; 4 BHK Duplexes", "740 – 1,850 sq.ft.", "Smart automation &amp; double-height living (P52100077138)"),
+            ("Pride Long Island", "3 &amp; 4 BHK Sky Villas", "1,400 – 2,100+ sq.ft.", "From ₹2.15 Cr* • Ultra-low-density luxury decks"),
+            ("Pride Miami", "3 &amp; 4.5 BHK Sky Penthouses", "1,100 – 2,240 sq.ft.", "Art-Deco lakefront towers (PR1260002600188)"),
+            ("Pride Notting Hill", "Luxury Villas &amp; Duplexes", "Custom villa layouts", "Private garden &amp; terrace living inside 400 acres"),
+            ("Pride Wellington XL", "3 BHK XL Lake-View", "1,150 – 1,420 sq.ft.", "Facing 7-Acre Central Lake &amp; Club Royale"),
+        ],
+        "cols": ("Luxury Cluster", "Configurations", "RERA Carpet Band", "Signature Highlight"),
+        "faqs": [
+            ("Which clusters in Pride World City Charholi offer 4 BHK Duplexes and Sky Villas?", "Montreal offers 4 BHK Duplexes, Long Island offers 3 & 4 BHK Sky Villas (from ₹2.15 Cr*), Miami offers 4.5 BHK Sky Penthouses, and Notting Hill features luxury villa/duplex residences."),
+            ("How do Pride World City luxury duplex prices compare to Koregaon Park or Kalyani Nagar?", "Buyers get 1,850–2,240 sq.ft. RERA carpet sky villas and duplexes in a 400-acre gated lakefront township at roughly 40%–50% lower cost than Koregaon Park or Kalyani Nagar."),
+            ("Do luxury clusters get full access to Club Royale and the 7-Acre Lake?", "Yes, all residents enjoy access to the 50,000 sq.ft. Club Royale, Olympic-size pool, 10-acre sports arena, and 7-acre central lake promenade."),
+            ("Can NRIs purchase 4 BHK duplexes or sky villas remotely?", "Yes, NRI buyers from Dubai, USA, UK, Europe, and Singapore can book remotely via virtual sample-flat walkthroughs and Power of Attorney support (+91 77440 09295)."),
+        ],
+    },
+    {
+        "slug": "pride-world-city-charholi-ready-to-move-oc-received-flats",
+        "title": "Ready-to-Move 0% GST Flats at Pride World City Charholi",
+        "desc": "Buy OC-received, 0% GST ready-to-move &amp; resale 1, 2 &amp; 3 BHK flats in Pride World City, Charholi: Kingsbury, Brooklyn &amp; Manhattan.",
+        "h1": "Ready-to-Move &amp; 0% GST OC Flats at Pride World City, Charholi [2026]",
+        "kicker": "ZERO GST READY INVENTORY &bull; IMMEDIATE POSSESSION",
+        "cat": "bhk",
+        "cat_label": "Ready 0% GST Flats",
+        "sub": "Kingsbury, Brooklyn &amp; Manhattan OC-Received Homes",
+        "answer": "Homebuyers seeking immediate possession with 0% GST can choose delivered, OC-received 1, 2 &amp; 3 BHK flats across Pride Brooklyn (from ₹54L*), Pride Manhattan (from ₹68L*), and Pride Kingsbury (from ₹78L*) inside Pride World City, Charholi.",
+        "rows": [
+            ("Pride Brooklyn", "1 BHK &amp; 2 BHK", "560 – 780 sq.ft.", "₹54 Lacs*+ • 0% GST • High rental demand"),
+            ("Pride Manhattan", "2 BHK &amp; 3 BHK", "730 – 1,080 sq.ft.", "₹68 Lacs*+ • 0% GST • Next to Town Plaza"),
+            ("Pride Kingsbury", "2 BHK &amp; 3 BHK", "765 – 1,120 sq.ft.", "₹78 Lacs*+ • 0% GST • Delivered / few units"),
+            ("Immediate Rental Income", "₹18,000 – ₹34,000/mo", "10,000+ residents ecosystem", "Zero waiting period; instant tenant occupancy"),
+        ],
+        "cols": ("Ready Cluster", "Configurations", "RERA Carpet", "Starting Value &amp; Status"),
+        "faqs": [
+            ("Which clusters in Pride World City Charholi are ready-to-move with Occupation Certificate (OC)?", "Pride Brooklyn, Pride Manhattan, and Pride Kingsbury (MahaRERA P52100000854) are delivered residential enclaves with ready/resale inventory."),
+            ("Do ready-to-move OC flats at Pride World City save 5% GST?", "Yes, completed apartments with an Occupation Certificate (OC) attract 0% GST, saving buyers 5% compared to under-construction bookings."),
+            ("What is the monthly rental potential for ready 1 & 2 BHK flats in Brooklyn or Manhattan?", "Ready 1 and 2 BHK units command strong rental demand from Airport, Viman Nagar, and Kharadi IT professionals, delivering 4.8%–6.0% gross annual yields."),
+            ("How can I check available ready-to-move resale or developer inventory today?", "Call +91 77440 09295 or book a VIP site visit to inspect ready OC units and verified cost sheets across Brooklyn, Manhattan, and Kingsbury."),
+        ],
+    },
+    {
+        "slug": "pride-world-city-charholi-schools-colleges-hospitals-it-parks-distance",
+        "title": "Pride World City Charholi Distance Map: Schools, IT &amp; Airport",
+        "desc": "Exact km &amp; drive-time matrix from Pride World City, Charholi (412105) to Pune Airport, GIIS, D.Y. Patil, Viman Nagar, Kharadi EON &amp; hospitals.",
+        "h1": "Pride World City, Charholi Distance Matrix: Schools, Hospitals, Airport &amp; IT Parks",
+        "kicker": "CHARHOLI 412105 &bull; VERIFIED TRAVEL TIME MATRIX",
+        "cat": "corridor",
+        "cat_label": "Distance Matrix",
+        "sub": "Verified Km &amp; Drive Times from Charholi 412105",
+        "answer": "From Pride World City, Charholi Budruk (18.6227° N, 73.9159° E), GIIS International School &amp; Town Plaza are inside the campus (0–3 min), D.Y. Patil Knowledge City is 3 min, Pune Airport is 10 min (4.8 km), Viman Nagar is 15 min (8.5 km), and Kharadi EON IT Park is 18 min (11.2 km).",
+        "rows": [
+            ("GIIS International School", "Education (On-Campus)", "0.2 km (2 mins walk)", "Operational inside Pride World City"),
+            ("D.Y. Patil Knowledge City", "University &amp; Medical", "1.2 km (3 mins)", "Adjacent to township boundary"),
+            ("Town Plaza &amp; Clinics", "Retail &amp; Healthcare", "0.5 km (3 mins)", "On-campus groceries, pharmacy &amp; cafes"),
+            ("Pune Int'l Airport (PNQ)", "Aviation Hub", "4.8 km (10 mins)", "Signal-free Airport Road link"),
+            ("Viman Nagar / Phoenix Mall", "Commercial &amp; Lifestyle", "8.5 km (15 mins)", "Direct Lohegaon–Viman Nagar route"),
+            ("Kharadi EON IT Park &amp; WTC", "IT / SEZ Employment", "11.2 km (18 mins)", "East Pune's largest IT hub"),
+            ("Bhosari MIDC / Moshi", "Manufacturing &amp; Auto", "8.5 – 9.5 km (12–14 mins)", "PCMC industrial employment belt"),
+            ("PMRDA Ring Road Interchange", "Express Highway", "1.8 km (4 mins)", "128 km Pune Ring Road growth catalyst"),
+        ],
+        "cols": ("Landmark / Hub", "Category", "Distance &amp; Drive Time", "Connectivity Note"),
+        "faqs": [
+            ("What is the exact PIN code and GPS location of Pride World City, Charholi?", "Pride World City is located in Charholi Budruk, Pune, Maharashtra 412105 (GPS: 18.6226969, 73.9159102), adjacent to D.Y. Patil Knowledge City."),
+            ("Are schools and daily-needs stores already operational inside Pride World City?", "Yes, Global Indian International School (GIIS), Town Plaza retail, Club Royale, and the 7-acre central lake are already operational inside the 400-acre township."),
+            ("How close are multi-specialty hospitals to Pride World City Charholi?", "On-campus clinics and pharmacies operate at Town Plaza, while D.Y. Patil Hospital (3 min) and Manipal/Sahyadri/Ruby Hall hospitals in Viman Nagar–Kharadi are 12–18 minutes away."),
+            ("Is there public transport and cab availability from Pride World City Charholi?", "Yes, PMPML bus connectivity, Uber/Ola cab availability (aided by the 10-minute airport corridor), and internal township walkways serve residents 24x7."),
+        ],
+    },
+]
+
+
+def render_page(p):
+    url = f"https://prideworld.city/{p['slug']}"
+    title_esc = html.escape(p["title"], quote=True)
+    desc_esc = html.escape(p["desc"], quote=True)
+    headers_html = "".join(f'<th style="padding:12px 14px;">{c}</th>' for c in p["cols"])
+    rows_html = "\n".join(
+        "<tr>" + "".join(f'<td style="padding:11px 14px;border-bottom:1px solid #e2e8f0;">{cell}</td>' for cell in row) + "</tr>"
+        for row in p["rows"]
+    )
+    faq_cards = "\n".join(
+        f'          <div>\n'
+        f'            <h3 style="font-size:1.02rem;margin:0 0 0.35rem;color:var(--navy);">{i}. {html.escape(q)}</h3>\n'
+        f'            <p style="margin:0;color:var(--text-muted);line-height:1.65;">{html.escape(a)}</p>\n'
+        f'          </div>'
+        for i, (q, a) in enumerate(p["faqs"], 1)
+    )
+    jsonld = {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "Article",
+                "headline": html.unescape(p["title"]),
+                "description": html.unescape(p["desc"]),
+                "image": ["https://prideworld.city/assets/images/Scene_01_aerial-view.webp"],
+                "author": {"@type": "Organization", "name": "Pride World City Research Desk"},
+                "publisher": {
+                    "@type": "Organization",
+                    "name": "Pride World City — Pride World City Portal",
+                    "logo": {"@type": "ImageObject", "url": "https://prideworld.city/assets/images/favicon-192.png"},
+                },
+                "datePublished": NOW_ISO,
+                "dateModified": NOW_ISO,
+                "mainEntityOfPage": url,
+                "speakable": {
+                    "@type": "SpeakableSpecification",
+                    "cssSelector": ["h1", ".answer-box"],
+                },
+            },
+            {
+                "@type": "BreadcrumbList",
+                "itemListElement": [
+                    {"@type": "ListItem", "position": 1, "name": "Pride World City", "item": "https://prideworld.city/"},
+                    {"@type": "ListItem", "position": 2, "name": "Guides & Directory", "item": "https://prideworld.city/articles"},
+                    {"@type": "ListItem", "position": 3, "name": html.unescape(p["title"]), "item": url},
+                ],
+            },
+            {
+                "@type": "FAQPage",
+                "mainEntity": [
+                    {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}}
+                    for q, a in p["faqs"]
+                ],
+            },
+        ],
+    }
+
+    return f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>{title_esc}</title>
+  <meta name="description" content="{desc_esc}">
+  <meta name="keywords" content="Pride World City, Pride World City Charholi, Pride World City Charoli, Pride World City Pune, Pride World City Charholi Budruk, Pride Purple Group Charholi, {title_esc}" />
+  <link rel="canonical" href="{url}">
+  <link rel="alternate" hreflang="en-in" href="{url}">
+  <link rel="alternate" hreflang="x-default" href="{url}">
+  <link rel="sitemap" type="application/xml" title="Sitemap" href="https://prideworld.city/sitemap_index.xml" />
+  <link rel="alternate" type="application/rss+xml" title="Pride World City Charholi RSS Feed" href="https://prideworld.city/feed.xml" />
+  <link rel="alternate" type="application/feed+json" title="Pride World City Charholi JSON Feed" href="https://prideworld.city/feed.json" />
+  <link rel="alternate" type="text/plain" title="LLMs Grounding" href="https://prideworld.city/llms.txt">
+  <link rel="alternate" type="text/plain" title="LLMs Full Knowledge Base" href="https://prideworld.city/llms-full.txt">
+  <link rel="alternate" type="application/json" title="AI Verified Facts JSON" href="https://prideworld.city/ai-facts.json">
+  <link rel="search" type="application/opensearchdescription+xml" title="Pride World City Search" href="/opensearch.xml">
+  <meta property="article:modified_time" content="{NOW_ISO}">
+  <meta name="geo.region" content="IN-MH">
+  <meta name="geo.placename" content="Charholi Budruk, Pune, Maharashtra, India">
+  <meta name="geo.position" content="18.6226969;73.9159102">
+  <meta name="ICBM" content="18.6226969, 73.9159102">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+  <meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+  <meta name="bingbot" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+  <meta name="theme-color" content="#fbfcfb">
+  <meta property="og:title" content="{title_esc}">
+  <meta property="og:site_name" content="Pride World City">
+  <meta property="application-name" content="Pride World City">
+  <meta property="og:description" content="{desc_esc}">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="{url}">
+  <meta property="og:image" content="https://prideworld.city/assets/images/Scene_01_aerial-view.webp">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta property="og:locale" content="en_IN">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{title_esc}">
+  <meta name="twitter:description" content="{desc_esc}">
+  <meta name="twitter:image" content="https://prideworld.city/assets/images/Scene_01_aerial-view.webp">
+  <script type="application/ld+json">{json.dumps(jsonld, ensure_ascii=False, indent=2)}</script>
+  <link rel="icon" type="image/png" href="assets/images/favicon-32.png" sizes="32x32">
+  <link rel="icon" type="image/png" href="assets/images/favicon-192.png" sizes="192x192">
+  <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png" sizes="180x180">
+  <link rel="manifest" href="site.webmanifest">
+  <link rel="stylesheet" href="css/style.min.css?v=20261202f">
+</head>
+<body>
+  <header class="site-header scrolled">
+    <div class="container nav-wrapper">
+      <a href="/" class="brand-logo"><span class="logo-text">PRIDE WORLD CITY</span><span class="logo-sub">CHARHOLI BUDRUK, PUNE</span></a>
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-menu">
+          <li><a href="/">Township</a></li>
+          <li><a href="/valencia">Valencia</a></li>
+          <li><a href="/wellington">Wellington</a></li>
+          <li><a href="/miami">Miami</a></li>
+          <li><a href="/boston">Boston</a></li>
+          <li><a href="/articles">All Guides</a></li>
+        </ul>
+      </nav>
+      <div class="nav-cta">
+        <a href="tel:+917744009295" class="btn btn-outline-gold btn-sm">+91 77440 09295</a>
+        <a href="/pride-world-city-vip-site-visit" class="btn btn-gold btn-sm">Book VIP Tour</a>
+      </div>
+    </div>
+  </header>
+  <main id="mainContent">
+    <section class="section" style="padding-top:120px;">
+      <div class="container" style="max-width:960px;">
+        <nav aria-label="Breadcrumb" class="breadcrumb"><a href="/">Pride World City</a> &rsaquo; <a href="/articles">Guides</a> &rsaquo; <span>{html.escape(p["cat_label"])}</span></nav>
+        <span class="section-kicker">{p["kicker"]}</span>
+        <h1 style="font-size:clamp(1.85rem,3.5vw,2.6rem);line-height:1.18;margin:0.5rem 0 1rem;color:var(--navy);">{p["h1"]}</h1>
+        <p class="answer-box" style="background:rgba(184,134,11,0.08);border-left:3px solid var(--accent-gold,#b45309);padding:0.9rem 1.1rem;border-radius:0 8px 8px 0;color:var(--text-main);font-size:0.96rem;line-height:1.65;margin-bottom:1.5rem;">
+          <strong>Quick Answer:</strong> {p["answer"]}
+        </p>
+        <div style="overflow-x:auto;margin:1.5rem 0;">
+          <table style="width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--border);border-radius:12px;overflow:hidden;font-size:0.92rem;">
+            <thead><tr style="background:var(--navy);color:#fff;text-align:left;">{headers_html}</tr></thead>
+            <tbody>{rows_html}</tbody>
+          </table>
+        </div>
+        <div style="margin:2rem 0;background:#fff;border:1px solid var(--border);border-radius:12px;padding:1.5rem;">
+          <h2 style="font-size:1.3rem;margin:0 0 0.85rem;color:var(--navy);">Pride World City, Charholi (412105): Township &amp; Market Hardening Summary</h2>
+          <p style="color:var(--text-muted);line-height:1.7;margin:0 0 0.85rem;">
+            Developed across 400 acres in Charholi Budruk, North-East Pune by Pride Purple Group, <strong>Pride World City</strong> integrates residential enclaves with operational social infrastructure including Global Indian International School (GIIS), the 50,000 sq.ft. Club Royale clubhouse, a 7-acre central lakefront, Town Plaza retail, and 70% open green zones.
+          </p>
+          <ul style="margin:0;padding-left:1.25rem;color:var(--text-muted);line-height:1.8;">
+            <li><strong>Signal-Free Connectivity:</strong> 10 mins (4.8 km) to Pune International Airport, 15 mins (8.5 km) to Viman Nagar, 18 mins (11.2 km) to Kharadi EON IT Park, and 1.8 km to the proposed PMRDA 128 km Ring Road.</li>
+            <li><strong>MahaRERA &amp; Bank Approvals:</strong> Pre-approved home loans from SBI, HDFC, ICICI Bank, Axis Bank &amp; Kotak Mahindra Bank, with lower Charholi Ready Reckoner stamp duty (6% female / 7% male).</li>
+            <li><strong>Global NRI &amp; VIP Site Visit Desk:</strong> Virtual sample-flat walkthroughs, verified 2026 cost sheets, Power of Attorney (POA) assistance, and complimentary Pune Airport pickup via <strong>+91 77440 09295</strong>.</li>
+          </ul>
+        </div>
+        <div style="margin:2rem 0;background:#fff;border:1px solid var(--border);border-radius:12px;padding:1.5rem;">
+          <h2 style="font-size:1.3rem;margin:0 0 0.85rem;color:var(--navy);">Frequently Asked Questions</h2>
+          <div style="display:grid;gap:1rem;">
+{faq_cards}
+          </div>
+        </div>
+        <div class="silo-links-grid">
+          <a href="/" class="silo-link-chip">Main Township Portal</a>
+          <a href="/pride-world-city-price-list-cost-sheet-guide" class="silo-link-chip">2026 Price List</a>
+          <a href="/pride-world-city-vip-site-visit" class="silo-link-chip">Book VIP Site Visit</a>
+          <a href="/articles" class="silo-link-chip">All Township Guides</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer" style="border-top:1px solid var(--border-subtle);padding:2.5rem 0;background:var(--bg-secondary);">
+    <div class="container">
+      <div class="footer-bottom-bar">
+        <div>
+          <div>Project Developer: Pride Group (Pride Purple Group), Charoli (Charholi) Budruk, Pune - 412105. Direct Line: <a href="tel:+917744009295" style="color:var(--accent-gold);">+91 77440 09295</a></div>
+          <div style="margin-top:0.35rem;font-size:0.8rem;">
+            <a href="/" style="color:var(--accent-gold);margin-right:0.85rem;">Main Portal</a>
+            <a href="/privacy" style="color:var(--text-dim);text-decoration:underline;margin-right:0.85rem;">Privacy Policy</a>
+            <a href="/terms" style="color:var(--text-dim);text-decoration:underline;margin-right:0.85rem;">Terms &amp; MahaRERA</a>
+            <a href="/disclaimer" style="color:var(--text-dim);text-decoration:underline;margin-right:0.85rem;">Disclaimer</a>
+            <button type="button" data-open-consent class="consent-settings-btn">Cookie Settings</button>
+          </div>
+        </div>
+        <div style="font-size:0.76rem;color:var(--text-dim);max-width:540px;">
+          Verify MahaRERA at <a href="https://maharera.mahaonline.gov.in" target="_blank" rel="noopener noreferrer" style="color:var(--accent-gold);">maharera.mahaonline.gov.in</a>. *Prices are indicative base values; visuals are artistic impressions.
+        </div>
+      </div>
+    </div>
+  </footer>
+  <script src="/js/analytics.min.js?v=20261203a" defer></script>
+</body>
+</html>"""
+
+
+def update_articles_hub():
+    art_path = os.path.join(ROOT, "articles.html")
+    txt = open(art_path, encoding="utf-8").read()
+    added = 0
+    anchor = '<a href="/pune-real-estate-faqs-2026"'
+    idx = txt.find(anchor)
+    if idx == -1:
+        return 0
+    end_line = txt.find("</a>", idx) + 4
+    new_links = []
+    for p in PAGES:
+        href = f'/{p["slug"]}'
+        if f'href="{href}"' in txt:
+            continue
+        short_t = html.unescape(p["title"]).split("|")[0].split("[")[0].strip()
+        tags = re.sub(r"[^a-z0-9 ]+", " ", f"{p['slug']} {short_t} pride world city charholi pune".lower()).strip()
+        new_links.append(
+            f'          <a href="{href}" class="directory-item-link hub-searchable" data-cat="{p["cat"]}" data-tags="{tags}">'
+            f'<span class="directory-item-cat">{p["cat_label"]}</span>'
+            f'<span class="directory-item-title">{html.escape(short_t)}</span>'
+            f'<span class="directory-item-sub">{p["sub"]}</span></a>'
+        )
+        added += 1
+    if new_links:
+        txt = txt[:end_line] + "\n" + "\n".join(new_links) + txt[end_line:]
+        total_pages = len(
+            [f for f in os.listdir(ROOT) if f.endswith(".html") and f not in ("404.html", "google9xKf_BSnoDkWuk8Z7DlA5KdU0-tidOeoI4TO_zasd2s.html")]
+        )
+        txt = re.sub(r"All Pages \(\d+\)", f"All Pages ({total_pages})", txt)
+        open(art_path, "w", encoding="utf-8").write(txt)
+    return added
+
+
+def main():
+    created = 0
+    for p in PAGES:
+        out = os.path.join(ROOT, f"{p['slug']}.html")
+        open(out, "w", encoding="utf-8").write(render_page(p))
+        created += 1
+    hub_added = update_articles_hub()
+    print(f"Generated {created} pSEO pages | Registered {hub_added} links in articles.html")
+
+
+if __name__ == "__main__":
+    main()
