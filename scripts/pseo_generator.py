@@ -277,8 +277,8 @@ PAGES = [
 
 def render_page(p):
     url = f"https://prideworld.city/{p['slug']}"
-    title_esc = html.escape(p["title"], quote=True)
-    desc_esc = html.escape(p["desc"], quote=True)
+    title_esc = html.escape(html.unescape(p["title"]), quote=True)
+    desc_esc = html.escape(html.unescape(p["desc"]), quote=True)
     headers_html = "".join(f'<th style="padding:12px 14px;">{c}</th>' for c in p["cols"])
     rows_html = "\n".join(
         "<tr>" + "".join(f'<td style="padding:11px 14px;border-bottom:1px solid #e2e8f0;">{cell}</td>' for cell in row) + "</tr>"

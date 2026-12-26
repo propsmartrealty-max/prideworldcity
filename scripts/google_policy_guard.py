@@ -76,6 +76,10 @@ def audit_repo() -> int:
             errors.append(f"{f.name}: missing HTML5 <time datetime> freshness tag")
         if "application/ld+json" not in tl:
             errors.append(f"{f.name}: missing JSON-LD structured data")
+        if "&amp;amp;" in txt:
+            errors.append(f"{f.name}: double-escaped &amp;amp; entity")
+        if d.endswith("..."):
+            errors.append(f"{f.name}: truncated meta description ending in ...")
 
         # Flag suspicious hidden text > 150 chars (exclude interactive FAQ accordions & modals)
         for hm_div in re.finditer(r'(<div\b[^>]*style=["\'][^"\']*display\s*:\s*none[^"\']*["\'][^>]*>)(.*?)</div>', txt, re.S | re.I):
