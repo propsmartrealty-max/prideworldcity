@@ -74,6 +74,7 @@ async function dispatchEmailNotification(lead, whatsappUrl, env, targetEmail) {
   const { html, text } = buildLeadEmailContent(lead, whatsappUrl);
 
   // 0. Native Cloudflare Email Sending (Service Binding MAILER, direct SEND_EMAIL binding, or REST API)
+  const ccEmail = (env && env.LEAD_CC_EMAIL) || "propsmartrealty@gmail.com";
   const cfRecipients = [targetEmail, env && env.LEAD_FALLBACK_EMAIL]
     .filter((addr, idx, arr) => addr && arr.indexOf(addr) === idx);
 
@@ -86,6 +87,7 @@ async function dispatchEmailNotification(lead, whatsappUrl, env, targetEmail) {
           fromEmail: env.CF_EMAIL_FROM || "enquiries@prideworld.city",
           fromName: "Pride World City Portal",
           to: cfRecipients,
+          cc: ccEmail ? [ccEmail] : [],
           ...(lead.email ? { replyTo: lead.email } : {}),
           subject,
           html,
@@ -96,10 +98,10 @@ async function dispatchEmailNotification(lead, whatsappUrl, env, targetEmail) {
       if (mRes.ok && mJson && mJson.ok) {
         return {
           dispatched: true,
-          provider: mJson.recipient === targetEmail ? "cloudflare_email_binding" : "cloudflare_email_fallback",
+          provider: mJson.ccSent ? "cloudflare_email_binding_cc" : "cloudflare_email_binding",
           status: mRes.status,
-          needsActivation: false,
-          message: `Sent via Cloudflare Email Service to ${mJson.recipient}`
+          needsActivation: Boolean(mJson.ccPendingVerification && mJson.ccPendingVerification.length),
+          message: `Sent via Cloudflare Email Service to ${mJson.recipient}${mJson.ccSent ? ` (CC: ${ccEmail})` : ""}`
         };
       }
       lastDiagnostic = {
