@@ -100,6 +100,7 @@ async function dispatchEmailNotification(lead, whatsappUrl, env, targetEmail) {
       try {
         const cfRes = await fetch(`https://api.cloudflare.com/client/v4/accounts/${env.CF_ACCOUNT_ID}/email/sending/send`, {
           method: "POST",
+          signal: AbortSignal.timeout(4500),
           headers: {
             "X-Auth-Email": env.CF_EMAIL_AUTH_EMAIL,
             "X-Auth-Key": env.CF_EMAIL_API_KEY,
@@ -417,7 +418,7 @@ export async function onRequestPost(context) {
     // 8. Dispatch Private Server-Side Email (never return recipient email in HTTP response)
     const emailResult = await Promise.race([
       dispatchEmailNotification(leadRecord, whatsappUrl, env, notifyEmail),
-      new Promise(resolve => setTimeout(() => resolve({ dispatched: false, provider: "timeout", status: 0, needsActivation: false, message: "Edge upstream timeout" }), 6000))
+      new Promise(resolve => setTimeout(() => resolve({ dispatched: false, provider: "timeout", status: 0, needsActivation: false, message: "Edge upstream timeout" }), 12000))
     ]);
 
     return new Response(
