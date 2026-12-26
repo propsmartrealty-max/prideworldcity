@@ -62,6 +62,21 @@ def audit_repo() -> int:
         if 'rel="canonical"' not in txt:
             errors.append(f"{f.name}: missing canonical")
 
+        # HTML5 & Google Search Calibration gates
+        tl = txt.lower()
+        if not tl.lstrip().startswith("<!doctype html>"):
+            errors.append(f"{f.name}: missing HTML5 doctype")
+        for landmark in ("<main", "<header", "<nav", "<footer"):
+            if landmark not in tl:
+                errors.append(f"{f.name}: missing HTML5 landmark {landmark}>")
+        for meta_req in ('name="viewport"', 'name="author"', 'name="geo.region"', "max-image-preview:large"):
+            if meta_req.lower() not in tl:
+                errors.append(f"{f.name}: missing Google/HTML5 meta signal {meta_req}")
+        if "<time" not in tl:
+            errors.append(f"{f.name}: missing HTML5 <time datetime> freshness tag")
+        if "application/ld+json" not in tl:
+            errors.append(f"{f.name}: missing JSON-LD structured data")
+
         # Flag suspicious hidden text > 150 chars (exclude interactive FAQ accordions & modals)
         for hm_div in re.finditer(r'(<div\b[^>]*style=["\'][^"\']*display\s*:\s*none[^"\']*["\'][^>]*>)(.*?)</div>', txt, re.S | re.I):
             open_tag, inner_raw = hm_div.group(1), hm_div.group(2)
