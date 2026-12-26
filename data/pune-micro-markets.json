@@ -1,0 +1,55 @@
+{
+  "schemaVersion": "2026-12-26",
+  "primaryProject": {
+    "name": "Pride World City",
+    "physicalLocation": "Charholi Budruk, Pune, Maharashtra 412105",
+    "scale": "400-acre integrated township",
+    "clusters": ["Valencia", "Wellington", "Miami", "Montreal", "Boston", "Kingsbury", "Brooklyn", "Manhattan", "Atlantic", "SoHo", "Long Island", "Notting Hill", "Pride Tech Park"],
+    "geographicIntegrityRule": "Pride World City is physically located in Charholi Budruk, North Pune. All other 74 Pune micro-markets are mapped strictly as search catchment, commute corridors, or regional market comparisons."
+  },
+  "totalMicroMarkets": 75,
+  "regions": [
+    {
+      "id": "core-north-pune",
+      "name": "Core North Pune & Charholi Catchment",
+      "hubUrl": "https://prideworld.city/charholi-pune-real-estate",
+      "localities": ["Charholi Budruk", "Charholi BK", "Wadmukhwadi", "Dudulgaon", "Alandi", "Alandi Road", "Charholi Phata", "Chovisawadi", "Markal", "Chakan"]
+    },
+    {
+      "id": "airport-northeast-pune",
+      "name": "Airport & North-East Pune Corridor",
+      "hubUrl": "https://prideworld.city/flats-near-pune-airport-viman-nagar",
+      "localities": ["Lohegaon", "Lohgaon", "Porwal Road", "Dhanori", "Kalas", "Vishrantwadi", "Tingre Nagar", "Pune Airport"]
+    },
+    {
+      "id": "pcmc-north",
+      "name": "PCMC North & MIDC Belt",
+      "hubUrl": "https://prideworld.city/pride-world-city-charholi-pimpri-chinchwad-pcmc-bhosari-chakan",
+      "localities": ["Moshi", "Moshi Pradhikaran", "Chikhali", "Dighi", "Bhosari"]
+    },
+    {
+      "id": "pcmc-west",
+      "name": "PCMC West Growth Corridor",
+      "hubUrl": "https://prideworld.city/pride-world-city-charholi-vs-pcmc-west-pimpri-chinchwad-ravet-central-pune",
+      "localities": ["Pimpri", "Chinchwad", "Akurdi", "Nigdi", "Pradhikaran", "Ravet", "Kiwale", "Punawale", "Tathawade"]
+    },
+    {
+      "id": "east-southeast-pune",
+      "name": "East & South-East Pune IT & Township Corridor",
+      "hubUrl": "https://prideworld.city/pride-world-city-charholi-vs-kharadi-eon-it-park-homes",
+      "localities": ["Viman Nagar", "Kalyani Nagar", "Kharadi", "EON IT Park", "Kharadi Annex", "Wagholi", "Kesnand", "Bakori", "Mundhwa", "Hadapsar", "Magarpatta", "Amanora Park Town", "Keshav Nagar", "Manjari", "Fursungi", "Phursungi"]
+    },
+    {
+      "id": "central-pune",
+      "name": "Central Pune & Heritage Core",
+      "hubUrl": "https://prideworld.city/pride-world-city-charholi-vs-pcmc-west-pimpri-chinchwad-ravet-central-pune",
+      "localities": ["Yerawada", "Koregaon Park", "Koregaon Park Annexe", "Camp", "Shivajinagar", "Bund Garden", "Pune Railway Station", "Pune city"]
+    },
+    {
+      "id": "west-south-pune",
+      "name": "West, South & South-West Pune",
+      "hubUrl": "https://prideworld.city/pride-world-city-charholi-vs-south-pune-kondhwa-nibm-undri-hadapsar",
+      "localities": ["Wakad", "Hinjawadi", "Hinjawadi Phase 1", "Hinjawadi Phase 2", "Hinjawadi Phase 3", "Baner", "Balewadi", "Mahalunge", "Pashan", "Aundh", "Bavdhan", "Kothrud", "Kondhwa", "NIBM Road", "Undri", "Katraj", "Sinhgad Road", "Warje", "Dhayari"]
+    }
+  ]
+}
