@@ -73,9 +73,46 @@ async function dispatchEmailNotification(lead, whatsappUrl, env, targetEmail) {
   const subject = `New Pride World City Enquiry (${lead.referenceId}) - ${lead.cluster}`;
   const { html, text } = buildLeadEmailContent(lead, whatsappUrl);
 
-  // 0. Native Cloudflare Email Sending (Workers binding or REST API on verified prideworld.city)
+  // 0. Native Cloudflare Email Sending (Service Binding MAILER, direct SEND_EMAIL binding, or REST API)
   const cfRecipients = [targetEmail, env && env.LEAD_FALLBACK_EMAIL]
     .filter((addr, idx, arr) => addr && arr.indexOf(addr) === idx);
+
+  if (env && env.MAILER && typeof env.MAILER.fetch === "function") {
+    try {
+      const mRes = await env.MAILER.fetch("https://prideworldcity-mailer.internal/send", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          fromEmail: env.CF_EMAIL_FROM || "enquiries@prideworld.city",
+          fromName: "Pride World City Portal",
+          to: cfRecipients,
+          ...(lead.email ? { replyTo: lead.email } : {}),
+          subject,
+          html,
+          text
+        })
+      });
+      const mJson = await mRes.json().catch(() => ({}));
+      if (mRes.ok && mJson && mJson.ok) {
+        return {
+          dispatched: true,
+          provider: mJson.recipient === targetEmail ? "cloudflare_email_binding" : "cloudflare_email_fallback",
+          status: mRes.status,
+          needsActivation: false,
+          message: `Sent via Cloudflare Email Service to ${mJson.recipient}`
+        };
+      }
+      lastDiagnostic = {
+        dispatched: false,
+        provider: "cloudflare_email_binding",
+        status: mRes.status,
+        needsActivation: /recipient_plan_restricted/i.test(mJson.error || ""),
+        message: String(mJson.error || "").slice(0, 140)
+      };
+    } catch (err) {
+      lastDiagnostic = { dispatched: false, provider: "cloudflare_email_binding", status: 500, needsActivation: false, message: String(err && err.message || err).slice(0, 140) };
+    }
+  }
 
   if (env && env.SEND_EMAIL && typeof env.SEND_EMAIL.send === "function") {
     for (const recipient of cfRecipients) {
