@@ -18,6 +18,37 @@ function sanitizeStr(val, maxLen = 180) {
   return val.trim().replace(/[\u0000-\u001F\u007F<>]/g, "").slice(0, maxLen);
 }
 
+function escapeHtml(val) {
+  return String(val || "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function buildLeadEmailContent(lead, whatsappUrl) {
+  const rows = [
+    ["Reference ID", lead.referenceId],
+    ["Name", lead.name],
+    ["Phone", lead.phone],
+    ["Email", lead.email || "Not provided"],
+    ["Cluster", lead.cluster],
+    ["Configuration", lead.typology || "Not specified"],
+    ["Budget", lead.budget || "Not specified"],
+    ["Preferred Visit Date", lead.preferredDate || "Not specified"],
+    ["Time Slot", lead.timeSlot || "Not specified"],
+    ["Geo", `${lead.geo.city}, ${lead.geo.country}${lead.geo.isNRI ? " (NRI)" : ""}`],
+    ["Source", lead.source],
+    ["WhatsApp Reply Link", whatsappUrl]
+  ];
+  const htmlRows = rows
+    .map(([k, v]) => `<tr><td style="padding:6px 10px;border:1px solid #ddd;font-weight:600;">${escapeHtml(k)}</td><td style="padding:6px 10px;border:1px solid #ddd;">${escapeHtml(v)}</td></tr>`)
+    .join("");
+  const html = `<h3>New Township Enquiry Received</h3><table style="border-collapse:collapse;font-family:sans-serif;font-size:14px;">${htmlRows}</table>`;
+  const text = rows.map(([k, v]) => `${k}: ${v}`).join("\n");
+  return { html, text };
+}
+
 function buildWhatsappUrl(lead, waDigits = DEFAULT_WHATSAPP_NUMBER) {
   const lines = [
     `*New Enquiry — Pride World City, Charholi Pune*`,
@@ -39,28 +70,77 @@ function buildWhatsappUrl(lead, waDigits = DEFAULT_WHATSAPP_NUMBER) {
 
 async function dispatchEmailNotification(lead, whatsappUrl, env, targetEmail) {
   let lastDiagnostic = { dispatched: false, provider: "none", status: 0, needsActivation: false, message: "" };
+  const subject = `New Pride World City Enquiry (${lead.referenceId}) - ${lead.cluster}`;
+  const { html, text } = buildLeadEmailContent(lead, whatsappUrl);
 
-  // 1. Primary API delivery via Resend if configured in Cloudflare Pages Secrets
+  // 0. Native Cloudflare Email Sending (Workers binding or REST API on verified prideworld.city)
+  const cfRecipients = [targetEmail, env && env.LEAD_FALLBACK_EMAIL]
+    .filter((addr, idx, arr) => addr && arr.indexOf(addr) === idx);
+
+  if (env && env.SEND_EMAIL && typeof env.SEND_EMAIL.send === "function") {
+    for (const recipient of cfRecipients) {
+      try {
+        await env.SEND_EMAIL.send({
+          from: { email: env.CF_EMAIL_FROM || "enquiries@prideworld.city", name: "Pride World City Portal" },
+          to: [recipient],
+          ...(lead.email ? { replyTo: lead.email } : {}),
+          subject,
+          html,
+          text
+        });
+        return { dispatched: true, provider: "cloudflare_email_binding", status: 200, needsActivation: false, message: `Sent via Cloudflare Email Binding to ${recipient}` };
+      } catch (err) {
+        lastDiagnostic = { dispatched: false, provider: "cloudflare_email_binding", status: 500, needsActivation: false, message: String(err && err.message || err).slice(0, 140) };
+      }
+    }
+  }
+
+  if (env && env.CF_ACCOUNT_ID && env.CF_EMAIL_API_KEY && env.CF_EMAIL_AUTH_EMAIL) {
+    for (const recipient of cfRecipients) {
+      try {
+        const cfRes = await fetch(`https://api.cloudflare.com/client/v4/accounts/${env.CF_ACCOUNT_ID}/email/sending/send`, {
+          method: "POST",
+          headers: {
+            "X-Auth-Email": env.CF_EMAIL_AUTH_EMAIL,
+            "X-Auth-Key": env.CF_EMAIL_API_KEY,
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({
+            from: { address: env.CF_EMAIL_FROM || "enquiries@prideworld.city", name: "Pride World City Portal" },
+            to: [recipient],
+            ...(lead.email ? { reply_to: lead.email } : {}),
+            subject,
+            html,
+            text
+          })
+        });
+        if (cfRes.ok) {
+          return {
+            dispatched: true,
+            provider: recipient === targetEmail ? "cloudflare_email" : "cloudflare_email_fallback",
+            status: cfRes.status,
+            needsActivation: false,
+            message: `Sent via Cloudflare Email Sending to ${recipient}`
+          };
+        }
+        const cfErr = await cfRes.text().catch(() => "");
+        lastDiagnostic = {
+          dispatched: false,
+          provider: "cloudflare_email",
+          status: cfRes.status,
+          needsActivation: /recipient_plan_restricted/i.test(cfErr),
+          message: cfErr.slice(0, 160)
+        };
+      } catch (err) {
+        lastDiagnostic = { dispatched: false, provider: "cloudflare_email", status: 0, needsActivation: false, message: String(err && err.message || err).slice(0, 140) };
+      }
+    }
+  }
+
+  // 1. Primary external API delivery via Resend if configured in Cloudflare Pages Secrets
   if (env && env.RESEND_API_KEY && targetEmail) {
     try {
       const fromAddress = env.RESEND_FROM || "Pride World City Portal <enquiries@prideworld.city>";
-      const htmlRows = [
-        ["Reference ID", lead.referenceId],
-        ["Name", lead.name],
-        ["Phone", lead.phone],
-        ["Email", lead.email || "Not provided"],
-        ["Cluster", lead.cluster],
-        ["Configuration", lead.typology || "Not specified"],
-        ["Budget", lead.budget || "Not specified"],
-        ["Preferred Visit Date", lead.preferredDate || "Not specified"],
-        ["Time Slot", lead.timeSlot || "Not specified"],
-        ["Geo", `${lead.geo.city}, ${lead.geo.country}${lead.geo.isNRI ? " (NRI)" : ""}`],
-        ["Source", lead.source],
-        ["WhatsApp Reply Link", whatsappUrl]
-      ]
-        .map(([k, v]) => `<tr><td style="padding:6px 10px;border:1px solid #ddd;font-weight:600;">${k}</td><td style="padding:6px 10px;border:1px solid #ddd;">${v}</td></tr>`)
-        .join("");
-
       const res = await fetch("https://api.resend.com/emails", {
         method: "POST",
         headers: {
@@ -71,8 +151,9 @@ async function dispatchEmailNotification(lead, whatsappUrl, env, targetEmail) {
           from: fromAddress,
           to: [targetEmail],
           ...(lead.email ? { reply_to: lead.email } : {}),
-          subject: `New Pride World City Enquiry (${lead.referenceId}) - ${lead.cluster}`,
-          html: `<h3>New Township Enquiry Received</h3><table style="border-collapse:collapse;font-family:sans-serif;font-size:14px;">${htmlRows}</table>`
+          subject,
+          html,
+          text
         })
       });
       if (res.ok) return { dispatched: true, provider: "resend", status: res.status, needsActivation: false, message: "Sent via Resend" };

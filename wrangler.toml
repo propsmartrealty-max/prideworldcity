@@ -3,12 +3,12 @@ name = "prideworldcity"
 compatibility_date = "2026-12-01"
 pages_build_output_dir = "."
 
-# Optional Cloudflare KV / D1 Bindings (configure IDs in Cloudflare Dashboard or locally)
-# [[kv_namespaces]]
-# binding = "LEADS_KV"
-# id = "<your-kv-namespace-id>"
-#
-# [[d1_databases]]
-# binding = "DB"
-# database_name = "prideworldcity-leads"
-# database_id = "<your-d1-database-id>"
+# Cloudflare KV / D1 Bindings (bound in Cloudflare Pages production & preview)
+[[kv_namespaces]]
+binding = "LEADS_KV"
+id = "715800a94f4346ac81e76d6c67264e98"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "prideworldcity-leads-db"
+database_id = "71a7cac4-f3e7-442b-9d9f-6105766e508d"
