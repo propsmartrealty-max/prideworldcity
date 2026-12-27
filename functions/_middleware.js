@@ -147,6 +147,7 @@ export async function onRequest(context) {
     newHeaders.set("Referrer-Policy", "strict-origin-when-cross-origin");
 
     let hasOgSiteName = false;
+    let hasFontsPreconnect = false;
     const transformed = new HTMLRewriter()
       .on("html", {
         element(el) {
@@ -164,6 +165,13 @@ export async function onRequest(context) {
           }
         }
       })
+      .on('link[rel="preconnect"]', {
+        element(el) {
+          if ((el.getAttribute("href") || "").includes("fonts.googleapis.com")) {
+            hasFontsPreconnect = true;
+          }
+        }
+      })
       .on("head", {
         element(el) {
           el.append('<meta name="pwc-edge-ssr" content="cloudflare-htmlrewriter" />', { html: true });
@@ -171,6 +179,23 @@ export async function onRequest(context) {
         end(end) {
           if (!hasOgSiteName) {
             end.before('<meta property="og:site_name" content="Pride World City" />', { html: true });
+          }
+          if (!hasFontsPreconnect) {
+            end.before('<link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />', { html: true });
+          }
+        }
+      })
+      .on("main", {
+        element(el) {
+          if (!el.getAttribute("id")) {
+            el.setAttribute("id", "main-content");
+          }
+        }
+      })
+      .on("#pwcGeminiAnswer", {
+        element(el) {
+          if (!el.getAttribute("aria-live")) {
+            el.setAttribute("aria-live", "polite");
           }
         }
       })

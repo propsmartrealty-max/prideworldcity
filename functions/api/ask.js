@@ -116,6 +116,12 @@ export async function onRequestPost(context) {
             if (!linkMap.has(g.url)) linkMap.set(g.url, g.title || g.url);
           }
         }
+        for (const r of (facts.puneMicroMarkets && facts.puneMicroMarkets.regions) || []) {
+          const locsStr = Array.isArray(r.localities) ? r.localities.join(" ") : "";
+          if (qTokens.some((t) => `${r.name || ""} ${locsStr}`.toLowerCase().includes(t)) && r.hubUrl) {
+            if (!linkMap.has(r.hubUrl)) linkMap.set(r.hubUrl, `${r.name} vs Charholi Guide`);
+          }
+        }
         matchedLinks = Array.from(linkMap.entries())
           .slice(0, 4)
           .map(([url, title]) => ({ title, url }));
@@ -127,6 +133,7 @@ export async function onRequestPost(context) {
           connectivity: facts.connectivity,
           puneMarketBenchmarks: facts.puneMarketBenchmarks,
           puneCorridorKeywords: facts.puneCorridorKeywords,
+          puneMicroMarkets: facts.puneMicroMarkets || null,
           faqs: facts.faqs || [],
           guidesAndTools: (facts.guidesAndTools || []).slice(0, 40),
         });
@@ -157,24 +164,29 @@ export async function onRequestPost(context) {
 
     for (const model of MODELS) {
       const geminiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`;
-      const gemRes = await fetch(geminiUrl, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          systemInstruction: { parts: [{ text: systemPrompt }] },
-          contents,
-          generationConfig: {
-            temperature: 0.2,
-            maxOutputTokens: 640,
-            responseMimeType: "application/json",
-            responseSchema,
-          },
-        }),
-      });
-      if (gemRes.ok) {
-        gemJson = await gemRes.json();
-        usedModel = model;
-        break;
+      try {
+        const gemRes = await fetch(geminiUrl, {
+          method: "POST",
+          signal: AbortSignal.timeout(8000),
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            systemInstruction: { parts: [{ text: systemPrompt }] },
+            contents,
+            generationConfig: {
+              temperature: 0.2,
+              maxOutputTokens: 640,
+              responseMimeType: "application/json",
+              responseSchema,
+            },
+          }),
+        });
+        if (gemRes.ok) {
+          gemJson = await gemRes.json();
+          usedModel = model;
+          break;
+        }
+      } catch (_) {
+        // Fall through to next resilient Gemini model
       }
     }
 

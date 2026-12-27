@@ -49,6 +49,22 @@
         });
         answerBox.appendChild(fuWrap);
       }
+
+      const ctaBar = document.createElement("div");
+      ctaBar.style.cssText = "display:flex;flex-wrap:wrap;gap:0.65rem;align-items:center;margin-top:0.8rem;padding-top:0.65rem;border-top:1px solid rgba(148,163,184,0.28);font-size:0.84rem;";
+      const waLink = document.createElement("a");
+      waLink.href = "https://wa.me/917744009295?text=" + encodeURIComponent("Hi Pride World City Desk, I would like a cost sheet & site visit.");
+      waLink.target = "_blank";
+      waLink.rel = "noopener noreferrer";
+      waLink.className = "silo-link-chip";
+      waLink.textContent = "WhatsApp Desk (+91 77440 09295)";
+      const visitLink = document.createElement("a");
+      visitLink.href = "/#enquire";
+      visitLink.className = "silo-link-chip";
+      visitLink.textContent = "Book VIP Site Visit";
+      ctaBar.appendChild(waLink);
+      ctaBar.appendChild(visitLink);
+      answerBox.appendChild(ctaBar);
     }
 
     async function askQuestion(q) {
