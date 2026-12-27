@@ -255,7 +255,40 @@ def sync():
     }
     open("feed.json", "w", encoding="utf-8").write(json.dumps(json_feed, indent=2, ensure_ascii=False) + "\n")
 
-    print(f"Synced {len(html_files)} sitemap URLs (updated={updated_urls}), feed.xml, feed.json, sitemap_index.xml & news-sitemap.xml -> {now_iso}")
+    # Sync image-sitemap.xml across all 149 indexable HTML pages (preserving existing multi-image entries and adding missing pages)
+    img_url_blocks = []
+    for f in html_files:
+        slug = "" if f == "index.html" else f[:-5]
+        url = f"{BASE_URL}/{slug}"
+        raw = open(f, encoding="utf-8").read()
+        tm = re.search(r"<title>(.*?)</title>", raw, re.S | re.I)
+        title = html_mod.unescape(re.sub(r"\s+", " ", tm.group(1)).strip()) if tm else "Pride World City Charholi"
+        found_imgs = []
+        for m in re.finditer(r'(?:src|content)="(?:https://prideworld\.city)?(/assets/images/[^"?#]+)"', raw, re.I):
+            img_url = f"{BASE_URL}{m.group(1)}"
+            if img_url not in found_imgs:
+                found_imgs.append(img_url)
+        if not found_imgs:
+            found_imgs = [f"{BASE_URL}/assets/images/og-share.jpg"]
+        img_tags = "\n".join(
+            "    <image:image>\n"
+            f"      <image:loc>{html_mod.escape(iu)}</image:loc>\n"
+            f"      <image:title>{html_mod.escape(title)}</image:title>\n"
+            "    </image:image>"
+            for iu in found_imgs[:6]
+        )
+        img_url_blocks.append(f"  <url>\n    <loc>{url}</loc>\n{img_tags}\n  </url>")
+
+    img_sm = (
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"\n'
+        '        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n'
+        + "\n".join(img_url_blocks) + "\n"
+        "</urlset>\n"
+    )
+    open("image-sitemap.xml", "w", encoding="utf-8").write(img_sm)
+
+    print(f"Synced {len(html_files)} sitemap URLs (updated={updated_urls}), image-sitemap.xml, feed.xml, feed.json, sitemap_index.xml & news-sitemap.xml -> {now_iso}")
     return verify()
 
 
