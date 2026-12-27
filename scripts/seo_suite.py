@@ -191,7 +191,71 @@ def sync():
         txt = re.sub(rf"<{tag}>[^<]+</{tag}>", f"<{tag}>{now_iso}</{tag}>", txt)
         open(fn, "w", encoding="utf-8").write(txt)
 
-    print(f"Synced {len(html_files)} sitemap URLs (updated={updated_urls}), sitemap_index.xml & news-sitemap.xml -> {now_iso}")
+    # Sync feed.xml (RSS 2.0) and feed.json (JSON Feed 1.1) across all indexable HTML pages
+    import html as html_mod
+    from email.utils import format_datetime
+    rfc822_now = format_datetime(now_ist)
+    feed_items = []
+    rss_items = []
+    for f in html_files:
+        slug = "" if f == "index.html" else f[:-5]
+        url = f"{BASE_URL}/{slug}"
+        raw = open(f, encoding="utf-8").read()
+        tm = re.search(r"<title>(.*?)</title>", raw, re.S | re.I)
+        dm = re.search(r'<meta\s+name="description"\s+content="([^"]*)"', raw, re.I)
+        im = re.search(r'<meta\s+property="og:image"\s+content="([^"]*)"', raw, re.I)
+        title = html_mod.unescape(re.sub(r"\s+", " ", tm.group(1)).strip()) if tm else slug or "Pride World City"
+        desc = html_mod.unescape(dm.group(1).strip()) if dm else title
+        img = im.group(1).strip() if im else f"{BASE_URL}/assets/images/og-share.jpg"
+        feed_items.append({
+            "id": url,
+            "url": url,
+            "title": title,
+            "summary": desc,
+            "date_published": now_iso,
+            "image": img,
+            "language": "en-IN",
+        })
+        rss_items.append(
+            "    <item>\n"
+            f"      <title>{html_mod.escape(title)}</title>\n"
+            f"      <link>{url}</link>\n"
+            f"      <guid isPermaLink=\"true\">{url}</guid>\n"
+            f"      <pubDate>{rfc822_now}</pubDate>\n"
+            f"      <description>{html_mod.escape(desc)}</description>\n"
+            f"      <media:content url=\"{html_mod.escape(img)}\" medium=\"image\" />\n"
+            "    </item>"
+        )
+
+    rss_xml = (
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:media="http://search.yahoo.com/mrss/">\n'
+        "  <channel>\n"
+        "    <title>Pride World City Pune — Research Guides &amp; Township Updates</title>\n"
+        f"    <link>{BASE_URL}/</link>\n"
+        f'    <atom:link href="{BASE_URL}/feed.xml" rel="self" type="application/rss+xml" />\n'
+        "    <description>Verified research guides, cluster launches, master plans, MahaRERA updates, and Pune real estate intelligence for Pride World City, Charholi Budruk, Pune.</description>\n"
+        "    <language>en-IN</language>\n"
+        f"    <lastBuildDate>{rfc822_now}</lastBuildDate>\n"
+        + "\n".join(rss_items) + "\n"
+        "  </channel>\n"
+        "</rss>\n"
+    )
+    open("feed.xml", "w", encoding="utf-8").write(rss_xml)
+
+    json_feed = {
+        "version": "https://jsonfeed.org/version/1.1",
+        "title": "Pride World City, Charholi Pune — Official Township & Real Estate Feed",
+        "home_page_url": f"{BASE_URL}/",
+        "feed_url": f"{BASE_URL}/feed.json",
+        "description": "400-acre integrated township in Charholi Budruk, Pune 412105 — clusters, floor plans, MahaRERA status, Pune Airport/Viman Nagar/Kharadi guides & NRI resources.",
+        "language": "en-IN",
+        "authors": [{"name": "Pride World City Portal", "url": f"{BASE_URL}/"}],
+        "items": feed_items,
+    }
+    open("feed.json", "w", encoding="utf-8").write(json.dumps(json_feed, indent=2, ensure_ascii=False) + "\n")
+
+    print(f"Synced {len(html_files)} sitemap URLs (updated={updated_urls}), feed.xml, feed.json, sitemap_index.xml & news-sitemap.xml -> {now_iso}")
     return verify()
 
 
