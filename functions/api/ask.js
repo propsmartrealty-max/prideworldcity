@@ -42,8 +42,18 @@ export async function onRequestGet(context) {
       ok: true,
       service: "Pride World City Peak Gemini AI Advisory Endpoint",
       configured: Boolean(env && env.GEMINI_API_KEY),
-      capabilities: ["structured-json-schema", "multi-turn-history", "multi-model-fallback", "ai-facts-grounding"],
+      capabilities: [
+        "structured-json-schema",
+        "multi-turn-history",
+        "multi-model-fallback",
+        "ai-facts-grounding",
+        "75-pune-micro-markets",
+        "edge-cache-1h",
+        "per-ip-rate-guard",
+      ],
       models: MODELS,
+      groundedMicroMarkets: 75,
+      edgeCache: true,
       groundingSource: "https://prideworld.city/ai-facts.json",
     }),
     { status: 200, headers: JSON_HEADERS }
@@ -96,6 +106,48 @@ export async function onRequestPost(context) {
       .map((h) => ({ role: h.role, parts: [{ text: h.text.trim().slice(0, 600) }] }));
     contents.push({ role: "user", parts: [{ text: question }] });
 
+    const isSingleTurn = contents.length === 1;
+    const edgeCache = typeof caches !== "undefined" && caches.default ? caches.default : null;
+    const normKey = question.toLowerCase().replace(/\s+/g, " ").trim();
+    const cacheReq = isSingleTurn && edgeCache
+      ? new Request(`https://prideworld.city/__cache/ask?q=${encodeURIComponent(normKey)}`)
+      : null;
+
+    if (cacheReq) {
+      const cachedRes = await edgeCache.match(cacheReq);
+      if (cachedRes) {
+        const cachedPayload = await cachedRes.json().catch(() => null);
+        if (cachedPayload && cachedPayload.ok) {
+          return new Response(JSON.stringify({ ...cachedPayload, cached: true }), {
+            status: 200,
+            headers: {
+              ...JSON_HEADERS,
+              "X-PWC-Cache": "HIT",
+              ...(origin ? { "Access-Control-Allow-Origin": origin } : {}),
+            },
+          });
+        }
+      }
+    }
+
+    // Per-IP burst rate guard (20 uncached Gemini calls / 60s / IP)
+    if (edgeCache) {
+      const clientIp = request.headers.get("CF-Connecting-IP") || "unknown";
+      const bucket = Math.floor(Date.now() / 60000);
+      const rateReq = new Request(`https://prideworld.city/__rate/ask/${encodeURIComponent(clientIp)}/${bucket}`);
+      const rateHit = await edgeCache.match(rateReq);
+      const count = rateHit ? Number(await rateHit.text()) || 0 : 0;
+      if (count >= 20) {
+        return new Response(JSON.stringify({ ok: false, error: "Too many AI requests. Please wait a minute or call +91 77440 09295." }), {
+          status: 429,
+          headers: { ...JSON_HEADERS, "Retry-After": "60" },
+        });
+      }
+      context.waitUntil(
+        edgeCache.put(rateReq, new Response(String(count + 1), { headers: { "Cache-Control": "public, max-age=65" } }))
+      );
+    }
+
     let factsSummary = "Pride World City is a 400-acre integrated township in Charholi Budruk, Pune 412105. Helpline: +91 77440 09295.";
     let matchedLinks = [];
     if (env && env.ASSETS && typeof env.ASSETS.fetch === "function") {
@@ -126,6 +178,17 @@ export async function onRequestPost(context) {
           .slice(0, 4)
           .map(([url, title]) => ({ title, url }));
 
+        const rankedGuides = (facts.guidesAndTools || [])
+          .map((g) => {
+            const topicsStr = Array.isArray(g.topics) ? g.topics.join(" ") : String(g.topics || "");
+            const hay = `${g.title || ""} ${topicsStr} ${g.url || ""}`.toLowerCase();
+            const score = qTokens.reduce((acc, t) => acc + (hay.includes(t) ? 1 : 0), 0);
+            return { g, score };
+          })
+          .sort((a, b) => b.score - a.score)
+          .slice(0, 30)
+          .map((x) => x.g);
+
         factsSummary = JSON.stringify({
           entity: facts.entity,
           contact: facts.contact,
@@ -135,7 +198,7 @@ export async function onRequestPost(context) {
           puneCorridorKeywords: facts.puneCorridorKeywords,
           puneMicroMarkets: facts.puneMicroMarkets || null,
           faqs: facts.faqs || [],
-          guidesAndTools: (facts.guidesAndTools || []).slice(0, 40),
+          guidesAndTools: rankedGuides,
         });
       }
     }
@@ -217,24 +280,36 @@ export async function onRequestPost(context) {
       answer = "Please contact our advisory desk at +91 77440 09295 for details.";
     }
 
-    return new Response(
-      JSON.stringify({
-        ok: true,
-        answer,
-        followUpQuestions,
-        matchedLinks,
-        matchedUrls: matchedLinks.map((l) => l.url),
-        model: usedModel,
-        source: "https://prideworld.city/ai-facts.json",
-      }),
-      {
-        status: 200,
-        headers: {
-          ...JSON_HEADERS,
-          ...(origin ? { "Access-Control-Allow-Origin": origin } : {}),
-        },
-      }
-    );
+    const responsePayload = {
+      ok: true,
+      answer,
+      followUpQuestions,
+      matchedLinks,
+      matchedUrls: matchedLinks.map((l) => l.url),
+      model: usedModel,
+      cached: false,
+      source: "https://prideworld.city/ai-facts.json",
+    };
+
+    if (cacheReq) {
+      context.waitUntil(
+        edgeCache.put(
+          cacheReq,
+          new Response(JSON.stringify(responsePayload), {
+            headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "public, max-age=3600" },
+          })
+        )
+      );
+    }
+
+    return new Response(JSON.stringify(responsePayload), {
+      status: 200,
+      headers: {
+        ...JSON_HEADERS,
+        "X-PWC-Cache": "MISS",
+        ...(origin ? { "Access-Control-Allow-Origin": origin } : {}),
+      },
+    });
   } catch {
     return new Response(JSON.stringify({ ok: false, error: "Invalid request payload." }), {
       status: 400,

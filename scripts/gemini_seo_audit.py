@@ -43,6 +43,9 @@ def extract_page_summary(path: pathlib.Path) -> dict:
         "has_jsonld": "application/ld+json" in txt,
         "has_breadcrumb": 'aria-label="Breadcrumb"' in txt or "BreadcrumbList" in txt,
         "has_llms": "llms.txt" in txt and "ai-facts.json" in txt,
+        "has_time": "<time " in txt.lower(),
+        "has_geo": 'name="geo.region"' in txt.lower(),
+        "has_main_entity": "mainentityofpage" in txt.lower(),
         "title": title,
     }
 
