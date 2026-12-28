@@ -108,6 +108,13 @@
         if (res.ok && data && data.ok && data.answer) {
           history.push({ role: "user", text: question });
           history.push({ role: "model", text: data.answer });
+          if (window.PrideAnalytics && typeof window.PrideAnalytics.track === "function") {
+            window.PrideAnalytics.track("gemini_advisor_ask", {
+              model: data.model || "gemini",
+              cached: Boolean(data.cached),
+              web_grounded: Boolean(data.webGrounded)
+            });
+          }
           renderResponse(data);
         } else {
           answerBox.textContent =
