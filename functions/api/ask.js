@@ -45,6 +45,7 @@ export async function onRequestGet(context) {
       geminiConfigured: Boolean(env && env.GEMINI_API_KEY),
       openaiConfigured: Boolean(env && env.OPENAI_API_KEY),
       capabilities: [
+        "google-search-grounding",
         "structured-json-schema",
         "multi-turn-history",
         "multi-model-fallback",
@@ -278,10 +279,61 @@ export async function onRequestPost(context) {
     let gemJson = null;
     let usedModel = null;
     let rawText = "";
+    let webCitations = [];
+    let webGrounded = false;
+
+    const wantsWebSearch = body && body.webSearch !== false;
 
     if (apiKey) {
       for (const model of MODELS) {
         const geminiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`;
+        // 1. Prefer Google Search Grounding (live web + verified ai-facts.json) when enabled
+        if (wantsWebSearch) {
+          try {
+            const gsRes = await fetch(geminiUrl, {
+              method: "POST",
+              signal: AbortSignal.timeout(8000),
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                systemInstruction: {
+                  parts: [
+                    {
+                      text:
+                        systemPrompt +
+                        "\n\nYou may also use Google Search grounding for live Pune infrastructure, MahaRERA, Metro, Ring Road, or RBI home-loan updates while keeping Pride World City facts strictly grounded above.",
+                    },
+                  ],
+                },
+                contents,
+                tools: [{ google_search: {} }],
+                generationConfig: {
+                  temperature: 0.2,
+                  maxOutputTokens: 640,
+                },
+              }),
+            });
+            if (gsRes.ok) {
+              gemJson = await gsRes.json();
+              usedModel = model;
+              rawText =
+                gemJson?.candidates?.[0]?.content?.parts?.map((p) => p.text || "").join("").trim() || "";
+              const chunks = gemJson?.candidates?.[0]?.groundingMetadata?.groundingChunks || [];
+              webCitations = chunks
+                .filter((c) => c && c.web && c.web.uri)
+                .slice(0, 4)
+                .map((c) => ({ title: c.web.title || c.web.uri, url: c.web.uri }));
+              webGrounded = Boolean(
+                webCitations.length > 0 ||
+                  (gemJson?.candidates?.[0]?.groundingMetadata?.webSearchQueries || []).length > 0
+              );
+              if (rawText) break;
+            }
+          } catch (_) {
+            // Fall through to structured JSON mode on same/next model
+          }
+        }
+
+        // 2. Structured JSON Schema fallback
         try {
           const gemRes = await fetch(geminiUrl, {
             method: "POST",
@@ -303,7 +355,7 @@ export async function onRequestPost(context) {
             usedModel = model;
             rawText =
               gemJson?.candidates?.[0]?.content?.parts?.map((p) => p.text || "").join("").trim() || "";
-            break;
+            if (rawText) break;
           }
         } catch (_) {
           // Fall through to next resilient Gemini model
@@ -378,6 +430,8 @@ export async function onRequestPost(context) {
       followUpQuestions,
       matchedLinks,
       matchedUrls: matchedLinks.map((l) => l.url),
+      webGrounded,
+      webCitations,
       model: usedModel,
       cached: false,
       source: "https://prideworld.city/ai-facts.json",
