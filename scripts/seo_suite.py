@@ -288,6 +288,34 @@ def sync():
     )
     open("image-sitemap.xml", "w", encoding="utf-8").write(img_sm)
 
+    # Sync ai-facts.json guidesAndTools across all indexable guide/article/comparison pages
+    try:
+        af = json.loads(open("ai-facts.json", encoding="utf-8").read())
+    except FileNotFoundError:
+        af = None
+    if af is not None:
+        cluster_urls = {c.get("url") for c in af.get("clusters", []) if c.get("url")}
+        existing_guides = af.get("guidesAndTools", [])
+        existing_urls = {g.get("url") for g in existing_guides if g.get("url")}
+        skip_guide_files = {"index.html", "privacy.html", "terms.html", "disclaimer.html"}
+        added_guides = 0
+        for f in html_files:
+            if f in skip_guide_files:
+                continue
+            url = f"{BASE_URL}/{f[:-5]}"
+            if url in cluster_urls or url in existing_urls:
+                continue
+            raw = open(f, encoding="utf-8").read()
+            tm = re.search(r"<title>(.*?)</title>", raw, re.S | re.I)
+            title = html_mod.unescape(re.sub(r"\s+", " ", tm.group(1)).strip()) if tm else f[:-5].replace("-", " ").title()
+            topics = f[:-5].replace("-", " ")
+            existing_guides.append({"title": title, "topics": topics, "url": url})
+            existing_urls.add(url)
+            added_guides += 1
+        if added_guides > 0:
+            af["guidesAndTools"] = existing_guides
+            open("ai-facts.json", "w", encoding="utf-8").write(json.dumps(af, indent=2, ensure_ascii=False) + "\n")
+
     print(f"Synced {len(html_files)} sitemap URLs (updated={updated_urls}), image-sitemap.xml, feed.xml, feed.json, sitemap_index.xml & news-sitemap.xml -> {now_iso}")
     return verify()
 
