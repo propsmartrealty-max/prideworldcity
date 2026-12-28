@@ -1,0 +1,27 @@
+{
+  "model": "local-facts-grounding",
+  "usage": {
+    "cost": 0
+  },
+  "data": {
+    "topPriorityKeywords": [
+      "Pride World City Charholi Pune",
+      "Pride Valencia Charholi 2 BHK price",
+      "Pride Miami Charholi waterfront flats",
+      "Pride Wellington Charholi 3 BHK",
+      "Ready to move flats in Charholi Pune"
+    ],
+    "ctrTitleHooks": [
+      "[2026]",
+      "MahaRERA Verified",
+      "All-Inclusive Price",
+      "10 Mins Airport",
+      "OC Ready 0% GST"
+    ],
+    "offPageActions": [
+      "Publish weekly GBP posts",
+      "Submit directory_citations.csv",
+      "Syndicate blog_syndication_drafts.md"
+    ]
+  }
+}

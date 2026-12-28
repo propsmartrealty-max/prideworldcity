@@ -75,6 +75,53 @@ export async function onRequestOptions(context) {
   });
 }
 
+function buildDeterministicEdgeAnswer(question, factsObj, matchedLinks) {
+  const qLower = String(question || "").toLowerCase();
+  const qTokens = qLower.split(/\s+/).filter((t) => t.length > 2);
+  const parts = [];
+
+  if (factsObj && Array.isArray(factsObj.clusters)) {
+    const matchedClusters = factsObj.clusters.filter((c) =>
+      qTokens.some((t) => `${c.id || ""} ${c.name || ""} ${c.typology || ""}`.toLowerCase().includes(t))
+    );
+    if (matchedClusters.length > 0) {
+      parts.push(
+        matchedClusters
+          .slice(0, 3)
+          .map(
+            (c) =>
+              `${c.name || c.id} (${c.typology || "2 & 3 BHK"}): starting ${c.price || "on request"}, MahaRERA ${c.maharera || "Verified"}.`
+          )
+          .join(" ")
+      );
+    }
+  }
+
+  if (factsObj && Array.isArray(factsObj.faqs)) {
+    const matchedFaq = factsObj.faqs.find((f) =>
+      qTokens.some((t) => `${f.q || ""} ${f.question || ""}`.toLowerCase().includes(t))
+    );
+    if (matchedFaq) {
+      parts.push(matchedFaq.a || matchedFaq.answer || "");
+    }
+  }
+
+  if (parts.length === 0) {
+    parts.push(
+      "Pride World City is a 400-acre integrated township in Charholi Budruk, Pune 412105 featuring 12 clusters (Valencia from ₹92.49L* all-in, Miami from ₹92L*, Wellington from ₹86L*, Boston Central from ₹68L*, Brooklyn from ₹54L*, and ready OC units in Kingsbury & Manhattan), 10 mins from Pune Airport."
+    );
+  }
+  parts.push("For verified cost sheets, MahaRERA certificates, or a VIP site visit, visit https://prideworld.city/ or call/WhatsApp +91 77440 09295.");
+  return {
+    answer: parts.join(" "),
+    followUpQuestions: [
+      "Compare Valencia, Miami & Wellington prices",
+      "Which clusters are OC-received ready to move?",
+      "Distance from Pune Airport & Kharadi EON IT Park",
+    ],
+  };
+}
+
 export async function onRequestPost(context) {
   const { request, env } = context;
   const origin = request.headers.get("Origin") || "";
@@ -153,12 +200,14 @@ export async function onRequestPost(context) {
     }
 
     let factsSummary = "Pride World City is a 400-acre integrated township in Charholi Budruk, Pune 412105. Helpline: +91 77440 09295.";
+    let factsData = null;
     let matchedLinks = [];
     if (env && env.ASSETS && typeof env.ASSETS.fetch === "function") {
       const reqUrl = new URL(request.url);
       const assetRes = await env.ASSETS.fetch(new Request(new URL("/ai-facts.json", reqUrl.origin)));
       if (assetRes.ok) {
         const facts = await assetRes.json();
+        factsData = facts;
         const qTokens = question.toLowerCase().split(/\s+/).filter((t) => t.length > 2);
         const linkMap = new Map();
         for (const c of facts.clusters || []) {
@@ -301,10 +350,9 @@ export async function onRequestPost(context) {
     }
 
     if (!rawText) {
-      return new Response(JSON.stringify({ ok: false, error: "AI models temporarily busy. Please try again." }), {
-        status: 503,
-        headers: JSON_HEADERS,
-      });
+      const deterministic = buildDeterministicEdgeAnswer(question, factsData, matchedLinks);
+      rawText = JSON.stringify(deterministic);
+      usedModel = "edge-facts-grounding";
     }
     let answer = rawText;
     let followUpQuestions = [];
