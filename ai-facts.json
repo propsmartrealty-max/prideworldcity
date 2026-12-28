@@ -8,15 +8,26 @@
     "alternateNames": [
       "Pride World City Pune",
       "Pride World City Charholi",
+      "Pride World City Charholi Pune",
+      "Pride World City Charholi Budruk",
+      "Pride World City Charoli",
+      "Pride World City Charoli Pune",
+      "Charholi Pride World City",
+      "Pride World City 412105",
       "Pride City Charholi Budruk",
       "PWC Charholi",
-      "Pride Group Charholi Township"
+      "Pride Group Charholi Township",
+      "Pride Purple Group Charholi"
     ],
     "localityAliases": [
       "Charholi",
+      "Charoli",
       "Charholi Budruk",
+      "Charholi Pune",
       "Charholi Bk",
+      "Charholi North Pune",
       "Alankapuram Road Charholi",
+      "Alandi Road Charholi",
       "412105"
     ],
     "postalCode": "412105",
@@ -2201,5 +2212,13 @@
         ]
       }
     ]
-  }
+  },
+  "brandPermutations": [
+    "Pride World City Charholi",
+    "Pride World City Charholi Pune",
+    "Pride World City Charoli",
+    "Pride World City Charholi Budruk 412105",
+    "Charholi Pride World City 2 BHK 3 BHK 4 BHK",
+    "Pride World City Valencia Miami Wellington Montreal Boston Kingsbury Brooklyn Manhattan Atlantic Notting Hill Long Island SoHo"
+  ]
 }
