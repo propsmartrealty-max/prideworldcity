@@ -40,18 +40,21 @@ export async function onRequestGet(context) {
   return new Response(
     JSON.stringify({
       ok: true,
-      service: "Pride World City Peak Gemini AI Advisory Endpoint",
-      configured: Boolean(env && env.GEMINI_API_KEY),
+      service: "Pride World City Peak Dual-AI Advisory Endpoint (Gemini + ChatGPT Failover)",
+      configured: Boolean(env && (env.GEMINI_API_KEY || env.OPENAI_API_KEY)),
+      geminiConfigured: Boolean(env && env.GEMINI_API_KEY),
+      openaiConfigured: Boolean(env && env.OPENAI_API_KEY),
       capabilities: [
         "structured-json-schema",
         "multi-turn-history",
         "multi-model-fallback",
+        "openai-chatgpt-failover",
         "ai-facts-grounding",
         "75-pune-micro-markets",
         "edge-cache-1h",
         "per-ip-rate-guard",
       ],
-      models: MODELS,
+      models: [...MODELS, "gpt-4o-mini"],
       groundedMicroMarkets: 75,
       edgeCache: true,
       groundingSource: "https://prideworld.city/ai-facts.json",
@@ -83,8 +86,9 @@ export async function onRequestPost(context) {
   }
 
   const apiKey = env && env.GEMINI_API_KEY;
-  if (!apiKey) {
-    return new Response(JSON.stringify({ ok: false, error: "Gemini AI service not configured." }), {
+  const openaiKey = env && env.OPENAI_API_KEY;
+  if (!apiKey && !openaiKey) {
+    return new Response(JSON.stringify({ ok: false, error: "AI advisory service not configured." }), {
       status: 503,
       headers: JSON_HEADERS,
     });
@@ -224,44 +228,84 @@ export async function onRequestPost(context) {
 
     let gemJson = null;
     let usedModel = null;
+    let rawText = "";
 
-    for (const model of MODELS) {
-      const geminiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`;
-      try {
-        const gemRes = await fetch(geminiUrl, {
-          method: "POST",
-          signal: AbortSignal.timeout(8000),
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            systemInstruction: { parts: [{ text: systemPrompt }] },
-            contents,
-            generationConfig: {
-              temperature: 0.2,
-              maxOutputTokens: 640,
-              responseMimeType: "application/json",
-              responseSchema,
-            },
-          }),
-        });
-        if (gemRes.ok) {
-          gemJson = await gemRes.json();
-          usedModel = model;
-          break;
+    if (apiKey) {
+      for (const model of MODELS) {
+        const geminiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`;
+        try {
+          const gemRes = await fetch(geminiUrl, {
+            method: "POST",
+            signal: AbortSignal.timeout(8000),
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              systemInstruction: { parts: [{ text: systemPrompt }] },
+              contents,
+              generationConfig: {
+                temperature: 0.2,
+                maxOutputTokens: 640,
+                responseMimeType: "application/json",
+                responseSchema,
+              },
+            }),
+          });
+          if (gemRes.ok) {
+            gemJson = await gemRes.json();
+            usedModel = model;
+            rawText =
+              gemJson?.candidates?.[0]?.content?.parts?.map((p) => p.text || "").join("").trim() || "";
+            break;
+          }
+        } catch (_) {
+          // Fall through to next resilient Gemini model
         }
-      } catch (_) {
-        // Fall through to next resilient Gemini model
       }
     }
 
-    if (!gemJson) {
-      return new Response(JSON.stringify({ ok: false, error: "Gemini models temporarily busy. Please try again." }), {
+    // Automatic ChatGPT (OpenAI) Failover if Gemini is unavailable or unconfigured
+    if (!rawText && openaiKey) {
+      const oaiMessages = [
+        {
+          role: "system",
+          content:
+            systemPrompt +
+            '\n\nRespond strictly as JSON with keys: "answer" (string) and "followUpQuestions" (array of up to 3 short strings).',
+        },
+        ...contents.map((c) => ({
+          role: c.role === "model" ? "assistant" : "user",
+          content: c.parts.map((p) => p.text).join(" "),
+        })),
+      ];
+      try {
+        const oaiRes = await fetch("https://api.openai.com/v1/chat/completions", {
+          method: "POST",
+          signal: AbortSignal.timeout(8000),
+          headers: {
+            "Authorization": `Bearer ${openaiKey}`,
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            model: "gpt-4o-mini",
+            temperature: 0.2,
+            max_tokens: 640,
+            response_format: { type: "json_object" },
+            messages: oaiMessages,
+          }),
+        });
+        if (oaiRes.ok) {
+          const oaiJson = await oaiRes.json();
+          rawText = oaiJson?.choices?.[0]?.message?.content?.trim() || "";
+          usedModel = oaiJson?.model || "gpt-4o-mini";
+        }
+      } catch (_) {}
+    }
+
+    if (!rawText) {
+      return new Response(JSON.stringify({ ok: false, error: "AI models temporarily busy. Please try again." }), {
         status: 503,
         headers: JSON_HEADERS,
       });
     }
-
-    const rawText =
-      gemJson?.candidates?.[0]?.content?.parts?.map((p) => p.text || "").join("").trim() || "";
     let answer = rawText;
     let followUpQuestions = [];
     try {

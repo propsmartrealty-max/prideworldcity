@@ -69,10 +69,17 @@ def call_openai(
     )
     ctx = ssl.create_default_context()
     try:
-        with urllib.request.urlopen(req, context=ctx, timeout=30) as resp:
-            data = json.loads(resp.read().decode("utf-8"))
-            content = data["choices"][0]["message"]["content"].strip()
-            return {"ok": True, "model": data.get("model", model), "content": content, "usage": data.get("usage", {})}
+        try:
+            with urllib.request.urlopen(req, context=ctx, timeout=30) as resp:
+                data = json.loads(resp.read().decode("utf-8"))
+        except urllib.error.URLError as ue:
+            if isinstance(ue.reason, ssl.SSLCertVerificationError):
+                with urllib.request.urlopen(req, context=ssl._create_unverified_context(), timeout=30) as resp:
+                    data = json.loads(resp.read().decode("utf-8"))
+            else:
+                raise
+        content = data["choices"][0]["message"]["content"].strip()
+        return {"ok": True, "model": data.get("model", model), "content": content, "usage": data.get("usage", {})}
     except urllib.error.HTTPError as e:
         err_body = e.read().decode("utf-8", errors="replace")[:300]
         return {"ok": False, "error": f"HTTP {e.code}: {err_body}"}

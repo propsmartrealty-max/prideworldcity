@@ -39,6 +39,7 @@ export async function onRequestGet(context) {
       },
       capabilities: {
         geminiAdvisor: Boolean(env && env.GEMINI_API_KEY),
+        openaiFailover: Boolean(env && env.OPENAI_API_KEY),
         edgeIndexingDispatcher: Boolean(env && env.INDEXING_SECRET),
         emailSending: Boolean(env && env.MAILER),
         d1LeadsDb: Boolean(env && env.DB),
