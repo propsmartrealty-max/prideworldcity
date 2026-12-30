@@ -231,7 +231,33 @@ def generate():
     with open(plan_path, "w", encoding="utf-8") as fp:
         json.dump(plan, fp, indent=2)
 
-    print(f"Generated 5 off-page assets in {OUT_DIR}/:")
+    # 6. 30-Day Google Content Marketing & Money-Page Distribution Blueprint
+    calendar = {
+        "generatedAt": now_iso,
+        "canonicalDomain": BASE_URL,
+        "totalPages": 163,
+        "moneyPageFunnels": [
+            {"intent": "2 BHK Charholi Price & Booking", "url": f"{BASE_URL}/pride-world-city-charholi-2-bhk-price-floor-plan-booking-2026", "cta": "2026 Cost Sheet & VIP Visit"},
+            {"intent": "3 BHK Luxury Carpet & Plans", "url": f"{BASE_URL}/pride-world-city-charholi-3-bhk-luxury-flats-price-carpet-2026", "cta": "3 BHK Show Flat Tour"},
+            {"intent": "Flagship Valencia Launch", "url": f"{BASE_URL}/valencia", "cta": "East-West Vastu Floor Plan PDF"},
+            {"intent": "Sample Flat & CLP Payment Plan", "url": f"{BASE_URL}/pride-world-city-charholi-sample-flat-booking-offers-payment-plan-2026", "cta": "CLP Payment Schedule"},
+            {"intent": "Ready OC 0% GST Inventory", "url": f"{BASE_URL}/pride-world-city-charholi-ready-to-move-oc-received-flats", "cta": "Zero-GST Unit Availability"},
+            {"intent": "NRI FEMA & POA Guide", "url": f"{BASE_URL}/nri-pune-property-buying-checklist-fema-poa-nre-nro-2026", "cta": "NRI Video Walkthrough"},
+        ],
+        "weeklyDistributionCadence": {
+            "monday": "Publish GBP Offer/Update post + link to a Money Page or 2/3 BHK Cost Sheet",
+            "tuesday": "Syndicate 1 long-form Blog/Comparison article (Medium/LinkedIn) with canonical link",
+            "wednesday": "Upload 1 YouTube Walkthrough/Short + embed VideoObject schema",
+            "thursday": "Answer 2–3 Pune homebuyer questions (Quora/Reddit/Google Q&A) with verified MahaRERA data",
+            "friday": "Submit 3–5 local Pune/property citations from directory_citations.csv",
+            "weekend": "Run Google Search Ads on priority Charholi/Valencia keywords & monitor GSC Search Appearance",
+        },
+    }
+    cal_path = os.path.join(OUT_DIR, "google_content_marketing_calendar_2026.json")
+    with open(cal_path, "w", encoding="utf-8") as fp:
+        json.dump(calendar, fp, indent=2, ensure_ascii=False)
+
+    print(f"Generated off-page & content-marketing assets in {OUT_DIR}/:")
     for f in sorted(os.listdir(OUT_DIR)):
         print(f"  - {OUT_DIR}/{f} ({os.path.getsize(os.path.join(OUT_DIR, f))} bytes)")
     return 0

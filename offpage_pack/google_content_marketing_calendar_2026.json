@@ -1,0 +1,45 @@
+{
+  "generatedAt": "2026-12-30T19:25:16Z",
+  "canonicalDomain": "https://prideworld.city",
+  "totalPages": 163,
+  "moneyPageFunnels": [
+    {
+      "intent": "2 BHK Charholi Price & Booking",
+      "url": "https://prideworld.city/pride-world-city-charholi-2-bhk-price-floor-plan-booking-2026",
+      "cta": "2026 Cost Sheet & VIP Visit"
+    },
+    {
+      "intent": "3 BHK Luxury Carpet & Plans",
+      "url": "https://prideworld.city/pride-world-city-charholi-3-bhk-luxury-flats-price-carpet-2026",
+      "cta": "3 BHK Show Flat Tour"
+    },
+    {
+      "intent": "Flagship Valencia Launch",
+      "url": "https://prideworld.city/valencia",
+      "cta": "East-West Vastu Floor Plan PDF"
+    },
+    {
+      "intent": "Sample Flat & CLP Payment Plan",
+      "url": "https://prideworld.city/pride-world-city-charholi-sample-flat-booking-offers-payment-plan-2026",
+      "cta": "CLP Payment Schedule"
+    },
+    {
+      "intent": "Ready OC 0% GST Inventory",
+      "url": "https://prideworld.city/pride-world-city-charholi-ready-to-move-oc-received-flats",
+      "cta": "Zero-GST Unit Availability"
+    },
+    {
+      "intent": "NRI FEMA & POA Guide",
+      "url": "https://prideworld.city/nri-pune-property-buying-checklist-fema-poa-nre-nro-2026",
+      "cta": "NRI Video Walkthrough"
+    }
+  ],
+  "weeklyDistributionCadence": {
+    "monday": "Publish GBP Offer/Update post + link to a Money Page or 2/3 BHK Cost Sheet",
+    "tuesday": "Syndicate 1 long-form Blog/Comparison article (Medium/LinkedIn) with canonical link",
+    "wednesday": "Upload 1 YouTube Walkthrough/Short + embed VideoObject schema",
+    "thursday": "Answer 2–3 Pune homebuyer questions (Quora/Reddit/Google Q&A) with verified MahaRERA data",
+    "friday": "Submit 3–5 local Pune/property citations from directory_citations.csv",
+    "weekend": "Run Google Search Ads on priority Charholi/Valencia keywords & monitor GSC Search Appearance"
+  }
+}
