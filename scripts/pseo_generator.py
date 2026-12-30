@@ -196,7 +196,7 @@ PAGES = [
     },
     {
         "slug": "pride-world-city-charholi-schools-colleges-hospitals-it-parks-distance",
-        "title": "Pride World City Charholi Distance Map: Schools, IT &amp; Airport",
+        "title": "Pride World City Distance: Schools, IT &amp; Airport",
         "desc": "Exact km &amp; drive-time matrix from Pride World City, Charholi (412105) to Pune Airport, GIIS, D.Y. Patil, Viman Nagar, Kharadi EON &amp; hospitals.",
         "h1": "Pride World City, Charholi Distance Matrix: Schools, Hospitals, Airport &amp; IT Parks",
         "kicker": "CHARHOLI 412105 &bull; VERIFIED TRAVEL TIME MATRIX",
