@@ -491,4 +491,180 @@ document.addEventListener("DOMContentLoaded", () => {
       window.addEventListener("pagehide", sendCwv);
     } catch (_) {}
   }
+
+  // Quick Enquiry Modal on Page Load (All 163 Pages — Google Non-Intrusive UX Compliant)
+  const pathLower = (window.location.pathname || "/").toLowerCase();
+  const isLegalPage = pathLower.includes("privacy") || pathLower.includes("terms") || pathLower.includes("disclaimer");
+
+  function inferClusterFromPath() {
+    const map = [
+      ["valencia", "Valencia"],
+      ["miami", "Miami"],
+      ["wellington", "Wellington"],
+      ["montreal", "Montreal"],
+      ["boston", "Boston"],
+      ["kingsbury", "Kingsbury"],
+      ["brooklyn", "Brooklyn"],
+      ["manhattan", "Manhattan"],
+      ["atlantic", "Atlantic"],
+      ["notting-hill", "Notting Hill"],
+      ["long-island", "Long Island"],
+      ["soho", "SoHo"]
+    ];
+    for (let i = 0; i < map.length; i++) {
+      if (pathLower.includes(map[i][0])) return map[i][1];
+    }
+    return "Valencia";
+  }
+
+  function ensureQuickEnquiryModal() {
+    if (document.getElementById("pwcQuickEnquiryModal")) return document.getElementById("pwcQuickEnquiryModal");
+
+    const style = document.createElement("style");
+    style.id = "pwcQuickEnquiryStyles";
+    style.textContent = [
+      "#pwcQuickEnquiryModal{position:fixed;inset:0;z-index:9998;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(15,23,42,0.72);backdrop-filter:blur(4px);}",
+      "#pwcQuickEnquiryModal.open{display:flex;}",
+      ".pwc-qe-card{position:relative;width:100%;max-width:440px;background:#0f172a;color:#f8fafc;border:1px solid rgba(212,175,55,0.45);border-radius:16px;padding:22px 22px 20px;box-shadow:0 24px 60px rgba(0,0,0,0.45);font-family:inherit;}",
+      ".pwc-qe-close{position:absolute;top:12px;right:12px;width:32px;height:32px;border-radius:50%;border:1px solid rgba(148,163,184,0.35);background:transparent;color:#e2e8f0;font-size:18px;line-height:1;cursor:pointer;}",
+      ".pwc-qe-kicker{font-size:11px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#fbbf24;margin-bottom:4px;}",
+      ".pwc-qe-title{margin:0 0 6px;font-size:19px;font-weight:700;color:#ffffff;line-height:1.25;}",
+      ".pwc-qe-sub{margin:0 0 14px;font-size:13px;color:#cbd5e1;line-height:1.45;}",
+      ".pwc-qe-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px;}",
+      ".pwc-qe-field{width:100%;box-sizing:border-box;padding:10px 12px;border-radius:8px;border:1px solid rgba(148,163,184,0.35);background:#1e293b;color:#f8fafc;font-size:14px;margin-bottom:10px;}",
+      ".pwc-qe-grid .pwc-qe-field{margin-bottom:0;}",
+      ".pwc-qe-consent{display:flex;align-items:flex-start;gap:8px;font-size:11.5px;color:#94a3b8;line-height:1.4;margin:2px 0 12px;}",
+      ".pwc-qe-btn{width:100%;padding:12px 16px;border:0;border-radius:10px;background:linear-gradient(135deg,#d4af37,#f59e0b);color:#0f172a;font-weight:700;font-size:14.5px;cursor:pointer;}",
+      ".pwc-qe-btn:disabled{opacity:0.65;cursor:not-allowed;}",
+      ".pwc-qe-status{margin-top:10px;font-size:13px;line-height:1.45;color:#86efac;}",
+      ".pwc-qe-status.err{color:#fca5a5;}",
+      "@media(max-width:480px){.pwc-qe-grid{grid-template-columns:1fr;}}"
+    ].join("");
+    document.head.appendChild(style);
+
+    const wrap = document.createElement("div");
+    wrap.id = "pwcQuickEnquiryModal";
+    wrap.setAttribute("role", "dialog");
+    wrap.setAttribute("aria-modal", "true");
+    wrap.setAttribute("aria-labelledby", "pwcQeTitle");
+
+    const defaultCluster = inferClusterFromPath();
+    const clusters = ["Valencia", "Miami", "Wellington", "Montreal", "Boston", "Kingsbury", "Brooklyn", "Manhattan", "Atlantic", "Notting Hill", "Long Island", "SoHo"];
+    const clusterOpts = clusters.map(c => `<option value="${c}"${c === defaultCluster ? " selected" : ""}>${c}</option>`).join("");
+
+    wrap.innerHTML = [
+      '<div class="pwc-qe-card">',
+      '  <button type="button" class="pwc-qe-close" id="pwcQeCloseBtn" aria-label="Close Quick Enquiry">&times;</button>',
+      '  <div class="pwc-qe-kicker">Pride World City &bull; Charholi Budruk, Pune</div>',
+      '  <h2 class="pwc-qe-title" id="pwcQeTitle">Quick Enquiry &amp; 2026 Cost Sheet</h2>',
+      '  <p class="pwc-qe-sub">Get verified MahaRERA floor plans, all-inclusive price sheet &amp; VIP site tour details.</p>',
+      '  <form id="pwcQeForm" novalidate>',
+      '    <input type="text" name="_gotcha_sec" id="pwcQeGotcha" autocomplete="off" tabindex="-1" style="position:absolute;left:-9999px;opacity:0;" aria-hidden="true" />',
+      '    <div class="pwc-qe-grid">',
+      '      <input type="text" id="pwcQeName" class="pwc-qe-field" placeholder="Full Name *" required autocomplete="name" />',
+      '      <input type="tel" id="pwcQePhone" class="pwc-qe-field" placeholder="Phone / WhatsApp *" required autocomplete="tel" />',
+      '    </div>',
+      '    <input type="email" id="pwcQeEmail" class="pwc-qe-field" placeholder="Email Address (for Brochure &amp; Cost Sheet)" autocomplete="email" />',
+      '    <div class="pwc-qe-grid">',
+      `      <select id="pwcQeCluster" class="pwc-qe-field" aria-label="Cluster">${clusterOpts}</select>`,
+      '      <select id="pwcQeTypology" class="pwc-qe-field" aria-label="Configuration"><option value="2 BHK" selected>2 BHK</option><option value="3 BHK">3 BHK</option><option value="1 BHK">1 BHK</option><option value="4 BHK / Duplex">4 BHK / Duplex</option><option value="Commercial / Studio">Commercial / Studio</option></select>',
+      '    </div>',
+      '    <label class="pwc-qe-consent"><input type="checkbox" id="pwcQeConsent" checked style="margin-top:2px;" /><span>I agree to receive cost sheet &amp; project updates via Email, Call or WhatsApp per the <a href="/privacy" style="color:#fbbf24;">Privacy Policy</a>.</span></label>',
+      '    <button type="submit" class="pwc-qe-btn" id="pwcQeSubmitBtn">Get Instant Cost Sheet &amp; Callback</button>',
+      '    <div class="pwc-qe-status" id="pwcQeStatus" aria-live="polite"></div>',
+      '  </form>',
+      '</div>'
+    ].join("");
+    document.body.appendChild(wrap);
+
+    const closeModal = () => {
+      wrap.classList.remove("open");
+      try { sessionStorage.setItem("pwc_quick_enquiry_dismissed", "1"); } catch (_) {}
+    };
+
+    document.getElementById("pwcQeCloseBtn").addEventListener("click", closeModal);
+    wrap.addEventListener("click", (e) => { if (e.target === wrap) closeModal(); });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && wrap.classList.contains("open")) closeModal();
+    });
+
+    document.getElementById("pwcQeForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const statusEl = document.getElementById("pwcQeStatus");
+      const btn = document.getElementById("pwcQeSubmitBtn");
+      const name = (document.getElementById("pwcQeName").value || "").trim();
+      const phone = (document.getElementById("pwcQePhone").value || "").trim();
+      const email = (document.getElementById("pwcQeEmail").value || "").trim();
+      const cluster = document.getElementById("pwcQeCluster").value;
+      const typology = document.getElementById("pwcQeTypology").value;
+      const consent = document.getElementById("pwcQeConsent").checked;
+      const gotcha = (document.getElementById("pwcQeGotcha").value || "").trim();
+
+      statusEl.className = "pwc-qe-status";
+      if (name.length < 2) {
+        statusEl.className = "pwc-qe-status err";
+        statusEl.textContent = "Please enter your full name.";
+        return;
+      }
+      if (phone.replace(/\D/g, "").length < 8) {
+        statusEl.className = "pwc-qe-status err";
+        statusEl.textContent = "Please enter a valid phone or WhatsApp number.";
+        return;
+      }
+      if (!consent) {
+        statusEl.className = "pwc-qe-status err";
+        statusEl.textContent = "Please accept the Privacy Policy checkbox to proceed.";
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = "Submitting Enquiry...";
+      statusEl.textContent = "Routing your enquiry to Pride World City Desk...";
+
+      try {
+        const res = await PrideAnalytics.submitLead({
+          name,
+          phone,
+          email,
+          cluster,
+          typology,
+          _gotcha_sec: gotcha,
+          source: `quick_enquiry_load_modal:${window.location.pathname}`
+        });
+        try { localStorage.setItem("pwc_lead_submitted", "1"); } catch (_) {}
+        const refId = (res && res.referenceId) || "Logged";
+        statusEl.innerHTML = `Enquiry received (Ref: <strong>${refId}</strong>). <a href="${(res && res.whatsappUrl) || "https://wa.me/917744009295"}" target="_blank" rel="noopener noreferrer" style="color:#fbbf24;text-decoration:underline;">Chat on WhatsApp (+91 77440 09295) &rarr;</a>`;
+        btn.textContent = "Enquiry Submitted";
+      } catch (_) {
+        statusEl.className = "pwc-qe-status err";
+        statusEl.textContent = "Could not submit right now. Please call/WhatsApp +91 77440 09295.";
+        btn.disabled = false;
+        btn.textContent = "Get Instant Cost Sheet & Callback";
+      }
+    });
+
+    return wrap;
+  }
+
+  window.openQuickEnquiryModal = function () {
+    const modal = ensureQuickEnquiryModal();
+    modal.classList.add("open");
+  };
+
+  if (!isLegalPage) {
+    let dismissed = false;
+    let alreadySubmitted = false;
+    try {
+      dismissed = sessionStorage.getItem("pwc_quick_enquiry_dismissed") === "1";
+      alreadySubmitted = localStorage.getItem("pwc_lead_submitted") === "1";
+    } catch (_) {}
+
+    if (!dismissed && !alreadySubmitted) {
+      setTimeout(() => {
+        const vipModal = document.getElementById("vipExperienceModal");
+        if (vipModal && vipModal.classList.contains("open")) return;
+        window.openQuickEnquiryModal();
+      }, 4500);
+    }
+  }
 });
