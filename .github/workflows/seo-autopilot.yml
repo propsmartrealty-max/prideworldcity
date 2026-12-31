@@ -86,6 +86,7 @@ jobs:
           INDEXING_SECRET: ${{ secrets.INDEXING_SECRET }}
         run: |
           python3 scripts/offpage_ai_engine.py audit
+          python3 scripts/google_fetcher_audit.py
           curl -fsS https://prideworld.city/api/health
           echo ""
           if [ -n "$INDEXING_SECRET" ]; then

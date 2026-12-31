@@ -94,6 +94,16 @@ export async function onRequestGet(context) {
       indexNowKeyLocation: `${BASE_URL}/${INDEXNOW_KEY}.txt`,
       webSubFeed: `${BASE_URL}/feed.xml`,
       geminiEndpoint: `${BASE_URL}/api/ask`,
+      factsEndpoint: `${BASE_URL}/api/facts`,
+      aiSearchEngines: ["Google-Search", "Google-Extended", "Gemini", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "PerplexityBot", "Bingbot"],
+      sitemaps: [
+        `${BASE_URL}/sitemap_index.xml`,
+        `${BASE_URL}/sitemap.xml`,
+        `${BASE_URL}/image-sitemap.xml`,
+        `${BASE_URL}/news-sitemap.xml`,
+        `${BASE_URL}/video-sitemap.xml`,
+        `${BASE_URL}/feed.xml`,
+      ],
       googleIndexingSync: "GitHub Actions (.github/workflows/seo-autopilot.yml)",
     }),
     { status: 200, headers: JSON_HEADERS }
