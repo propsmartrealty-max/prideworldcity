@@ -24,7 +24,7 @@ MODELS = [
     "gemini-2.5-pro",
 ]
 
-SKIP_FILES = {"404.html", "google9xKf_BSnoDkWuk8Z7DlA5KdU0-tidOeoI4TO_zasd2s.html"}
+SKIP_FILES = {"404.html", "leads-dashboard.html", "google9xKf_BSnoDkWuk8Z7DlA5KdU0-tidOeoI4TO_zasd2s.html"}
 
 
 def extract_page_summary(path: pathlib.Path) -> dict:

@@ -19,7 +19,7 @@ import sys
 import urllib.request
 from collections import Counter
 
-SKIP_FILES = {"404.html", "google9xKf_BSnoDkWuk8Z7DlA5KdU0-tidOeoI4TO_zasd2s.html"}
+SKIP_FILES = {"404.html", "leads-dashboard.html", "google9xKf_BSnoDkWuk8Z7DlA5KdU0-tidOeoI4TO_zasd2s.html"}
 LEGAL_FILES = {"privacy.html", "terms.html", "disclaimer.html"}
 
 

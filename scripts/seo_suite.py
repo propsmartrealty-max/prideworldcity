@@ -25,7 +25,7 @@ BASE_URL = "https://prideworld.city"
 
 def verify():
     html_files = sorted(
-        f for f in glob.glob("*.html") if f != "404.html" and not f.startswith("google")
+        f for f in glob.glob("*.html") if f not in ("404.html", "leads-dashboard.html") and not f.startswith("google")
     )
     errors = []
     slugs = {"" if f == "index.html" else f[:-5] for f in html_files}
@@ -162,7 +162,7 @@ def sync():
 
     sm = open("sitemap.xml", encoding="utf-8").read()
     html_files = sorted(
-        f for f in glob.glob("*.html") if f != "404.html" and not f.startswith("google")
+        f for f in glob.glob("*.html") if f not in ("404.html", "leads-dashboard.html") and not f.startswith("google")
     )
     updated_urls = 0
     for f in html_files:

@@ -39,6 +39,7 @@ PAA_POOL = [
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SKIP_FILES = {
     "404.html",
+    "leads-dashboard.html",
     "google9xKf_BSnoDkWuk8Z7DlA5KdU0-tidOeoI4TO_zasd2s.html",
     "privacy.html",
     "terms.html",

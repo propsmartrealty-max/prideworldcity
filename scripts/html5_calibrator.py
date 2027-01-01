@@ -13,7 +13,7 @@ import json
 import pathlib
 import re
 
-SKIP_FILES = {"404.html", "google9xKf_BSnoDkWuk8Z7DlA5KdU0-tidOeoI4TO_zasd2s.html"}
+SKIP_FILES = {"404.html", "leads-dashboard.html", "google9xKf_BSnoDkWuk8Z7DlA5KdU0-tidOeoI4TO_zasd2s.html"}
 TODAY = datetime.date.today().isoformat()
 MONTH_LABEL = datetime.date.today().strftime("%b %d, %Y")
 FULL_DATE_LABEL = datetime.date.today().strftime("%B %d, %Y")

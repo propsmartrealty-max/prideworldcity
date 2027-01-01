@@ -139,7 +139,7 @@ export async function onRequest(context) {
     newHeaders.set("Server-Timing", 'pwc-edge;desc="Cloudflare Edge HTMLRewriter";dur=1');
     newHeaders.set(
       "X-Robots-Tag",
-      cleanPath === "/404"
+      cleanPath === "/404" || cleanPath === "/leads-dashboard"
         ? "noindex, nofollow"
         : "all, index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1"
     );

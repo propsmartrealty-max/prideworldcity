@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Pride World City — Private Sales Leads CRM</title>
+  <style>
+    body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: #0f172a; color: #f8fafc; }
+    .wrap { max-width: 1160px; margin: 0 auto; padding: 24px 16px; }
+    .card { background: #1e293b; border: 1px solid rgba(148,163,184,0.25); border-radius: 12px; padding: 18px; margin-bottom: 18px; }
+    h1 { margin: 0 0 6px; font-size: 1.4rem; color: #fbbf24; }
+    .controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 12px; }
+    input, select, button { padding: 9px 12px; border-radius: 8px; border: 1px solid rgba(148,163,184,0.35); background: #0f172a; color: #f8fafc; font-size: 14px; }
+    button { background: linear-gradient(135deg, #d4af37, #f59e0b); color: #0f172a; font-weight: 700; border: 0; cursor: pointer; }
+    button.sec { background: #334155; color: #f8fafc; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid rgba(148,163,184,0.18); }
+    th { color: #fbbf24; font-weight: 600; }
+    .status { font-size: 13px; color: #94a3b8; margin-top: 8px; }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <div class="card">
+      <h1>Pride World City — Private D1 Leads CRM</h1>
+      <p style="margin:0;color:#cbd5e1;font-size:0.9rem;">Authenticated view of enquiries persisted in Cloudflare D1 (<code>prideworldcity-leads-db</code>).</p>
+      <div class="controls">
+        <input type="password" id="crmSecret" placeholder="Enter Admin Secret (INDEXING_SECRET)" style="min-width:260px;" />
+        <select id="crmCluster">
+          <option value="">All Clusters</option>
+          <option value="Valencia">Valencia</option>
+          <option value="Miami">Miami</option>
+          <option value="Wellington">Wellington</option>
+          <option value="Montreal">Montreal</option>
+          <option value="Boston">Boston</option>
+          <option value="Kingsbury">Kingsbury</option>
+          <option value="Brooklyn">Brooklyn</option>
+          <option value="Manhattan">Manhattan</option>
+          <option value="Atlantic">Atlantic</option>
+          <option value="Notting Hill">Notting Hill</option>
+          <option value="Long Island">Long Island</option>
+          <option value="SoHo">SoHo</option>
+        </select>
+        <input type="search" id="crmQuery" placeholder="Search name, phone, email, ref..." />
+        <button type="button" id="crmLoadBtn">Load Leads</button>
+        <button type="button" class="sec" id="crmCsvBtn">Export CSV</button>
+      </div>
+      <div class="status" id="crmStatus">Enter your admin secret and click Load Leads.</div>
+    </div>
+    <div class="card" style="overflow-x:auto;">
+      <table>
+        <thead>
+          <tr>
+            <th>Ref ID</th>
+            <th>Date (UTC)</th>
+            <th>Name</th>
+            <th>Phone</th>
+            <th>Email</th>
+            <th>Cluster</th>
+            <th>Config</th>
+            <th>Location</th>
+            <th>Source</th>
+          </tr>
+        </thead>
+        <tbody id="crmRows"></tbody>
+      </table>
+    </div>
+  </main>
+  <script>
+    (function () {
+      const secEl = document.getElementById("crmSecret");
+      const clEl = document.getElementById("crmCluster");
+      const qEl = document.getElementById("crmQuery");
+      const stEl = document.getElementById("crmStatus");
+      const rowsEl = document.getElementById("crmRows");
+      try {
+        const saved = sessionStorage.getItem("pwc_crm_secret");
+        if (saved) secEl.value = saved;
+      } catch (_) {}
+
+      function esc(s) {
+        return String(s || "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+      }
+
+      async function fetchLeads(asCsv) {
+        const token = secEl.value.trim();
+        if (!token) { stEl.textContent = "Admin secret is required."; return; }
+        try { sessionStorage.setItem("pwc_crm_secret", token); } catch (_) {}
+        const params = new URLSearchParams({ limit: "200" });
+        if (clEl.value) params.set("cluster", clEl.value);
+        if (qEl.value.trim()) params.set("q", qEl.value.trim());
+        if (asCsv) params.set("format", "csv");
+
+        stEl.textContent = "Fetching from Cloudflare D1...";
+        const res = await fetch("/api/leads?" + params.toString(), {
+          headers: { "Authorization": "Bearer " + token }
+        });
+        if (!res.ok) {
+          stEl.textContent = "Error: HTTP " + res.status + " (verify admin secret).";
+          return;
+        }
+        if (asCsv) {
+          const blob = await res.blob();
+          const a = document.createElement("a");
+          a.href = URL.createObjectURL(blob);
+          a.download = "prideworldcity-leads.csv";
+          a.click();
+          stEl.textContent = "CSV exported.";
+          return;
+        }
+        const data = await res.json();
+        const leads = data.leads || [];
+        stEl.textContent = "Loaded " + leads.length + " leads from D1.";
+        rowsEl.innerHTML = leads.map((r) => (
+          "<tr>" +
+          "<td><strong>" + esc(r.reference_id) + "</strong></td>" +
+          "<td>" + esc((r.created_at || "").slice(0, 19).replace("T", " ")) + "</td>" +
+          "<td>" + esc(r.name) + "</td>" +
+          "<td><a href=\"tel:" + esc(r.phone) + "\" style=\"color:#86efac;\">" + esc(r.phone) + "</a></td>" +
+          "<td>" + esc(r.email) + "</td>" +
+          "<td>" + esc(r.cluster) + "</td>" +
+          "<td>" + esc(r.typology || r.budget || "-") + "</td>" +
+          "<td>" + esc([r.city, r.country].filter(Boolean).join(", ")) + "</td>" +
+          "<td>" + esc(r.source) + "</td>" +
+          "</tr>"
+        )).join("");
+      }
+
+      document.getElementById("crmLoadBtn").addEventListener("click", () => fetchLeads(false));
+      document.getElementById("crmCsvBtn").addEventListener("click", () => fetchLeads(true));
+    })();
+  </script>
+</body>
+</html>
