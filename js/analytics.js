@@ -674,10 +674,95 @@ document.addEventListener("DOMContentLoaded", () => {
     dock.className = "pwc-sticky-dock";
     dock.innerHTML = [
       '<button type="button" class="pwc-dock-btn" id="pwcDockSearchBtn" aria-label="Search Pride World City">Search 175+ Guides</button>',
+      '<button type="button" class="pwc-dock-btn" id="pwcDockCompareBtn" aria-label="Compare Pride World City Clusters">Compare Clusters</button>',
       '<button type="button" class="pwc-dock-btn" id="pwcDockCalcBtn" aria-label="EMI &amp; Cost Sheet Calculator">EMI &amp; Cost Sheet</button>',
       '<button type="button" class="pwc-dock-btn gold" id="pwcDockEnquireBtn">Book Visit / Quote</button>'
     ].join("");
     document.body.appendChild(dock);
+
+    // Side-by-Side Cluster Comparator Modal (powered by /ai-facts.json)
+    let cachedClusters = null;
+    function ensureCompareModal() {
+      let cmp = document.getElementById("pwcCompareModal");
+      if (cmp) return cmp;
+      cmp = document.createElement("div");
+      cmp.id = "pwcCompareModal";
+      cmp.setAttribute("role", "dialog");
+      cmp.setAttribute("aria-modal", "true");
+      cmp.setAttribute("aria-label", "Compare Pride World City Clusters");
+      cmp.style.cssText = "position:fixed;inset:0;z-index:9999;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(15,23,42,0.75);backdrop-filter:blur(4px);";
+      const clusterNames = ["Valencia", "Miami", "Wellington", "Montreal", "Boston", "Kingsbury", "Brooklyn", "Manhattan", "Atlantic", "Notting Hill", "Long Island", "SoHo"];
+      const optsA = clusterNames.map(c => `<option value="${c}"${c === "Valencia" ? " selected" : ""}>${c}</option>`).join("");
+      const optsB = clusterNames.map(c => `<option value="${c}"${c === "Miami" ? " selected" : ""}>${c}</option>`).join("");
+      cmp.innerHTML = [
+        '<div class="pwc-qe-card" style="max-width:560px;">',
+        '  <button type="button" class="pwc-qe-close" id="pwcCmpClose" aria-label="Close Comparator">&times;</button>',
+        '  <div class="pwc-qe-kicker">Interactive Cluster Decision Matrix</div>',
+        '  <h2 class="pwc-qe-title">Compare Pride World City Clusters</h2>',
+        '  <div class="pwc-qe-grid">',
+        `    <select id="pwcCmpA" class="pwc-qe-field" aria-label="Cluster A">${optsA}</select>`,
+        `    <select id="pwcCmpB" class="pwc-qe-field" aria-label="Cluster B">${optsB}</select>`,
+        '  </div>',
+        '  <div id="pwcCmpBody" style="background:#1e293b;border:1px solid rgba(148,163,184,0.28);border-radius:10px;padding:12px;font-size:12.5px;line-height:1.55;margin-bottom:12px;overflow-x:auto;">Loading verified cluster specs...</div>',
+        '  <button type="button" class="pwc-qe-btn" id="pwcCmpQuoteBtn">Get Side-by-Side Cost Sheet &amp; Tour</button>',
+        '</div>'
+      ].join("");
+      document.body.appendChild(cmp);
+
+      const selA = document.getElementById("pwcCmpA");
+      const selB = document.getElementById("pwcCmpB");
+      const bodyEl = document.getElementById("pwcCmpBody");
+
+      const renderCmp = () => {
+        if (!cachedClusters) return;
+        const findCl = (n) => cachedClusters.find(c => (c.name || c.id || "").toLowerCase().includes(n.toLowerCase())) || {};
+        const a = findCl(selA.value);
+        const b = findCl(selB.value);
+        const row = (lbl, va, vb) => `<tr><td style="padding:6px 8px;color:#94a3b8;border-bottom:1px solid rgba(148,163,184,0.18);">${lbl}</td><td style="padding:6px 8px;border-bottom:1px solid rgba(148,163,184,0.18);">${va || "-"}</td><td style="padding:6px 8px;border-bottom:1px solid rgba(148,163,184,0.18);">${vb || "-"}</td></tr>`;
+        bodyEl.innerHTML = [
+          '<table style="width:100%;border-collapse:collapse;text-align:left;color:#f8fafc;">',
+          `<thead><tr><th style="padding:6px 8px;color:#fbbf24;">Metric</th><th style="padding:6px 8px;color:#fbbf24;">${a.name || selA.value}</th><th style="padding:6px 8px;color:#fbbf24;">${b.name || selB.value}</th></tr></thead>`,
+          '<tbody>',
+          row("Starting Price", a.price, b.price),
+          row("Configurations", a.typology, b.typology),
+          row("Carpet / Size", a.carpetArea || a.size, b.carpetArea || b.size),
+          row("MahaRERA ID", a.maharera, b.maharera),
+          row("Status", a.status || "Verified", b.status || "Verified"),
+          '</tbody></table>'
+        ].join("");
+      };
+
+      [selA, selB].forEach(el => el.addEventListener("change", renderCmp));
+      cmp._renderCmp = renderCmp;
+
+      document.getElementById("pwcCmpClose").addEventListener("click", () => { cmp.style.display = "none"; });
+      cmp.addEventListener("click", (e) => { if (e.target === cmp) cmp.style.display = "none"; });
+      document.getElementById("pwcCmpQuoteBtn").addEventListener("click", () => {
+        cmp.style.display = "none";
+        window.openQuickEnquiryModal();
+        const qeCl = document.getElementById("pwcQeCluster");
+        if (qeCl) qeCl.value = selA.value;
+      });
+      return cmp;
+    }
+
+    document.getElementById("pwcDockCompareBtn").addEventListener("click", () => {
+      const cmp = ensureCompareModal();
+      cmp.style.display = "flex";
+      if (!cachedClusters) {
+        fetch("/ai-facts.json")
+          .then(r => (r.ok ? r.json() : null))
+          .then(f => {
+            if (f && Array.isArray(f.clusters)) {
+              cachedClusters = f.clusters;
+              if (cmp._renderCmp) cmp._renderCmp();
+            }
+          })
+          .catch(() => {});
+      } else if (cmp._renderCmp) {
+        cmp._renderCmp();
+      }
+    });
 
     // Interactive Cost Sheet, Stamp Duty (6%/7%), GST (0%/5%) & EMI Calculator Modal
     function ensureCalcModal() {
